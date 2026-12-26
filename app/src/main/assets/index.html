@@ -491,7 +491,7 @@
 
         <!-- Reparto / Actores -->
         <div class="cast-section" id="castSection" style="display:none;">
-          <h3 style="font-size:1.05rem;margin-bottom:8px;">Reparto principal (pulsa para filtrar)</h3>
+          <h3 style="font-size:1.05rem;margin-bottom:8px;">Reparto principal (pulsa para ver biografía)</h3>
           <div class="cast-list" id="castList"></div>
         </div>
 
@@ -502,6 +502,26 @@
           </div>
           <div class="episodes-list" id="episodesList"></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Biografía del Actor -->
+  <div class="modal-backdrop" id="actorModal">
+    <div class="modal modal-sm" style="max-width:560px;">
+      <div class="modal-body" style="padding:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px;">
+          <div style="display:flex;gap:16px;align-items:center;">
+            <div id="actorModalPhoto" style="width:84px;height:84px;border-radius:50%;overflow:hidden;background:#2c2c32;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:2rem;">👤</div>
+            <div>
+              <h3 id="actorModalName" style="font-size:1.35rem;margin-bottom:4px;">Actor</h3>
+              <p id="actorModalBirth" style="font-size:0.84rem;color:var(--text-muted);"></p>
+            </div>
+          </div>
+          <button class="icon-btn" id="closeActorModal" style="width:32px;height:32px;">✕</button>
+        </div>
+        <div id="actorModalBio" style="font-size:0.92rem;line-height:1.6;color:#d4d4d8;max-height:240px;overflow-y:auto;margin-bottom:18px;">Cargando biografía...</div>
+        <button class="btn btn-red" id="btnFilterByActorModal">🎬 Ver sus películas y series</button>
       </div>
     </div>
   </div>
@@ -602,12 +622,12 @@
   </div>
 
   <script>
-    const AUTH_CLIENT_HEADER = 'MediaBrowser Client="TotalServer", Device="AndroidTV-Web", DeviceId="totalserver-tv-01", Version="3.0.0"';
+    const AUTH_CLIENT_HEADER = 'MediaBrowser Client="TotalServer", Device="AndroidTV-Web", DeviceId="totalserver-tv-01", Version="3.1.0"';
 
     let state = {
       serverUrl: '', accessToken: '', userId: '', username: '',
       items: [], lastFiltered: [],
-      filter: 'all', genre: '', mood: '', letter: '', actor: '',
+      filter: 'all', genre: '', mood: '', letter: '', actor: '', actorId: '',
       viewMode: 'rows', search: '',
       featured: null, activeItem: null, episodesCache: []
     };
@@ -625,6 +645,8 @@
     let currentDurationSeconds = 0;
     let retroAudioCtx = null;
     let selectedProfileUsername = '';
+    let activeActorModal = { id: '', name: '' };
+    let searchDebounce = null;
 
     let sleepTimerInterval = null;
     let sleepRemainingSeconds = 0;
@@ -687,6 +709,7 @@
           stopThemeSong();
           $('sleepModal').classList.remove('open');
           $('detailModal').classList.remove('open');
+          $('actorModal').classList.remove('open');
           $('randomModal').classList.remove('open');
           $('profilesModal').classList.remove('open');
           closePlayer();
@@ -986,17 +1009,12 @@
         if (state.filter === 'favorites' && !i.UserData?.IsFavorite) return false;
         if (state.genre && !(i.Genres || []).includes(state.genre)) return false;
         if (state.mood && !matchesMood(i, state.mood)) return false;
-        if (state.actor && !(i.People || []).some(p => p.Name === state.actor)) return false;
         if (state.letter) {
           const first = (i.Name || '').trim().charAt(0).toUpperCase();
           if (state.letter === '#') { if (/[A-Z]/.test(first)) return false; }
           else if (first !== state.letter) return false;
         }
-        if (q) {
-          const matchTitle = (i.Name || '').toLowerCase().includes(q);
-          const matchActor = (i.People || []).some(p => (p.Name || '').toLowerCase().includes(q));
-          if (!matchTitle && !matchActor) return false;
-        }
+        if (q && !(i.Name || '').toLowerCase().includes(q)) return false;
         return true;
       });
       state.lastFiltered = filtered;
@@ -1053,31 +1071,100 @@
       });
     }
 
-    function renderCast(item) {
+    // Biografía del Actor y búsqueda directa en Jellyfin
+    async function openActorModal(actorId, actorName) {
+      activeActorModal = { id: actorId, name: actorName };
+      $('actorModalName').textContent = actorName;
+      $('actorModalBirth').textContent = '';
+      $('actorModalBio').textContent = 'Cargando biografía...';
+      const photoBox = $('actorModalPhoto');
+      photoBox.innerHTML = actorId
+        ? `<img src="${state.serverUrl}/Items/${actorId}/Images/Primary?maxWidth=240&api_key=${encodeURIComponent(state.accessToken)}" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove()">`
+        : '👤';
+      $('actorModal').classList.add('open');
+      setTimeout(() => setTvFocus($('btnFilterByActorModal')), 60);
+
+      if (!actorId) {
+        $('actorModalBio').textContent = 'No hay ficha de biografía disponible en Jellyfin para este actor.';
+        return;
+      }
+
+      try {
+        const res = await fetch(`${state.serverUrl}/Users/${state.userId}/Items/${actorId}`, {
+          headers: { 'Authorization': authHeader() }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const parts = [];
+        if (data.PremiereDate) parts.push(`Nacimiento: ${data.PremiereDate.slice(0, 10)}`);
+        if (data.ProductionLocations && data.ProductionLocations.length) parts.push(data.ProductionLocations[0]);
+        $('actorModalBirth').textContent = parts.join(' • ');
+        $('actorModalBio').textContent = (data.Overview && data.Overview.trim())
+          ? data.Overview.trim()
+          : 'No hay biografía guardada en Jellyfin para este actor.';
+      } catch (e) {
+        $('actorModalBio').textContent = `No se pudo cargar la biografía (${e.message}).`;
+      }
+    }
+
+    async function searchByActorOnServer(personId, personName) {
+      const container = $('rowsContainer');
+      container.innerHTML = `<div class="row"><p style="color:var(--text-muted);">Buscando títulos de ${personName}...</p></div>`;
+      try {
+        const res = await fetch(
+          `${state.serverUrl}/Users/${state.userId}/Items?PersonIds=${encodeURIComponent(personId)}&IncludeItemTypes=Movie,Series&Recursive=true&Fields=Overview,CommunityRating,ProductionYear,RunTimeTicks,UserData,Genres`,
+          { headers: { 'Authorization': authHeader() } }
+        );
+        const data = await res.json();
+        const found = data.Items || [];
+        state.lastFiltered = found;
+        container.innerHTML = '';
+        const sec = document.createElement('section');
+        sec.className = 'row';
+        sec.innerHTML = `<h2 class="row-title">Películas y series de ${personName} (${found.length})</h2>`;
+        if (!found.length) {
+          sec.innerHTML += `<p style="color:var(--text-muted);">No hay títulos de ${personName} en tu biblioteca.</p>`;
+        } else {
+          const grid = document.createElement('div');
+          grid.className = 'catalog-grid';
+          found.forEach(item => grid.appendChild(createCard(item)));
+          sec.appendChild(grid);
+        }
+        container.appendChild(sec);
+      } catch (e) {
+        container.innerHTML = `<div class="row"><p style="color:#fecaca;">Error buscando actor: ${e.message}</p></div>`;
+      }
+    }
+
+    async function loadItemCast(itemId) {
       const section = $('castSection');
       const list = $('castList');
       list.innerHTML = '';
-      const actors = (item.People || []).filter(p => p.Type === 'Actor').slice(0, 12);
-      if (!actors.length) { section.style.display = 'none'; return; }
-      section.style.display = 'block';
-      actors.forEach(actor => {
-        const card = document.createElement('div');
-        card.className = 'cast-card';
-        card.tabIndex = 0;
-        const imgUrl = actor.Id ? `${state.serverUrl}/Items/${actor.Id}/Images/Primary?maxWidth=180&api_key=${encodeURIComponent(state.accessToken)}` : '';
-        card.innerHTML = `
-          <div class="cast-photo">${imgUrl ? `<img src="${imgUrl}" loading="lazy" onerror="this.remove()">` : '👤'}</div>
-          <div class="cast-name">${actor.Name}</div>
-          <div class="cast-role">${actor.Role || ''}</div>
-        `;
-        card.addEventListener('click', () => {
-          state.actor = actor.Name;
-          closeDetails();
-          buildFilterControls();
-          renderRows();
+      try {
+        const res = await fetch(`${state.serverUrl}/Users/${state.userId}/Items/${itemId}`, {
+          headers: { 'Authorization': authHeader() }
         });
-        list.appendChild(card);
-      });
+        if (!res.ok) { section.style.display = 'none'; return; }
+        const fullItem = await res.json();
+        const actors = (fullItem.People || []).filter(p => p.Type === 'Actor').slice(0, 14);
+        if (!actors.length) { section.style.display = 'none'; return; }
+        section.style.display = 'block';
+        actors.forEach(actor => {
+          const card = document.createElement('div');
+          card.className = 'cast-card';
+          card.tabIndex = 0;
+          const imgUrl = actor.Id ? `${state.serverUrl}/Items/${actor.Id}/Images/Primary?maxWidth=180&api_key=${encodeURIComponent(state.accessToken)}` : '';
+          card.innerHTML = `
+            <div class="cast-photo">${imgUrl ? `<img src="${imgUrl}" loading="lazy" onerror="this.remove()">` : '👤'}</div>
+            <div class="cast-name">${actor.Name}</div>
+            <div class="cast-role">${actor.Role || ''}</div>
+          `;
+          card.addEventListener('click', () => openActorModal(actor.Id, actor.Name));
+          list.appendChild(card);
+        });
+      } catch {
+        section.style.display = 'none';
+      }
     }
 
     async function fetchAndSortEpisodes(seriesId) {
@@ -1205,7 +1292,7 @@
       $('detailHero').style.backgroundImage = `url("${getImageUrl(item, 'Backdrop', 960)}")`;
       $('detailMeta').innerHTML = [item.CommunityRating ? `<span class="match-badge">★ ${item.CommunityRating.toFixed(1)}</span>` : '', item.ProductionYear || '', formatRuntime(item.RunTimeTicks), item.Type === 'Series' ? 'Serie' : 'Película'].filter(Boolean).join(' • ');
       updateDetailButtons(item);
-      renderCast(item);
+      loadItemCast(item.Id);
       if (item.Type === 'Series') {
         $('detailPlayBtn').style.display = 'none';
         $('detailRandomEpBtn').style.display = 'inline-flex';
@@ -1422,10 +1509,10 @@
 
     async function loadCatalog(base, token, userId, username) {
       const itemsRes = await fetch(
-        `${base}/Users/${userId}/Items?IncludeItemTypes=Movie,Series&Recursive=true&Fields=Overview,CommunityRating,ProductionYear,RunTimeTicks,UserData,Genres,People&SortBy=DateCreated&SortOrder=Descending`,
+        `${base}/Users/${userId}/Items?IncludeItemTypes=Movie,Series&Recursive=true&Fields=Overview,CommunityRating,ProductionYear,RunTimeTicks,UserData,Genres&SortBy=DateCreated&SortOrder=Descending`,
         { headers: { 'Authorization': `${AUTH_CLIENT_HEADER}, Token="${token}"` } }
       );
-      if (!itemsRes.ok) throw new Error(`Error al cargar el catálogo (HTTP ${itemsRes.status})`);
+      if (!itemsRes.ok) throw new Error(`HTTP ${itemsRes.status}`);
       const data = await itemsRes.json();
       state.serverUrl = base; state.accessToken = token; state.userId = userId; state.username = username;
       state.items = data.Items || [];
@@ -1446,7 +1533,7 @@
     }
 
     function getActiveFocusScope() {
-      const modals = ['profilesModal', 'sleepModal', 'randomModal', 'detailModal', 'playerOverlay'];
+      const modals = ['actorModal', 'profilesModal', 'sleepModal', 'randomModal', 'detailModal', 'playerOverlay'];
       for (const id of modals) {
         if ($(id).classList.contains('open')) return $(id);
       }
@@ -1550,7 +1637,17 @@
       }
     });
 
-    // Eventos UI
+    // Eventos UI y Actor Modal
+    $('closeActorModal').addEventListener('click', () => $('actorModal').classList.remove('open'));
+    $('btnFilterByActorModal').addEventListener('click', () => {
+      $('actorModal').classList.remove('open');
+      closeDetails();
+      state.actor = activeActorModal.name;
+      state.actorId = activeActorModal.id;
+      buildFilterControls();
+      searchByActorOnServer(activeActorModal.id, activeActorModal.name);
+    });
+
     $('splashAudioBtn').addEventListener('click', () => playRetroIntroMusic());
     $('splashSkipBtn').addEventListener('click', hideSplash);
     $('speedSelect').addEventListener('change', applyPlaybackRate);
@@ -1591,8 +1688,8 @@
     });
     $('moodSelect').addEventListener('change', e => { state.mood = e.target.value; renderRows(); });
     $('genreSelect').addEventListener('change', e => { state.genre = e.target.value; renderRows(); });
-    $('clearActorBtn').addEventListener('click', () => { state.actor = ''; buildFilterControls(); renderRows(); });
-    $('btnClearFilters').addEventListener('click', () => { state.genre = ''; state.mood = ''; state.letter = ''; state.actor = ''; state.search = ''; $('searchInput').value = ''; buildFilterControls(); renderRows(); });
+    $('clearActorBtn').addEventListener('click', () => { state.actor = ''; state.actorId = ''; buildFilterControls(); renderRows(); });
+    $('btnClearFilters').addEventListener('click', () => { state.genre = ''; state.mood = ''; state.letter = ''; state.actor = ''; state.actorId = ''; state.search = ''; $('searchInput').value = ''; buildFilterControls(); renderRows(); });
     $('viewRowsBtn').addEventListener('click', () => { state.viewMode = 'rows'; $('viewRowsBtn').classList.add('active'); $('viewGridBtn').classList.remove('active'); renderRows(); });
     $('viewGridBtn').addEventListener('click', () => { state.viewMode = 'grid'; $('viewGridBtn').classList.add('active'); $('viewRowsBtn').classList.remove('active'); renderRows(); });
 
@@ -1682,7 +1779,40 @@
     $('detailPlayBtn').addEventListener('click', () => playVideoItem(state.activeItem));
 
     $('btnSearch').addEventListener('click', () => { $('searchBox').classList.toggle('open'); if ($('searchBox').classList.contains('open')) $('searchInput').focus(); });
-    $('searchInput').addEventListener('input', e => { state.search = e.target.value; renderRows(); });
+    $('searchInput').addEventListener('input', e => {
+      const val = e.target.value.trim();
+      state.search = val;
+      renderRows();
+      clearTimeout(searchDebounce);
+      if (val.length < 3) return;
+      searchDebounce = setTimeout(async () => {
+        try {
+          const pRes = await fetch(`${state.serverUrl}/Persons?searchTerm=${encodeURIComponent(val)}&Limit=3`, {
+            headers: { 'Authorization': authHeader() }
+          });
+          if (!pRes.ok) return;
+          const pData = await pRes.json();
+          const actors = pData.Items || [];
+          if (!actors.length) return;
+          const bar = document.createElement('div');
+          bar.className = 'row';
+          bar.style.marginBottom = '12px';
+          bar.style.display = 'flex';
+          bar.style.gap = '10px';
+          bar.style.flexWrap = 'wrap';
+          actors.forEach(actor => {
+            const btn = document.createElement('button');
+            btn.className = 'btn btn-ghost';
+            btn.style.border = '1px solid #e50914';
+            btn.textContent = `👤 ${actor.Name} — Ver biografía y películas`;
+            btn.addEventListener('click', () => openActorModal(actor.Id, actor.Name));
+            bar.appendChild(btn);
+          });
+          $('rowsContainer').prepend(bar);
+        } catch {}
+      }, 350);
+    });
+
     document.querySelectorAll('.nav-links button').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
@@ -1698,6 +1828,7 @@
     }
 
     window.handleBackPress = function() {
+      if ($('actorModal').classList.contains('open')) { $('actorModal').classList.remove('open'); return true; }
       if ($('profilesModal').classList.contains('open')) { $('profilesModal').classList.remove('open'); return true; }
       if ($('sleepModal').classList.contains('open')) { $('sleepModal').classList.remove('open'); return true; }
       if ($('playerOverlay').classList.contains('open')) { closePlayer(); return true; }
@@ -1706,7 +1837,7 @@
       if ($('searchBox').classList.contains('open')) { $('searchBox').classList.remove('open'); return true; }
 
       if (state.genre || state.mood || state.letter || state.actor || state.search || state.filter !== 'all') {
-        state.genre = ''; state.mood = ''; state.letter = ''; state.actor = ''; state.search = ''; state.filter = 'all';
+        state.genre = ''; state.mood = ''; state.letter = ''; state.actor = ''; state.actorId = ''; state.search = ''; state.filter = 'all';
         $('searchInput').value = '';
         document.querySelectorAll('.nav-links button').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
         buildFilterControls();
@@ -1792,7 +1923,7 @@
         try {
           await loadCatalog(cfg.serverUrl, cfg.token, cfg.userId, cfg.username);
         } catch (err) {
-          $('statusBadge').textContent = `${cfg.username || 'Sesión'} (Sin red)`;
+          $('statusBadge').textContent = `${cfg.username || 'Sesión'} (Sin red: ${err.message})`;
         }
         return;
       }
