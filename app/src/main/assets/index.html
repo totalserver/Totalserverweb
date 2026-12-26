@@ -26,11 +26,10 @@
       min-height: 100vh;
     }
 
-    /* Estilo de foco universal muy visible para el mando de TV */
+    /* Foco universal muy visible y ligero para Android TV */
     .tv-focus, button:focus, select:focus, input:focus {
       outline: 3px solid #ffffff !important;
       outline-offset: 2px;
-      box-shadow: 0 0 18px rgba(255,255,255,0.65) !important;
       z-index: 20 !important;
     }
 
@@ -39,62 +38,55 @@
       position: fixed; inset: 0; z-index: 900;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       background: radial-gradient(circle at center, #240608 0%, #0b0b0d 65%);
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
     }
     .splash-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .splash-logo {
       font-size: clamp(2.8rem, 7vw, 5.2rem);
       font-weight: 900; letter-spacing: 6px;
       color: var(--red); text-transform: uppercase;
-      text-shadow: 0 0 24px rgba(229,9,20,0.8), 0 0 50px rgba(229,9,20,0.35);
-      animation: pulseGlow 1.6s ease-in-out infinite alternate;
     }
-    .splash-logo span { color: #fff; text-shadow: 0 0 18px rgba(255,255,255,0.45); }
+    .splash-logo span { color: #fff; }
     .splash-sub { margin-top: 12px; font-size: 0.95rem; letter-spacing: 4px; color: #b3b3b8; text-transform: uppercase; }
     .splash-bar { width: 240px; height: 4px; background: rgba(255,255,255,0.14); border-radius: 999px; margin-top: 26px; overflow: hidden; }
-    .splash-bar-fill { width: 0%; height: 100%; background: var(--red); box-shadow: 0 0 12px var(--red); animation: loadBar 2.8s ease-out forwards; }
+    .splash-bar-fill { width: 0%; height: 100%; background: var(--red); animation: loadBar 2.2s ease-out forwards; }
     .splash-actions { margin-top: 22px; display: flex; gap: 10px; }
-    @keyframes pulseGlow { from { transform: scale(0.98); opacity: 0.9; } to { transform: scale(1.03); opacity: 1; } }
     @keyframes loadBar { from { width: 0%; } to { width: 100%; } }
 
-    /* Pantalla de Login */
+    /* Login */
     .login-screen {
       position: fixed; inset: 0; z-index: 500;
       display: flex; align-items: center; justify-content: center; padding: 20px;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(229,9,20,0.22), transparent 45%),
-        radial-gradient(circle at 80% 80%, rgba(229,9,20,0.12), transparent 40%),
-        #0b0b0d;
+      background: #0b0b0d;
     }
     .login-screen.hidden { display: none; }
     .login-box {
       width: 100%; max-width: 440px;
-      background: rgba(20, 20, 23, 0.94);
+      background: #141417;
       border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 14px; padding: 40px 36px;
-      box-shadow: 0 28px 70px rgba(0,0,0,0.85);
+      border-radius: 14px; padding: 36px 32px;
     }
     .login-brand { font-size: 2.2rem; font-weight: 900; letter-spacing: 2px; color: var(--red); text-transform: uppercase; text-align: center; margin-bottom: 6px; }
     .login-brand span { color: #fff; }
-    .login-subtitle { text-align: center; color: var(--text-muted); font-size: 0.92rem; margin-bottom: 28px; }
+    .login-subtitle { text-align: center; color: var(--text-muted); font-size: 0.92rem; margin-bottom: 24px; }
 
     .app-shell.hidden { display: none; }
 
     .navbar {
-      position: fixed; top: 0; left: 0; right: 0; height: 70px; padding: 0 4%;
+      position: fixed; top: 0; left: 0; right: 0; height: 68px; padding: 0 4%;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       background: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0) 100%);
-      z-index: 100; transition: background 0.3s ease;
+      z-index: 100; transition: background 0.25s ease;
     }
-    .navbar.scrolled { background: rgba(11, 11, 13, 0.96); box-shadow: 0 2px 12px rgba(0,0,0,0.6); }
-    .nav-left { display: flex; align-items: center; gap: 24px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .navbar.scrolled { background: rgba(11, 11, 13, 0.97); }
+    .nav-left { display: flex; align-items: center; gap: 20px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
     .nav-left::-webkit-scrollbar { display: none; }
-    .brand { font-size: 1.65rem; font-weight: 900; letter-spacing: 2px; color: var(--red); text-transform: uppercase; user-select: none; flex-shrink: 0; }
+    .brand { font-size: 1.55rem; font-weight: 900; letter-spacing: 2px; color: var(--red); text-transform: uppercase; user-select: none; flex-shrink: 0; }
     .brand span { color: #fff; }
-    .nav-links { display: flex; gap: 8px; list-style: none; flex-shrink: 0; }
+    .nav-links { display: flex; gap: 6px; list-style: none; flex-shrink: 0; }
     .nav-links button {
-      background: none; border: 2px solid transparent; color: #ddd; font-size: 0.92rem;
-      cursor: pointer; padding: 6px 10px; border-radius: 6px; transition: color 0.2s, background 0.2s; white-space: nowrap;
+      background: none; border: 2px solid transparent; color: #ddd; font-size: 0.9rem;
+      cursor: pointer; padding: 6px 10px; border-radius: 6px; white-space: nowrap;
     }
     .nav-links button:hover, .nav-links button.active {
       color: #fff; background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.25);
@@ -104,18 +96,23 @@
     .icon-btn {
       background: rgba(255,255,255,0.1); border: 2px solid transparent; color: #fff;
       width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; font-size: 1.02rem;
-      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
     }
-    .icon-btn:hover { background: rgba(255,255,255,0.22); border-color: var(--focus); transform: scale(1.08); }
+    .icon-btn:hover { background: rgba(255,255,255,0.22); }
     .status-badge {
-      font-size: 0.76rem; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.75rem; padding: 4px 10px; border-radius: 999px;
       background: rgba(34,197,94,0.18); border: 1px solid rgba(34,197,94,0.5); color: #86efac; white-space: nowrap;
     }
+    .sync-pill {
+      display: none; font-size: 0.75rem; padding: 4px 10px; border-radius: 999px;
+      background: rgba(229,9,20,0.22); border: 1px solid var(--red); color: #fff; white-space: nowrap;
+      cursor: pointer;
+    }
+    .sync-pill.active { display: inline-flex; align-items: center; gap: 6px; }
 
     .hero {
-      position: relative; height: 66vh; min-height: 390px;
-      display: flex; align-items: flex-end; padding: 0 4% 5%;
+      position: relative; height: 60vh; min-height: 360px;
+      display: flex; align-items: flex-end; padding: 0 4% 4%;
       background-size: cover; background-position: center 20%;
     }
     .hero::before {
@@ -124,42 +121,37 @@
                   linear-gradient(to top, rgba(11,11,13,1) 0%, rgba(11,11,13,0) 40%);
     }
     .hero-content { position: relative; z-index: 2; max-width: 640px; }
-    .hero-logo { max-width: 400px; max-height: 115px; object-fit: contain; margin-bottom: 12px; display: none; filter: drop-shadow(0 4px 14px rgba(0,0,0,0.8)); }
-    .hero-title { font-size: clamp(2rem, 4.5vw, 3.4rem); font-weight: 800; line-height: 1.1; margin-bottom: 12px; text-shadow: 0 4px 20px rgba(0,0,0,0.7); }
-    .hero-meta { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 0.92rem; color: #ddd; flex-wrap: wrap; }
+    .hero-logo { max-width: 380px; max-height: 105px; object-fit: contain; margin-bottom: 10px; display: none; }
+    .hero-title { font-size: clamp(1.9rem, 4.2vw, 3.2rem); font-weight: 800; line-height: 1.1; margin-bottom: 10px; }
+    .hero-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 0.9rem; color: #ddd; flex-wrap: wrap; }
     .match-badge { color: #46d369; font-weight: 700; }
-    .hero-overview { font-size: 1.02rem; line-height: 1.5; color: #e2e2e6; margin-bottom: 20px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-overview { font-size: 0.98rem; line-height: 1.48; color: #e2e2e6; margin-bottom: 18px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
     .btn {
-      padding: 10px 20px; border-radius: 6px; font-size: 0.94rem; font-weight: 700;
+      padding: 10px 18px; border-radius: 6px; font-size: 0.92rem; font-weight: 700;
       border: 2px solid transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
-      transition: transform 0.18s, background 0.2s, border-color 0.2s;
     }
     .btn-play { background: #fff; color: #000; }
-    .btn-play:hover { background: #e6e6e6; border-color: var(--red); transform: scale(1.04); }
-    .btn-info { background: rgba(109,109,110,0.7); color: #fff; }
-    .btn-info:hover { background: rgba(109,109,110,0.95); border-color: #fff; transform: scale(1.04); }
-    .btn-red { background: var(--red); color: #fff; width: 100%; justify-content: center; padding: 13px; }
-    .btn-red:hover { background: var(--red-hover); border-color: #fff; }
+    .btn-info { background: rgba(109,109,110,0.75); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; width: 100%; justify-content: center; padding: 12px; }
     .btn-ghost { background: #2c2c32; color: #fff; }
-    .btn-ghost:hover { background: #3f3f46; border-color: #fff; }
     .btn-active { background: var(--red) !important; border-color: #fff !important; }
 
-    /* Barra de filtros */
+    /* Filtros */
     .filter-bar {
       position: relative; z-index: 6;
-      margin: 0 4% 22px; padding: 14px 16px;
+      margin: 0 4% 20px; padding: 12px 14px;
       background: #141418; border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 10px; display: flex; flex-direction: column; gap: 12px;
+      border-radius: 10px; display: flex; flex-direction: column; gap: 10px;
     }
-    .filter-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .filter-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .filter-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .season-select, .player-select {
       background: #232329; color: #fff; border: 1px solid #52525b;
-      padding: 7px 12px; border-radius: 6px; font-size: 0.84rem; cursor: pointer;
+      padding: 7px 10px; border-radius: 6px; font-size: 0.84rem; cursor: pointer;
     }
     .view-toggle { display: flex; gap: 6px; }
-    .view-btn { background: #232329; color: #d4d4d8; border: 1px solid #3f3f46; padding: 6px 12px; border-radius: 6px; font-size: 0.84rem; cursor: pointer; font-weight: 600; }
+    .view-btn { background: #232329; color: #d4d4d8; border: 1px solid #3f3f46; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
     .view-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
 
     .actor-pill {
@@ -173,101 +165,91 @@
     .az-btn {
       background: #202026; color: #ccc; border: 1px solid transparent;
       min-width: 28px; height: 28px; padding: 0 6px; border-radius: 5px;
-      font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer;
     }
-    .az-btn:hover { background: #32323a; color: #fff; }
     .az-btn.active { background: var(--red); color: #fff; }
 
     main { position: relative; z-index: 5; padding-bottom: 60px; }
-    .row { margin-bottom: 28px; padding: 0 4%; }
-    .row-title { font-size: 1.22rem; font-weight: 700; margin-bottom: 10px; color: #f1f1f3; }
-    .carousel { display: flex; gap: 14px; overflow-x: auto; padding: 10px 4px 16px; scroll-behavior: smooth; scrollbar-width: none; }
+    .row { margin-bottom: 24px; padding: 0 4%; }
+    .row-title { font-size: 1.18rem; font-weight: 700; margin-bottom: 8px; color: #f1f1f3; }
+    .carousel { display: flex; gap: 12px; overflow-x: auto; padding: 8px 4px 14px; scrollbar-width: none; }
     .carousel::-webkit-scrollbar { display: none; }
 
-    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 16px; padding: 10px 0 20px; }
+    .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; padding: 8px 0 20px; }
 
     .card {
-      flex: 0 0 175px; height: 256px; border-radius: 8px; background: var(--bg-card);
+      flex: 0 0 165px; height: 242px; border-radius: 8px; background: var(--bg-card);
       position: relative; overflow: hidden; cursor: pointer; border: 3px solid transparent;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transform: translateZ(0);
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
     .catalog-grid .card { width: 100%; flex: none; }
     .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .card-fallback { width: 100%; height: 100%; display: flex; align-items: flex-end; padding: 14px; background: linear-gradient(135deg, #27272a, #18181b 55%, #3b0d11); font-weight: 700; font-size: 0.92rem; }
-    .card-overlay { position: absolute; inset: auto 0 0 0; padding: 28px 10px 10px; background: linear-gradient(to top, rgba(0,0,0,0.92), transparent); font-size: 0.84rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .card-badge { position: absolute; top: 8px; right: 8px; background: rgba(0,0,0,0.75); color: #46d369; border-radius: 999px; padding: 2px 7px; font-size: 0.72rem; font-weight: 700; }
-    .card-fav-badge { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,0.7); color: #f43f5e; border-radius: 50%; width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; }
+    .card-fallback { width: 100%; height: 100%; display: flex; align-items: flex-end; padding: 12px; background: linear-gradient(135deg, #27272a, #18181b 55%, #3b0d11); font-weight: 700; font-size: 0.88rem; }
+    .card-overlay { position: absolute; inset: auto 0 0 0; padding: 24px 8px 8px; background: linear-gradient(to top, rgba(0,0,0,0.92), transparent); font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-badge { position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,0.78); color: #46d369; border-radius: 999px; padding: 2px 7px; font-size: 0.7rem; font-weight: 700; }
+    .card-fav-badge { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,0.75); color: #f43f5e; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 0.74rem; }
     .progress-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: rgba(255,255,255,0.25); }
     .progress-fill { height: 100%; background: var(--red); }
-    .card:hover, .card.tv-focus { transform: scale(1.07); border-color: var(--focus); box-shadow: 0 10px 28px rgba(0,0,0,0.85); z-index: 10; }
+    .card:hover, .card.tv-focus { transform: scale(1.05); border-color: var(--focus); z-index: 10; }
 
-    .form-group { margin-bottom: 16px; }
+    .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; }
-    .form-group input { width: 100%; padding: 12px 14px; background: #232329; border: 1px solid #3f3f46; border-radius: 6px; color: #fff; font-size: 0.96rem; }
-    .alert-error { background: rgba(229, 9, 20, 0.15); border: 1px solid rgba(229, 9, 20, 0.5); color: #fecaca; padding: 10px 12px; border-radius: 6px; font-size: 0.85rem; line-height: 1.4; margin-bottom: 14px; display: none; }
+    .form-group input { width: 100%; padding: 11px 12px; background: #232329; border: 1px solid #3f3f46; border-radius: 6px; color: #fff; font-size: 0.94rem; }
+    .alert-error { background: rgba(229, 9, 20, 0.15); border: 1px solid rgba(229, 9, 20, 0.5); color: #fecaca; padding: 10px 12px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 12px; display: none; }
 
     /* Modales */
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.84); display: none; align-items: center; justify-content: center; z-index: 400; padding: 20px; overflow-y: auto; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.86); display: none; align-items: center; justify-content: center; z-index: 400; padding: 16px; overflow-y: auto; }
     .modal-backdrop.open { display: flex; }
-    .modal { background: #141417; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; width: 100%; max-width: 920px; max-height: 92vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.85); }
-    .modal-sm { max-width: 480px; }
-    .modal-body { padding: 16px 24px 24px; }
-    .detail-hero { height: 270px; background-size: cover; background-position: center; position: relative; display: flex; align-items: flex-end; padding: 24px; }
+    .modal { background: #141417; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; width: 100%; max-width: 900px; max-height: 92vh; overflow-y: auto; }
+    .modal-sm { max-width: 500px; }
+    .modal-body { padding: 16px 22px 22px; }
+    .detail-hero { height: 250px; background-size: cover; background-position: center; position: relative; display: flex; align-items: flex-end; padding: 20px; }
     .detail-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #141417 5%, rgba(20,20,23,0.3) 100%); }
-    .detail-logo { position: relative; z-index: 2; max-width: 340px; max-height: 96px; object-fit: contain; display: none; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.85)); }
-    .detail-hero h2 { position: relative; z-index: 2; font-size: 2rem; }
-    .close-abs { position: absolute; top: 14px; right: 14px; z-index: 3; background: rgba(0,0,0,0.65); color: #fff; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; }
-    .theme-mute-btn { position: absolute; top: 14px; right: 58px; z-index: 3; background: rgba(0,0,0,0.65); color: #fff; border: 1px solid rgba(255,255,255,0.2); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1rem; display: none; align-items: center; justify-content: center; }
+    .detail-logo { position: relative; z-index: 2; max-width: 320px; max-height: 90px; object-fit: contain; display: none; }
+    .detail-hero h2 { position: relative; z-index: 2; font-size: 1.9rem; }
+    .close-abs { position: absolute; top: 12px; right: 12px; z-index: 3; background: rgba(0,0,0,0.7); color: #fff; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.15rem; }
+    .theme-mute-btn { position: absolute; top: 12px; right: 54px; z-index: 3; background: rgba(0,0,0,0.7); color: #fff; border: 1px solid rgba(255,255,255,0.2); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1rem; display: none; align-items: center; justify-content: center; }
     .theme-mute-btn.visible { display: flex; }
+    .detail-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 
-    .detail-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
-
-    /* Reparto / Actores */
-    .cast-section { margin-top: 18px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 14px; }
-    .cast-list { display: flex; gap: 12px; overflow-x: auto; padding: 8px 2px 10px; scrollbar-width: none; }
+    /* Reparto */
+    .cast-section { margin-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px; }
+    .cast-list { display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px 8px; scrollbar-width: none; }
     .cast-list::-webkit-scrollbar { display: none; }
-    .cast-card {
-      flex: 0 0 92px; text-align: center; cursor: pointer;
-      padding: 6px; border-radius: 8px; border: 1px solid transparent;
-      transition: background 0.2s, border-color 0.2s;
-    }
-    .cast-card:hover, .cast-card.tv-focus { background: rgba(255,255,255,0.08); border-color: var(--red); }
-    .cast-photo {
-      width: 68px; height: 68px; border-radius: 50%; margin: 0 auto 6px;
-      background: #2c2c32; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
-    }
+    .cast-card { flex: 0 0 88px; text-align: center; cursor: pointer; padding: 6px; border-radius: 8px; border: 1px solid transparent; }
+    .cast-card.tv-focus { background: rgba(255,255,255,0.08); border-color: var(--red); }
+    .cast-photo { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 6px; background: #2c2c32; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
     .cast-photo img { width: 100%; height: 100%; object-fit: cover; }
-    .cast-name { font-size: 0.78rem; font-weight: 700; color: #f4f4f5; line-height: 1.2; }
-    .cast-role { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cast-name { font-size: 0.76rem; font-weight: 700; color: #f4f4f5; line-height: 1.2; }
+    .cast-role { font-size: 0.68rem; color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Temporadas y episodios */
-    .episodes-section { margin-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 18px; }
-    .episodes-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
-    .episodes-list { display: flex; flex-direction: column; gap: 12px; }
-    .episode-row { display: flex; gap: 14px; align-items: flex-start; padding: 12px; background: #1c1c21; border-radius: 8px; border: 2px solid transparent; cursor: pointer; transition: background 0.2s, border-color 0.2s; }
-    .episode-row:hover, .episode-row.tv-focus { background: #27272e; border-color: var(--red); }
-    .ep-num { font-size: 1.1rem; font-weight: 700; color: var(--text-muted); width: 28px; text-align: center; flex-shrink: 0; padding-top: 6px; }
-    .ep-thumb { position: relative; width: 130px; height: 74px; border-radius: 6px; background: #2c2c32; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 0.8rem; overflow: hidden; }
+    /* Episodios */
+    .episodes-section { margin-top: 18px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; }
+    .episodes-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
+    .episodes-list { display: flex; flex-direction: column; gap: 10px; }
+    .episode-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px; background: #1c1c21; border-radius: 8px; border: 2px solid transparent; cursor: pointer; }
+    .episode-row.tv-focus { background: #27272e; border-color: var(--red); }
+    .ep-num { font-size: 1.05rem; font-weight: 700; color: var(--text-muted); width: 26px; text-align: center; flex-shrink: 0; padding-top: 6px; }
+    .ep-thumb { position: relative; width: 120px; height: 68px; border-radius: 6px; background: #2c2c32; flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .ep-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .ep-info { flex: 1; min-width: 0; }
-    .ep-title { font-weight: 700; font-size: 0.96rem; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .ep-duration { font-size: 0.82rem; color: var(--text-muted); white-space: nowrap; }
-    .ep-overview { font-size: 0.88rem; color: #b8b8c0; line-height: 1.45; margin-top: 4px; }
+    .ep-title { font-weight: 700; font-size: 0.94rem; margin-bottom: 4px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .ep-duration { font-size: 0.8rem; color: var(--text-muted); }
+    .ep-overview { font-size: 0.84rem; color: #b8b8c0; line-height: 1.4; }
     .ep-actions { display: flex; flex-direction: column; gap: 6px; align-items: center; flex-shrink: 0; }
-    .ep-mark-btn { background: rgba(255,255,255,0.08); color: #ddd; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 4px 8px; font-size: 0.74rem; cursor: pointer; white-space: nowrap; }
+    .ep-mark-btn { background: rgba(255,255,255,0.08); color: #ddd; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 4px 8px; font-size: 0.72rem; cursor: pointer; }
     .ep-mark-btn.watched { background: rgba(70,211,105,0.2); border-color: #46d369; color: #86efac; }
 
-    /* Lista de perfiles */
-    .profile-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; margin-bottom: 16px; }
-    .profile-card {
-      background: #232329; border: 2px solid transparent; border-radius: 10px;
-      padding: 14px 10px; text-align: center; cursor: pointer;
-    }
-    .profile-card:hover, .profile-card.active, .profile-card.tv-focus { border-color: var(--red); background: #2d2d35; }
-    .profile-avatar {
-      width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 8px;
-      background: var(--red); color: #fff; font-weight: 900; font-size: 1.3rem;
-      display: flex; align-items: center; justify-content: center;
+    /* Perfiles y Salas SyncPlay */
+    .profile-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .profile-card { background: #232329; border: 2px solid transparent; border-radius: 10px; padding: 12px 8px; text-align: center; cursor: pointer; }
+    .profile-card.active, .profile-card.tv-focus { border-color: var(--red); background: #2d2d35; }
+    .profile-avatar { width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 6px; background: var(--red); color: #fff; font-weight: 900; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+
+    .sync-group-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; background: #202026; border: 1px solid #3f3f46; border-radius: 8px; margin-bottom: 8px;
     }
 
     /* Reproductor */
@@ -275,50 +257,46 @@
     .player-overlay.open { display: flex; }
     .player-overlay.controls-hidden { cursor: none; }
     .player-overlay.controls-hidden .player-top, .player-overlay.controls-hidden .player-bottom { opacity: 0; pointer-events: none; }
-
     .player-top {
-      position: absolute; top: 0; left: 0; right: 0; padding: 14px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.92), transparent); z-index: 10; transition: opacity 0.3s ease;
+      position: absolute; top: 0; left: 0; right: 0; padding: 12px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.92), transparent); z-index: 10; transition: opacity 0.25s ease;
     }
-    .player-top-left { display: flex; align-items: center; gap: 14px; }
-    .player-controls-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .player-top-left { display: flex; align-items: center; gap: 12px; }
+    .player-controls-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .player-overlay video { width: 100%; height: 100%; background: #000; }
-
     .player-bottom {
-      position: absolute; bottom: 0; left: 0; right: 0; padding: 16px 24px 20px;
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 14px 20px 18px;
       background: linear-gradient(to top, rgba(0,0,0,0.94), transparent);
-      z-index: 11; display: flex; flex-direction: column; gap: 10px; transition: opacity 0.3s ease;
+      z-index: 11; display: flex; flex-direction: column; gap: 8px; transition: opacity 0.25s ease;
     }
-    .timeline-row { display: flex; align-items: center; gap: 12px; }
-    .time-label { font-size: 0.85rem; color: #e4e4e7; font-variant-numeric: tabular-nums; min-width: 58px; text-align: center; }
+    .timeline-row { display: flex; align-items: center; gap: 10px; }
+    .time-label { font-size: 0.84rem; color: #e4e4e7; font-variant-numeric: tabular-nums; min-width: 54px; text-align: center; }
     .seek-slider { flex: 1; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.28); outline: none; cursor: pointer; }
     .seek-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--red); cursor: pointer; border: 2px solid #fff; }
-    .bottom-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .bottom-left-btns { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .bottom-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .bottom-left-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    .skip-intro-btn { position: absolute; bottom: 118px; right: 28px; z-index: 15; background: rgba(255,255,255,0.94); color: #000; border: 2px solid #fff; padding: 10px 22px; border-radius: 6px; font-weight: 800; font-size: 0.95rem; cursor: pointer; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.7); }
+    .skip-intro-btn { position: absolute; bottom: 112px; right: 24px; z-index: 15; background: rgba(255,255,255,0.94); color: #000; border: 2px solid #fff; padding: 9px 20px; border-radius: 6px; font-weight: 800; font-size: 0.92rem; cursor: pointer; display: none; }
     .skip-intro-btn.visible { display: inline-flex; }
 
-    .next-ep-overlay { position: absolute; bottom: 118px; right: 28px; z-index: 16; background: rgba(20,20,23,0.96); border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 16px 20px; width: 330px; display: none; box-shadow: 0 12px 32px rgba(0,0,0,0.85); }
+    .next-ep-overlay { position: absolute; bottom: 112px; right: 24px; z-index: 16; background: rgba(20,20,23,0.96); border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 14px 18px; width: 320px; display: none; }
     .next-ep-overlay.visible { display: block; }
-    .next-ep-overlay h4 { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 6px; }
-    .next-ep-overlay p { font-size: 1rem; font-weight: 700; margin-bottom: 12px; }
+    .next-ep-overlay h4 { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 4px; }
+    .next-ep-overlay p { font-size: 0.96rem; font-weight: 700; margin-bottom: 10px; }
     .next-ep-actions { display: flex; gap: 8px; }
 
-    .player-status { position: absolute; bottom: 96px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 0.9rem; z-index: 12; display: none; text-align: center; border: 1px solid rgba(255,255,255,0.15); }
+    .player-status { position: absolute; bottom: 92px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.88); color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 0.88rem; z-index: 12; display: none; text-align: center; border: 1px solid rgba(255,255,255,0.15); }
 
-    .search-box { position: fixed; top: 76px; right: 4%; background: #141417; border: 1px solid #3f3f46; border-radius: 8px; padding: 10px; display: none; z-index: 150; width: 290px; box-shadow: 0 12px 30px rgba(0,0,0,0.7); }
+    .search-box { position: fixed; top: 72px; right: 4%; background: #141417; border: 1px solid #3f3f46; border-radius: 8px; padding: 10px; display: none; z-index: 150; width: 290px; }
     .search-box.open { display: block; }
     .search-box input { width: 100%; padding: 8px 12px; background: #232329; border: 1px solid #52525b; border-radius: 6px; color: #fff; }
 
-    /* Toast aviso doble Atrás */
     .exit-toast {
       position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
-      background: rgba(20,20,23,0.95); color: #fff; padding: 12px 24px;
-      border-radius: 999px; border: 1px solid var(--red); font-size: 0.95rem;
-      z-index: 9999; box-shadow: 0 8px 24px rgba(0,0,0,0.8);
-      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+      background: rgba(20,20,23,0.96); color: #fff; padding: 10px 22px;
+      border-radius: 999px; border: 1px solid var(--red); font-size: 0.92rem;
+      z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
     }
     .exit-toast.visible { opacity: 1; }
   </style>
@@ -327,20 +305,20 @@
 
   <div class="exit-toast" id="exitToast">Pulsa Atrás otra vez para salir de TotalServer</div>
 
-  <!-- Intro de carga retro -->
+  <!-- Intro -->
   <div class="splash-screen" id="splashScreen">
     <div class="splash-logo">TOTAL<span>SERVER</span></div>
     <div class="splash-sub">Cargando biblioteca...</div>
     <div class="splash-bar"><div class="splash-bar-fill"></div></div>
     <div class="splash-actions">
-      <button class="btn btn-ghost" id="splashAudioBtn" style="padding:8px 16px;font-size:0.85rem;">🔊 Sonido retro</button>
-      <button class="btn btn-ghost" id="splashSkipBtn" style="padding:8px 16px;font-size:0.85rem;">Entrar →</button>
+      <button class="btn btn-ghost" id="splashAudioBtn" style="padding:8px 14px;font-size:0.84rem;">🔊 Sonido</button>
+      <button class="btn btn-ghost" id="splashSkipBtn" style="padding:8px 14px;font-size:0.84rem;">Entrar →</button>
     </div>
   </div>
 
   <audio id="themeAudio" loop></audio>
 
-  <!-- Pantalla de Login -->
+  <!-- Login -->
   <div class="login-screen hidden" id="loginScreen">
     <form class="login-box" id="loginForm">
       <div class="login-brand">TOTAL<span>SERVER</span></div>
@@ -362,7 +340,7 @@
     </form>
   </div>
 
-  <!-- Aplicación principal -->
+  <!-- App -->
   <div class="app-shell hidden" id="appShell">
     <header class="navbar" id="navbar">
       <div class="nav-left">
@@ -373,13 +351,16 @@
           <li><button data-filter="favorites">Favoritos</button></li>
           <li><button data-filter="Movie">Películas</button></li>
           <li><button data-filter="Series">Series</button></li>
+          <li><button data-filter="BoxSet">Sagas</button></li>
         </ul>
       </div>
       <div class="nav-right">
+        <span class="sync-pill" id="syncPill" title="Sala Ver Juntos activa">🔗 En sala</span>
         <span class="status-badge" id="statusBadge">Conectado</span>
-        <button class="icon-btn" id="btnProfiles" title="Cambiar de usuario / Perfil">👥</button>
-        <button class="icon-btn" id="btnRandom" title="Aleatorio (Serie o Película)">🎲</button>
-        <button class="icon-btn" id="btnSearch" title="Buscar por título o actor">🔍</button>
+        <button class="icon-btn" id="btnSyncPlay" title="Ver juntos (SyncPlay)">🔗</button>
+        <button class="icon-btn" id="btnProfiles" title="Cambiar de usuario">👥</button>
+        <button class="icon-btn" id="btnRandom" title="Aleatorio">🎲</button>
+        <button class="icon-btn" id="btnSearch" title="Buscar título o actor">🔍</button>
         <button class="icon-btn" id="btnLogout" title="Cerrar sesión">🚪</button>
       </div>
     </header>
@@ -404,22 +385,18 @@
     <section class="filter-bar" id="filterBar">
       <div class="filter-top">
         <div class="filter-group">
-          <label for="moodSelect" style="font-size:0.86rem;color:var(--text-muted);">¿Qué veo hoy?:</label>
-          <select class="season-select" id="moodSelect">
-            <option value="">Cualquier estado de ánimo</option>
-            <option value="laugh">😂 Para reír / desconectar</option>
+          <select class="season-select" id="moodSelect" title="¿Qué veo hoy?">
+            <option value="">¿Qué veo hoy?</option>
+            <option value="laugh">😂 Reír / desconectar</option>
             <option value="tension">🔥 Tensión / Adrenalina</option>
-            <option value="drama">🛋️ Noche de manta / Drama</option>
+            <option value="drama">🛋️ Manta / Drama</option>
             <option value="short">⏱️ Algo corto (&lt; 95 min)</option>
           </select>
-
-          <label for="genreSelect" style="font-size:0.86rem;color:var(--text-muted);">Género:</label>
           <select class="season-select" id="genreSelect">
             <option value="">Todos los géneros</option>
           </select>
-
           <span class="actor-pill" id="actorPill">Actor: <span id="actorPillName"></span> <button id="clearActorBtn" style="background:none;border:none;color:#fff;cursor:pointer;font-weight:900;">✕</button></span>
-          <button class="btn btn-ghost" id="btnClearFilters" style="padding:6px 12px;font-size:0.8rem;">Limpiar filtros</button>
+          <button class="btn btn-ghost" id="btnClearFilters" style="padding:6px 10px;font-size:0.8rem;">Limpiar</button>
         </div>
         <div class="view-toggle">
           <button class="view-btn active" id="viewRowsBtn">☰ Filas</button>
@@ -432,19 +409,51 @@
     <main id="rowsContainer"></main>
   </div>
 
-  <!-- Modal Perfiles / Cambio rápido de usuario -->
+  <!-- Modal Ver Juntos (SyncPlay) -->
+  <div class="modal-backdrop" id="syncPlayModal">
+    <div class="modal modal-sm">
+      <div class="modal-body" style="padding:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3 style="font-size:1.25rem;">🔗 Ver juntos (SyncPlay)</h3>
+          <button class="icon-btn" id="closeSyncPlayModal" style="width:32px;height:32px;">✕</button>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:14px;">
+          Crea una sala o únete a una existente para ver la misma película o serie sincronizada entre dos dispositivos.
+        </p>
+        <div id="syncActiveBox" style="display:none;background:rgba(229,9,20,0.16);border:1px solid var(--red);border-radius:8px;padding:12px;margin-bottom:14px;">
+          <div style="font-size:0.88rem;font-weight:700;margin-bottom:8px;" id="syncActiveLabel">Conectado a sala</div>
+          <button class="btn btn-ghost" id="btnLeaveSyncGroup" style="width:100%;justify-content:center;padding:8px;">Salir de la sala</button>
+        </div>
+        <div class="form-group">
+          <label for="syncGroupName">Nombre de nueva sala</label>
+          <input type="text" id="syncGroupName" placeholder="Ej: Noche de cine" />
+        </div>
+        <button class="btn btn-red" id="btnCreateSyncGroup" style="margin-bottom:16px;">+ Crear sala y entrar</button>
+        <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:0.9rem;">Salas activas en Jellyfin</strong>
+            <button class="btn btn-ghost" id="btnRefreshSyncGroups" style="padding:4px 10px;font-size:0.78rem;">↻ Actualizar</button>
+          </div>
+          <div id="syncGroupsList"><p style="color:var(--text-muted);font-size:0.85rem;">Cargando salas...</p></div>
+        </div>
+        <div class="alert-error" id="syncError" style="margin-top:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Perfiles -->
   <div class="modal-backdrop" id="profilesModal">
     <div class="modal modal-sm">
-      <div class="modal-body" style="padding:24px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div class="modal-body" style="padding:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <h3 style="font-size:1.25rem;">👥 Cambiar de usuario</h3>
           <button class="icon-btn" id="closeProfilesModal" style="width:32px;height:32px;">✕</button>
         </div>
-        <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:14px;" id="profilesServerLabel"></p>
+        <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;" id="profilesServerLabel"></p>
         <div class="profile-list" id="profileList"></div>
         <div class="form-group">
           <label for="profilePassword">Contraseña (si el usuario la requiere)</label>
-          <input type="password" id="profilePassword" placeholder="Déjalo vacío si no tiene contraseña" />
+          <input type="password" id="profilePassword" placeholder="Vacío si no tiene" />
         </div>
         <div class="alert-error" id="profileError"></div>
         <button class="btn btn-red" id="btnSwitchProfile">Entrar con usuario seleccionado</button>
@@ -452,19 +461,19 @@
     </div>
   </div>
 
-  <!-- Modal Aleatorio (Serie o Película al azar) -->
+  <!-- Modal Aleatorio -->
   <div class="modal-backdrop" id="randomModal">
     <div class="modal modal-sm">
-      <div class="modal-body" style="padding:24px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div class="modal-body" style="padding:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <h3 style="font-size:1.25rem;">🎲 Modo Aleatorio</h3>
           <button class="icon-btn" id="closeRandomModal" style="width:32px;height:32px;">✕</button>
         </div>
-        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;">Elige una serie (evita repetir los últimos 10 episodios):</p>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:10px;">Elige una serie (evita repetir los últimos 10 episodios):</p>
         <div class="form-group">
           <select class="season-select" id="randomSeriesSelect" style="width:100%;padding:10px;"></select>
         </div>
-        <button class="btn btn-red" id="btnPlayRandomSeries" style="margin-bottom:12px;">▶ Poner capítulo aleatorio</button>
+        <button class="btn btn-red" id="btnPlayRandomSeries" style="margin-bottom:10px;">▶ Poner capítulo aleatorio</button>
         <button class="btn btn-ghost" id="btnPlayRandomMovie" style="width:100%;justify-content:center;padding:12px;">🎬 Sorpréndeme (Película al azar)</button>
       </div>
     </div>
@@ -480,24 +489,24 @@
         <h2 id="detailTitle"></h2>
       </div>
       <div class="modal-body">
-        <div class="hero-meta" id="detailMeta" style="margin-bottom:12px;"></div>
-        <p id="detailOverview" style="line-height:1.6;color:#d4d4d8;margin-bottom:18px;"></p>
+        <div class="hero-meta" id="detailMeta" style="margin-bottom:10px;"></div>
+        <p id="detailOverview" style="line-height:1.55;color:#d4d4d8;margin-bottom:16px;"></p>
         <div class="detail-actions">
           <button class="btn btn-play" id="detailPlayBtn">▶ Reproducir ahora</button>
+          <button class="btn btn-play" id="detailContinueEpBtn" style="display:none;">▶ Continuar</button>
           <button class="btn btn-ghost" id="detailRandomEpBtn" style="display:none;">🎲 Capítulo aleatorio</button>
           <button class="btn btn-ghost" id="detailFavBtn">♡ Favorito</button>
           <button class="btn btn-ghost" id="detailWatchedBtn">○ Marcar visto</button>
         </div>
 
-        <!-- Reparto / Actores -->
         <div class="cast-section" id="castSection" style="display:none;">
-          <h3 style="font-size:1.05rem;margin-bottom:8px;">Reparto principal (pulsa para ver biografía)</h3>
+          <h3 style="font-size:1.02rem;margin-bottom:8px;">Reparto principal (pulsa para ver biografía)</h3>
           <div class="cast-list" id="castList"></div>
         </div>
 
         <div class="episodes-section" id="episodesSection" style="display:none;">
           <div class="episodes-header">
-            <h3 style="font-size:1.2rem;">Episodios</h3>
+            <h3 style="font-size:1.15rem;" id="episodesSectionTitle">Episodios</h3>
             <select class="season-select" id="seasonSelect"></select>
           </div>
           <div class="episodes-list" id="episodesList"></div>
@@ -506,38 +515,35 @@
     </div>
   </div>
 
-  <!-- Modal Biografía del Actor -->
+  <!-- Modal Biografía Actor -->
   <div class="modal-backdrop" id="actorModal">
-    <div class="modal modal-sm" style="max-width:560px;">
-      <div class="modal-body" style="padding:24px;">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px;">
-          <div style="display:flex;gap:16px;align-items:center;">
-            <div id="actorModalPhoto" style="width:84px;height:84px;border-radius:50%;overflow:hidden;background:#2c2c32;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:2rem;">👤</div>
+    <div class="modal modal-sm" style="max-width:540px;">
+      <div class="modal-body" style="padding:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+          <div style="display:flex;gap:14px;align-items:center;">
+            <div id="actorModalPhoto" style="width:78px;height:78px;border-radius:50%;overflow:hidden;background:#2c2c32;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.8rem;">👤</div>
             <div>
-              <h3 id="actorModalName" style="font-size:1.35rem;margin-bottom:4px;">Actor</h3>
-              <p id="actorModalBirth" style="font-size:0.84rem;color:var(--text-muted);"></p>
+              <h3 id="actorModalName" style="font-size:1.3rem;margin-bottom:4px;">Actor</h3>
+              <p id="actorModalBirth" style="font-size:0.82rem;color:var(--text-muted);"></p>
             </div>
           </div>
           <button class="icon-btn" id="closeActorModal" style="width:32px;height:32px;">✕</button>
         </div>
-        <div id="actorModalBio" style="font-size:0.92rem;line-height:1.6;color:#d4d4d8;max-height:240px;overflow-y:auto;margin-bottom:18px;">Cargando biografía...</div>
+        <div id="actorModalBio" style="font-size:0.9rem;line-height:1.55;color:#d4d4d8;max-height:220px;overflow-y:auto;margin-bottom:16px;">Cargando biografía...</div>
         <button class="btn btn-red" id="btnFilterByActorModal">🎬 Ver sus películas y series</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Temporizador de Apagado -->
+  <!-- Modal Apagado -->
   <div class="modal-backdrop" id="sleepModal">
     <div class="modal modal-sm">
-      <div class="modal-body" style="padding:24px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div class="modal-body" style="padding:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
           <h3 style="font-size:1.25rem;">🌙 Apagado automático</h3>
           <button class="icon-btn" id="closeSleepModal" style="width:32px;height:32px;">✕</button>
         </div>
-        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:14px;">
-          Seguirá reproduciendo películas o episodios automáticamente hasta que el contador llegue a 0 (sale directo al menú principal sin avisos):
-        </p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
           <button class="btn btn-ghost sleep-preset" data-min="15" style="padding:8px 12px;font-size:0.85rem;">15 min</button>
           <button class="btn btn-ghost sleep-preset" data-min="30" style="padding:8px 12px;font-size:0.85rem;">30 min</button>
           <button class="btn btn-ghost sleep-preset" data-min="60" style="padding:8px 12px;font-size:0.85rem;">60 min</button>
@@ -559,30 +565,26 @@
   <div class="player-overlay" id="playerOverlay">
     <div class="player-top">
       <div class="player-top-left">
-        <button class="btn btn-ghost" id="closePlayer" style="padding:8px 14px;">← Volver</button>
-        <span id="playerTitle" style="font-weight:700;font-size:1.05rem;"></span>
+        <button class="btn btn-ghost" id="closePlayer" style="padding:7px 12px;">← Volver</button>
+        <span id="playerTitle" style="font-weight:700;font-size:1rem;"></span>
       </div>
-      <div class="player-controls-right" id="playerTrackControls">
-        <select class="player-select" id="speedSelect" title="Velocidad de reproducción">
+      <div class="player-controls-right">
+        <select class="player-select" id="speedSelect">
           <option value="0.75">0.75x</option>
           <option value="1" selected>1x</option>
           <option value="1.25">1.25x</option>
           <option value="1.5">1.5x</option>
           <option value="2">2x</option>
         </select>
-        <select class="player-select" id="qualitySelect" title="Calidad de vídeo">
+        <select class="player-select" id="qualitySelect">
           <option value="8000000">1080p (8 Mbps)</option>
           <option value="4000000">720p (4 Mbps)</option>
           <option value="1500000">480p (1.5 Mbps)</option>
           <option value="0">Original / Máx</option>
         </select>
-        <select class="player-select" id="audioSelect" title="Pista de audio">
-          <option value="">Audio: Predet.</option>
-        </select>
-        <select class="player-select" id="subSelect" title="Subtítulos">
-          <option value="">CC: Off</option>
-        </select>
-        <button class="btn btn-ghost" id="openExternalBtn" style="padding:7px 12px;font-size:0.82rem;">↗ Directo</button>
+        <select class="player-select" id="audioSelect"><option value="">Audio: Predet.</option></select>
+        <select class="player-select" id="subSelect"><option value="">CC: Off</option></select>
+        <button class="btn btn-ghost" id="openExternalBtn" style="padding:6px 10px;font-size:0.8rem;">↗ Directo</button>
       </div>
     </div>
 
@@ -593,14 +595,14 @@
       <h4 id="nextEpCountdown">Siguiente en 8s</h4>
       <p id="nextEpTitle">Cargando...</p>
       <div class="next-ep-actions">
-        <button class="btn btn-play" id="nextEpPlayNow" style="padding:8px 14px;font-size:0.86rem;">▶ Ver ahora</button>
-        <button class="btn btn-ghost" id="nextEpCancel" style="padding:8px 14px;font-size:0.86rem;">Cancelar</button>
+        <button class="btn btn-play" id="nextEpPlayNow" style="padding:7px 12px;font-size:0.84rem;">▶ Ver ahora</button>
+        <button class="btn btn-ghost" id="nextEpCancel" style="padding:7px 12px;font-size:0.84rem;">Cancelar</button>
       </div>
     </div>
 
     <video id="videoEl" autoplay playsinline crossorigin="anonymous"></video>
 
-    <div class="player-bottom" id="playerBottom">
+    <div class="player-bottom">
       <div class="timeline-row">
         <span class="time-label" id="currentTimeLabel">0:00</span>
         <input type="range" class="seek-slider" id="seekSlider" min="0" max="100" value="0" />
@@ -608,65 +610,116 @@
       </div>
       <div class="bottom-actions">
         <div class="bottom-left-btns">
-          <button class="btn btn-ghost" id="playPauseBtn" style="padding:6px 14px;">⏸ Pausa</button>
-          <button class="btn btn-ghost" id="seekBackBtn" style="padding:6px 12px;font-size:0.86rem;">⏪ -30s</button>
-          <button class="btn btn-ghost" id="seekFwdBtn" style="padding:6px 12px;font-size:0.86rem;">+30s ⏩</button>
-          <button class="btn btn-ghost" id="nextEpManualBtn" style="padding:6px 12px;font-size:0.86rem;display:none;">⏭ Siguiente</button>
+          <button class="btn btn-ghost" id="playPauseBtn" style="padding:6px 12px;">⏸ Pausa</button>
+          <button class="btn btn-ghost" id="seekBackBtn" style="padding:6px 10px;font-size:0.84rem;">⏪ -30s</button>
+          <button class="btn btn-ghost" id="seekFwdBtn" style="padding:6px 10px;font-size:0.84rem;">+30s ⏩</button>
+          <button class="btn btn-ghost" id="nextEpManualBtn" style="padding:6px 10px;font-size:0.84rem;display:none;">⏭ Siguiente</button>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
-          <button class="btn btn-ghost" id="sleepTimerBtn" style="padding:6px 12px;font-size:0.86rem;">🌙 Apagado: Off</button>
-          <button class="btn btn-ghost" id="fullscreenBtn" style="padding:6px 12px;font-size:0.86rem;">⛶ Pantalla completa</button>
+          <button class="btn btn-ghost" id="sleepTimerBtn" style="padding:6px 10px;font-size:0.84rem;">🌙 Apagado: Off</button>
+          <button class="btn btn-ghost" id="fullscreenBtn" style="padding:6px 10px;font-size:0.84rem;">⛶ Pantalla completa</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const AUTH_CLIENT_HEADER = 'MediaBrowser Client="TotalServer", Device="AndroidTV-Web", DeviceId="totalserver-tv-01", Version="3.1.0"';
+    const AUTH_CLIENT_HEADER = 'MediaBrowser Client="TotalServer", Device="AndroidTV-Web", DeviceId="totalserver-tv-01", Version="3.2.0"';
+    const CACHE_KEY = 'totalserver_items_cache_v32';
+    const ROW_LIMIT = 40;
 
     let state = {
       serverUrl: '', accessToken: '', userId: '', username: '',
-      items: [], lastFiltered: [],
+      items: [], boxSets: [], lastFiltered: [],
       filter: 'all', genre: '', mood: '', letter: '', actor: '', actorId: '',
       viewMode: 'rows', search: '',
-      featured: null, activeItem: null, episodesCache: []
+      featured: null, activeItem: null, episodesCache: [], nextEpForSeries: null,
+      syncGroupId: '', syncGroupName: ''
     };
 
-    let hlsInstance = null;
-    let progressTimer = null;
-    let controlsTimer = null;
-    let nextEpTimer = null;
-    let nextQueueItem = null;
-    let autoAdvanceTriggered = false;
-    let autoMarkedWatched = false;
-    let introBounds = null;
-    let isSeekingSlider = false;
-    let currentOffsetSeconds = 0;
-    let currentDurationSeconds = 0;
-    let retroAudioCtx = null;
-    let selectedProfileUsername = '';
-    let activeActorModal = { id: '', name: '' };
-    let searchDebounce = null;
-
-    let sleepTimerInterval = null;
-    let sleepRemainingSeconds = 0;
-
-    let backPressCount = 0;
-    let backPressTimer = null;
+    let hlsInstance = null, progressTimer = null, controlsTimer = null, nextEpTimer = null;
+    let nextQueueItem = null, autoAdvanceTriggered = false, autoMarkedWatched = false;
+    let introBounds = null, isSeekingSlider = false, currentOffsetSeconds = 0, currentDurationSeconds = 0;
+    let retroAudioCtx = null, selectedProfileUsername = '', activeActorModal = { id: '', name: '' };
+    let searchDebounce = null, sleepTimerInterval = null, sleepRemainingSeconds = 0;
+    let backPressCount = 0, backPressTimer = null;
+    const personSearchCache = new Map();
 
     let currentPlayback = {
       itemId: null, itemType: null, seriesId: null, seriesName: null,
-      mediaSourceId: null, playSessionId: null,
-      directUrl: '', subtitleStreams: [], mode: 'hls'
+      mediaSourceId: null, playSessionId: null, directUrl: '', subtitleStreams: [], mode: 'hls'
     };
 
     const $ = id => document.getElementById(id);
 
-    // Historial de últimos 10 capítulos aleatorios por serie
-    function getRandomHistory() {
-      try { return JSON.parse(localStorage.getItem('totalserver_random_hist') || '{}'); }
-      catch { return {}; }
+    // SyncPlay (Ver Juntos)
+    async function syncPlayRequest(path, body = null, method = 'POST') {
+      const opts = { method, headers: { 'Authorization': authHeader(), 'Content-Type': 'application/json' } };
+      if (body) opts.body = JSON.stringify(body);
+      const res = await fetch(`${state.serverUrl}${path}`, opts);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const text = await res.text();
+      return text ? JSON.parse(text) : null;
     }
+
+    function updateSyncUI() {
+      const pill = $('syncPill');
+      if (state.syncGroupId) {
+        pill.textContent = `🔗 ${state.syncGroupName || 'En sala'}`;
+        pill.classList.add('active');
+        $('syncActiveBox').style.display = 'block';
+        $('syncActiveLabel').textContent = `Conectado a sala: ${state.syncGroupName || state.syncGroupId}`;
+      } else {
+        pill.classList.remove('active');
+        $('syncActiveBox').style.display = 'none';
+      }
+    }
+
+    async function loadSyncGroups() {
+      const list = $('syncGroupsList');
+      list.innerHTML = '<p style="color:var(--text-muted);font-size:0.84rem;">Cargando salas...</p>';
+      try {
+        const groups = await syncPlayRequest('/SyncPlay/List', null, 'GET');
+        list.innerHTML = '';
+        if (!groups || !groups.length) {
+          list.innerHTML = '<p style="color:var(--text-muted);font-size:0.84rem;">No hay salas activas ahora mismo.</p>';
+          return;
+        }
+        groups.forEach(g => {
+          const id = g.GroupId;
+          const name = g.GroupName || 'Sala';
+          const count = (g.Participants || []).length;
+          const div = document.createElement('div');
+          div.className = 'sync-group-item';
+          div.innerHTML = `<div><strong>${name}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${count} participante(s)</div></div>`;
+          const btn = document.createElement('button');
+          btn.className = 'btn btn-ghost';
+          btn.style.padding = '6px 12px'; btn.style.fontSize = '0.82rem';
+          btn.textContent = (state.syncGroupId === id) ? 'Activa' : 'Unirse';
+          btn.addEventListener('click', async () => {
+            try {
+              await syncPlayRequest('/SyncPlay/Join', { GroupId: id });
+              state.syncGroupId = id; state.syncGroupName = name;
+              updateSyncUI(); loadSyncGroups();
+            } catch (e) { $('syncError').textContent = `Error al unirse: ${e.message}`; $('syncError').style.display = 'block'; }
+          });
+          div.appendChild(btn);
+          list.appendChild(div);
+        });
+      } catch (e) {
+        list.innerHTML = `<p style="color:#fecaca;font-size:0.84rem;">Error al listar salas (${e.message}). Comprueba que SyncPlay esté habilitado en Jellyfin.</p>`;
+      }
+    }
+
+    function sendSyncCommand(action, positionTicks = null) {
+      if (!state.syncGroupId) return;
+      if (action === 'pause') syncPlayRequest('/SyncPlay/Pause', {}).catch(() => {});
+      if (action === 'unpause') syncPlayRequest('/SyncPlay/Unpause', {}).catch(() => {});
+      if (action === 'seek' && positionTicks !== null) syncPlayRequest('/SyncPlay/Seek', { PositionTicks: positionTicks }).catch(() => {});
+    }
+
+    // Historial aleatorio
+    function getRandomHistory() { try { return JSON.parse(localStorage.getItem('totalserver_random_hist') || '{}'); } catch { return {}; } }
     function recordRandomHistory(seriesId, episodeId) {
       const hist = getRandomHistory();
       const arr = hist[seriesId] || [];
@@ -675,78 +728,44 @@
       localStorage.setItem('totalserver_random_hist', JSON.stringify(hist));
     }
 
-    // Temporizador de apagado automático (sale directo al menú principal sin popup)
-    function formatSleepTime(secs) {
-      const m = Math.floor(secs / 60), s = secs % 60;
-      return `${m}:${String(s).padStart(2, '0')}`;
-    }
+    // Temporizador apagado
+    function formatSleepTime(secs) { return `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`; }
     function updateSleepButton() {
-      const btn = $('sleepTimerBtn');
-      if (!btn) return;
-      if (sleepRemainingSeconds > 0) {
-        btn.textContent = `🌙 ${formatSleepTime(sleepRemainingSeconds)}`;
-        btn.classList.add('btn-active');
-      } else {
-        btn.textContent = '🌙 Apagado: Off';
-        btn.classList.remove('btn-active');
-      }
+      const btn = $('sleepTimerBtn'); if (!btn) return;
+      if (sleepRemainingSeconds > 0) { btn.textContent = `🌙 ${formatSleepTime(sleepRemainingSeconds)}`; btn.classList.add('btn-active'); }
+      else { btn.textContent = '🌙 Apagado: Off'; btn.classList.remove('btn-active'); }
     }
-    function stopSleepTimer() {
-      if (sleepTimerInterval) { clearInterval(sleepTimerInterval); sleepTimerInterval = null; }
-      sleepRemainingSeconds = 0;
-      updateSleepButton();
-    }
+    function stopSleepTimer() { if (sleepTimerInterval) { clearInterval(sleepTimerInterval); sleepTimerInterval = null; } sleepRemainingSeconds = 0; updateSleepButton(); }
     function startSleepTimer(minutes) {
-      stopSleepTimer();
-      const mins = Math.max(1, parseInt(minutes, 10) || 0);
-      sleepRemainingSeconds = mins * 60;
-      updateSleepButton();
+      stopSleepTimer(); sleepRemainingSeconds = Math.max(1, parseInt(minutes, 10) || 0) * 60; updateSleepButton();
       sleepTimerInterval = setInterval(() => {
         sleepRemainingSeconds--;
         if (sleepRemainingSeconds <= 0) {
-          stopSleepTimer();
-          clearNextEpOverlay();
-          stopThemeSong();
-          $('sleepModal').classList.remove('open');
-          $('detailModal').classList.remove('open');
-          $('actorModal').classList.remove('open');
-          $('randomModal').classList.remove('open');
-          $('profilesModal').classList.remove('open');
-          closePlayer();
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-          updateSleepButton();
-        }
+          stopSleepTimer(); clearNextEpOverlay(); stopThemeSong();
+          ['sleepModal','detailModal','actorModal','randomModal','profilesModal','syncPlayModal'].forEach(id => $(id).classList.remove('open'));
+          closePlayer(); window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else updateSleepButton();
       }, 1000);
     }
 
     function playRetroIntroMusic() {
       try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return;
         if (!retroAudioCtx) retroAudioCtx = new AudioCtx();
         if (retroAudioCtx.state === 'suspended') retroAudioCtx.resume();
         const now = retroAudioCtx.currentTime;
-        const notes = [220, 261.63, 329.63, 440, 174.61, 220, 261.63, 349.23, 261.63, 329.63, 392, 523.25];
-        notes.forEach((freq, i) => {
-          const osc = retroAudioCtx.createOscillator();
-          const gain = retroAudioCtx.createGain();
-          osc.type = i % 2 === 0 ? 'sawtooth' : 'square';
-          osc.frequency.setValueAtTime(freq, now + i * 0.18);
-          const start = now + i * 0.18;
-          gain.gain.setValueAtTime(0.0001, start);
-          gain.gain.exponentialRampToValueAtTime(0.07, start + 0.03);
-          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.24);
-          osc.connect(gain); gain.connect(retroAudioCtx.destination);
-          osc.start(start); osc.stop(start + 0.26);
+        [220,261.63,329.63,440,174.61,220,261.63,349.23].forEach((f, i) => {
+          const osc = retroAudioCtx.createOscillator(), g = retroAudioCtx.createGain();
+          osc.type = i % 2 === 0 ? 'sawtooth' : 'square'; osc.frequency.setValueAtTime(f, now + i * 0.18);
+          g.gain.setValueAtTime(0.0001, now + i * 0.18); g.gain.exponentialRampToValueAtTime(0.06, now + i * 0.18 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.18 + 0.22);
+          osc.connect(g); g.connect(retroAudioCtx.destination); osc.start(now + i * 0.18); osc.stop(now + i * 0.18 + 0.24);
         });
       } catch {}
     }
     function hideSplash() {
       $('splashScreen').classList.add('hidden');
-      if (retroAudioCtx && retroAudioCtx.state === 'running') {
-        retroAudioCtx.close().catch(() => {}); retroAudioCtx = null;
-      }
+      if (retroAudioCtx && retroAudioCtx.state === 'running') { retroAudioCtx.close().catch(() => {}); retroAudioCtx = null; }
     }
 
     function saveConfig(cfg) { localStorage.setItem('totalserver_cfg', JSON.stringify(cfg)); }
@@ -756,39 +775,30 @@
     function normalizeUrl(url) { return url.trim().replace(/\/+$/, ''); }
     function authHeader() { return `${AUTH_CLIENT_HEADER}, Token="${state.accessToken}"`; }
 
-    function showLoginScreen() {
+    function showLoginScreen(errorMsg = '') {
       stopThemeSong();
-      $('loginScreen').classList.remove('hidden');
-      $('appShell').classList.add('hidden');
+      $('loginScreen').classList.remove('hidden'); $('appShell').classList.add('hidden');
       const cfg = loadConfig();
       if (cfg) { $('serverUrl').value = cfg.serverUrl || ''; $('username').value = cfg.username || ''; }
+      if (errorMsg) { $('authError').textContent = errorMsg; $('authError').style.display = 'block'; }
     }
     function showAppShell() { $('loginScreen').classList.add('hidden'); $('appShell').classList.remove('hidden'); }
 
     function formatRuntime(ticks) {
       if (!ticks) return '';
-      const mins = Math.round(ticks / 600000000);
-      const h = Math.floor(mins / 60), m = mins % 60;
+      const mins = Math.round(ticks / 600000000), h = Math.floor(mins / 60), m = mins % 60;
       return h > 0 ? `${h}h ${m}min` : `${m}min`;
     }
     function formatTime(secs) {
       if (!secs || isNaN(secs) || secs < 0) return '0:00';
-      const s = Math.floor(secs);
-      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), rem = s % 60;
+      const s = Math.floor(secs), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), rem = s % 60;
       return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}` : `${m}:${String(rem).padStart(2, '0')}`;
     }
-    function getRealTime() {
-      const video = $('videoEl');
-      return currentPlayback.mode === 'hls' ? (video.currentTime || 0) : (currentOffsetSeconds + (video.currentTime || 0));
+    function getRealTime() { const v = $('videoEl'); return currentPlayback.mode === 'hls' ? (v.currentTime || 0) : (currentOffsetSeconds + (v.currentTime || 0)); }
+    function getImageUrl(item, type = 'Primary', maxW = 260, q = 75) {
+      return `${state.serverUrl}/Items/${item.Id}/Images/${type}?maxWidth=${maxW}&quality=${q}&api_key=${encodeURIComponent(state.accessToken)}`;
     }
-    function getImageUrl(item, type = 'Primary', maxW = 400) {
-      return `${state.serverUrl}/Items/${item.Id}/Images/${type}?maxWidth=${maxW}&quality=85&api_key=${encodeURIComponent(state.accessToken)}`;
-    }
-    function setPlayerStatus(msg) {
-      const el = $('playerStatus');
-      if (!msg) { el.style.display = 'none'; return; }
-      el.textContent = msg; el.style.display = 'block';
-    }
+    function setPlayerStatus(msg) { const el = $('playerStatus'); if (!msg) { el.style.display = 'none'; return; } el.textContent = msg; el.style.display = 'block'; }
 
     function matchesMood(item, mood) {
       if (!mood) return true;
@@ -797,16 +807,12 @@
       if (mood === 'laugh') return hasAny(['comedia', 'comedy', 'animación', 'animation', 'familia', 'family']);
       if (mood === 'tension') return hasAny(['acción', 'action', 'suspense', 'thriller', 'ciencia ficción', 'science fiction', 'sci-fi']);
       if (mood === 'drama') return hasAny(['drama', 'romance', 'misterio', 'mystery']);
-      if (mood === 'short') {
-        const mins = (item.RunTimeTicks || 0) / 600000000;
-        return mins > 0 && mins <= 95;
-      }
+      if (mood === 'short') { const mins = (item.RunTimeTicks || 0) / 600000000; return mins > 0 && mins <= 95; }
       return true;
     }
 
     function buildFilterControls() {
-      const azBar = $('azBar');
-      azBar.innerHTML = '';
+      const azBar = $('azBar'); azBar.innerHTML = '';
       ['', '#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')].forEach(l => {
         const btn = document.createElement('button');
         btn.className = 'az-btn' + (state.letter === l ? ' active' : '');
@@ -814,31 +820,20 @@
         btn.addEventListener('click', () => { state.letter = l; buildFilterControls(); renderRows(); });
         azBar.appendChild(btn);
       });
-
-      const genreSelect = $('genreSelect');
-      const current = state.genre;
-      const genresSet = new Set();
+      const genreSelect = $('genreSelect'), current = state.genre, genresSet = new Set();
       state.items.forEach(i => (i.Genres || []).forEach(g => genresSet.add(g)));
       genreSelect.innerHTML = '<option value="">Todos los géneros</option>';
       [...genresSet].sort((a, b) => a.localeCompare(b, 'es')).forEach(g => {
-        const opt = document.createElement('option');
-        opt.value = g; opt.textContent = g;
-        if (g === current) opt.selected = true;
-        genreSelect.appendChild(opt);
+        const opt = document.createElement('option'); opt.value = g; opt.textContent = g;
+        if (g === current) opt.selected = true; genreSelect.appendChild(opt);
       });
-
       $('moodSelect').value = state.mood;
-
-      if (state.actor) {
-        $('actorPillName').textContent = state.actor;
-        $('actorPill').classList.add('visible');
-      } else {
-        $('actorPill').classList.remove('visible');
-      }
+      if (state.actor) { $('actorPillName').textContent = state.actor; $('actorPill').classList.add('visible'); }
+      else $('actorPill').classList.remove('visible');
     }
 
     function applyClearLogo(imgEl, titleEl, item) {
-      const logoUrl = `${state.serverUrl}/Items/${item.Id}/Images/Logo?maxWidth=500&api_key=${encodeURIComponent(state.accessToken)}`;
+      const logoUrl = `${state.serverUrl}/Items/${item.Id}/Images/Logo?maxWidth=420&api_key=${encodeURIComponent(state.accessToken)}`;
       imgEl.style.display = 'none'; titleEl.style.display = 'block';
       imgEl.onload = () => { imgEl.style.display = 'block'; titleEl.style.display = 'none'; };
       imgEl.onerror = () => { imgEl.style.display = 'none'; titleEl.style.display = 'block'; };
@@ -846,61 +841,43 @@
     }
 
     function showControlsTemporarily() {
-      const overlay = $('playerOverlay');
-      if (!overlay.classList.contains('open')) return;
+      const overlay = $('playerOverlay'); if (!overlay.classList.contains('open')) return;
       overlay.classList.remove('controls-hidden');
       if (controlsTimer) clearTimeout(controlsTimer);
       controlsTimer = setTimeout(() => { if (!$('videoEl').paused) overlay.classList.add('controls-hidden'); }, 3000);
     }
 
-    function stopThemeSong() {
-      const audio = $('themeAudio');
-      audio.pause(); audio.removeAttribute('src'); audio.load();
-      $('themeMuteBtn').classList.remove('visible');
-    }
+    function stopThemeSong() { const a = $('themeAudio'); a.pause(); a.removeAttribute('src'); a.load(); $('themeMuteBtn').classList.remove('visible'); }
     async function playThemeSong(itemId) {
       stopThemeSong();
       try {
         const res = await fetch(`${state.serverUrl}/Items/${itemId}/ThemeSongs?InheritFromParent=true`, { headers: { 'Authorization': authHeader() } });
         if (!res.ok) return;
-        const data = await res.json();
-        const theme = data.Items && data.Items[0];
-        if (!theme) return;
-        const audio = $('themeAudio');
-        audio.src = `${state.serverUrl}/Audio/${theme.Id}/stream?static=true&api_key=${encodeURIComponent(state.accessToken)}`;
-        audio.volume = 0.35;
-        $('themeMuteBtn').classList.add('visible');
-        $('themeMuteBtn').textContent = audio.muted ? '🔇' : '🔊';
-        await audio.play().catch(() => {});
+        const theme = (await res.json()).Items?.[0]; if (!theme) return;
+        const a = $('themeAudio'); a.src = `${state.serverUrl}/Audio/${theme.Id}/stream?static=true&api_key=${encodeURIComponent(state.accessToken)}`;
+        a.volume = 0.35; $('themeMuteBtn').classList.add('visible'); $('themeMuteBtn').textContent = a.muted ? '🔇' : '🔊';
+        await a.play().catch(() => {});
       } catch {}
     }
 
     async function toggleFavorite(item) {
       const isFav = !!item.UserData?.IsFavorite;
       const res = await fetch(`${state.serverUrl}/Users/${state.userId}/FavoriteItems/${item.Id}`, { method: isFav ? 'DELETE' : 'POST', headers: { 'Authorization': authHeader() } });
-      if (res.ok) {
-        if (!item.UserData) item.UserData = {};
-        item.UserData.IsFavorite = !isFav;
-        updateDetailButtons(item); renderRows();
-      }
+      if (res.ok) { if (!item.UserData) item.UserData = {}; item.UserData.IsFavorite = !isFav; updateDetailButtons(item); renderRows(); }
     }
-
     async function setPlayedStatus(item, played) {
       const res = await fetch(`${state.serverUrl}/Users/${state.userId}/PlayedItems/${item.Id}`, { method: played ? 'POST' : 'DELETE', headers: { 'Authorization': authHeader() } });
       if (res.ok) {
-        if (!item.UserData) item.UserData = {};
-        item.UserData.Played = played; item.UserData.PlayedPercentage = played ? 100 : 0;
+        if (!item.UserData) item.UserData = {}; item.UserData.Played = played; item.UserData.PlayedPercentage = played ? 100 : 0;
         if (!played) item.UserData.PlaybackPositionTicks = 0;
         if (state.activeItem && state.activeItem.Id === item.Id) updateDetailButtons(item);
         renderRows();
       }
     }
-
     function updateDetailButtons(item) {
-      const isFav = !!item.UserData?.IsFavorite;
-      $('detailFavBtn').textContent = isFav ? '♥ En Favoritos' : '♡ Favorito';
+      const isFav = !!item.UserData?.IsFavorite, isPlayed = !!item.UserData?.Played;
+      $('detailFavBtn').textContent = isFav ? '♥ Favorito' : '♡ Favorito';
       $('detailFavBtn').classList.toggle('btn-active', isFav);
-      const isPlayed = !!item.UserData?.Played;
       $('detailWatchedBtn').textContent = isPlayed ? '✓ Visto' : '○ Marcar visto';
       $('detailWatchedBtn').classList.toggle('btn-active', isPlayed);
     }
@@ -910,85 +887,57 @@
       try {
         const res = await fetch(`${state.serverUrl}/Episode/${episodeId}/IntroTimestamps`, { headers: { 'Authorization': authHeader() } });
         if (!res.ok) return;
-        const data = await res.json();
-        if (data && typeof data.IntroStart === 'number' && typeof data.IntroEnd === 'number' && data.IntroEnd > data.IntroStart) {
-          introBounds = { start: data.IntroStart, end: data.IntroEnd };
-        }
+        const d = await res.json();
+        if (d && typeof d.IntroStart === 'number' && typeof d.IntroEnd === 'number' && d.IntroEnd > d.IntroStart) introBounds = { start: d.IntroStart, end: d.IntroEnd };
       } catch {}
     }
 
-    function clearNextEpOverlay() {
-      if (nextEpTimer) { clearInterval(nextEpTimer); nextEpTimer = null; }
-      $('nextEpOverlay').classList.remove('visible');
-    }
-
+    function clearNextEpOverlay() { if (nextEpTimer) { clearInterval(nextEpTimer); nextEpTimer = null; } $('nextEpOverlay').classList.remove('visible'); }
     function findNextQueueItem() {
       if (currentPlayback.itemType === 'Episode' && state.episodesCache.length) {
         const idx = state.episodesCache.findIndex(e => e.Id === currentPlayback.itemId);
         if (idx >= 0 && idx < state.episodesCache.length - 1) return state.episodesCache[idx + 1];
       } else if (currentPlayback.itemType === 'Movie') {
         const movies = state.lastFiltered.filter(i => i.Type === 'Movie');
-        if (movies.length > 1) {
-          const idx = movies.findIndex(m => m.Id === currentPlayback.itemId);
-          if (idx >= 0 && idx < movies.length - 1) return movies[idx + 1];
-          return movies[0];
-        }
+        if (movies.length > 1) { const idx = movies.findIndex(m => m.Id === currentPlayback.itemId); return movies[(idx + 1) % movies.length]; }
       }
       return null;
     }
 
     function startNextCountdown(nextItem) {
-      if (nextEpTimer || !nextItem) return;
-      clearNextEpOverlay();
-      nextQueueItem = nextItem;
-      let left = 8;
-      const isEp = nextItem.Type === 'Episode';
-      $('nextEpTitle').textContent = isEp
-        ? `T${nextItem.ParentIndexNumber || 1}·E${nextItem.IndexNumber || '?'} — ${nextItem.Name}`
-        : `Siguiente película: ${nextItem.Name}`;
-      $('nextEpCountdown').textContent = isEp ? `Siguiente episodio en ${left}s` : `Maratón — Siguiente película en ${left}s`;
+      if (nextEpTimer || !nextItem) return; clearNextEpOverlay(); nextQueueItem = nextItem;
+      let left = 8; const isEp = nextItem.Type === 'Episode';
+      $('nextEpTitle').textContent = isEp ? `T${nextItem.ParentIndexNumber || 1}·E${nextItem.IndexNumber || '?'} — ${nextItem.Name}` : `Siguiente película: ${nextItem.Name}`;
+      $('nextEpCountdown').textContent = isEp ? `Siguiente episodio en ${left}s` : `Maratón en ${left}s`;
       $('nextEpOverlay').classList.add('visible');
       nextEpTimer = setInterval(() => {
         left--;
         if (left <= 0) {
           clearNextEpOverlay();
-          if (isEp) {
-            playVideoItem(nextItem, `${currentPlayback.seriesName || ''} — T${nextItem.ParentIndexNumber || 1}·E${nextItem.IndexNumber || '?'}`, currentPlayback.seriesId, currentPlayback.seriesName);
-          } else {
-            playVideoItem(nextItem, nextItem.Name);
-          }
-        } else {
-          $('nextEpCountdown').textContent = isEp ? `Siguiente episodio en ${left}s` : `Maratón — Siguiente película en ${left}s`;
-        }
+          if (isEp) playVideoItem(nextItem, `${currentPlayback.seriesName || ''} — T${nextItem.ParentIndexNumber || 1}·E${nextItem.IndexNumber || '?'}`, currentPlayback.seriesId, currentPlayback.seriesName);
+          else playVideoItem(nextItem, nextItem.Name);
+        } else $('nextEpCountdown').textContent = isEp ? `Siguiente episodio en ${left}s` : `Maratón en ${left}s`;
       }, 1000);
     }
 
     function renderHero(item) {
-      if (!item) return;
-      state.featured = item;
-      $('heroTitle').textContent = item.Name;
-      applyClearLogo($('heroLogo'), $('heroTitle'), item);
-      $('heroOverview').textContent = item.Overview || 'Sin sinopsis disponible en el servidor.';
+      if (!item) return; state.featured = item;
+      $('heroTitle').textContent = item.Name; applyClearLogo($('heroLogo'), $('heroTitle'), item);
+      $('heroOverview').textContent = item.Overview || 'Sin sinopsis disponible.';
       const rating = item.CommunityRating ? `★ ${item.CommunityRating.toFixed(1)}` : '';
-      const year = item.ProductionYear || '';
-      const runtime = formatRuntime(item.RunTimeTicks);
-      const typeLabel = item.Type === 'Series' ? 'Serie' : 'Película';
-      $('heroMeta').innerHTML = [rating ? `<span class="match-badge">${rating}</span>` : '', year ? `<span>${year}</span>` : '', runtime ? `<span>${runtime}</span>` : '', `<span>${typeLabel}</span>`].filter(Boolean).join('<span>•</span>');
-      $('hero').style.backgroundImage = `url("${getImageUrl(item, 'Backdrop', 1280)}")`;
+      const typeLabel = item.Type === 'Series' ? 'Serie' : item.Type === 'BoxSet' ? 'Saga' : 'Película';
+      $('heroMeta').innerHTML = [rating ? `<span class="match-badge">${rating}</span>` : '', item.ProductionYear || '', formatRuntime(item.RunTimeTicks), typeLabel].filter(Boolean).join('<span>•</span>');
+      $('hero').style.backgroundImage = `url("${getImageUrl(item, 'Backdrop', 960, 72)}")`;
     }
 
     function createCard(item) {
-      const card = document.createElement('div');
-      card.className = 'card';
-      card.tabIndex = 0;
+      const card = document.createElement('div'); card.className = 'card'; card.tabIndex = 0;
       const img = document.createElement('img');
-      img.src = getImageUrl(item, 'Primary', 400);
-      img.alt = item.Name; img.loading = 'lazy';
+      img.src = getImageUrl(item, 'Primary', 260, 75);
+      img.alt = item.Name; img.loading = 'lazy'; img.decoding = 'async';
       img.onerror = () => { img.remove(); card.insertAdjacentHTML('afterbegin', `<div class="card-fallback">${item.Name}</div>`); };
       card.appendChild(img);
-      const ov = document.createElement('div');
-      ov.className = 'card-overlay'; ov.textContent = item.Name;
-      card.appendChild(ov);
+      const ov = document.createElement('div'); ov.className = 'card-overlay'; ov.textContent = item.Name; card.appendChild(ov);
       if (item.UserData?.IsFavorite) card.insertAdjacentHTML('beforeend', `<div class="card-fav-badge">♥</div>`);
       if (item.UserData?.Played) card.insertAdjacentHTML('beforeend', `<div class="card-badge">✓ Visto</div>`);
       const prog = item.UserData?.PlayedPercentage ?? 0;
@@ -998,10 +947,20 @@
     }
 
     function renderRows() {
-      const container = $('rowsContainer');
-      container.innerHTML = '';
-      const q = (state.search || '').trim().toLowerCase();
+      const container = $('rowsContainer'); container.innerHTML = '';
+      if (state.filter === 'BoxSet') {
+        const list = state.boxSets;
+        if (!list.length) { container.innerHTML = '<div class="row"><p style="color:var(--text-muted);padding:20px 0;">No hay colecciones/sagas creadas en tu servidor Jellyfin.</p></div>'; return; }
+        renderHero(list[0]);
+        const sec = document.createElement('section'); sec.className = 'row';
+        sec.innerHTML = `<h2 class="row-title">Sagas / Colecciones (${list.length})</h2>`;
+        const grid = document.createElement('div'); grid.className = 'catalog-grid';
+        list.forEach(item => grid.appendChild(createCard(item)));
+        sec.appendChild(grid); container.appendChild(sec);
+        return;
+      }
 
+      const q = (state.search || '').trim().toLowerCase();
       let filtered = state.items.filter(i => {
         if (state.filter === 'Movie' && i.Type !== 'Movie') return false;
         if (state.filter === 'Series' && i.Type !== 'Series') return false;
@@ -1018,205 +977,137 @@
         return true;
       });
       state.lastFiltered = filtered;
-
-      if (!filtered.length) {
-        container.innerHTML = '<div class="row"><p style="color:var(--text-muted);padding:20px 0;">No se encontraron resultados con estos filtros.</p></div>';
-        return;
-      }
+      if (!filtered.length) { container.innerHTML = '<div class="row"><p style="color:var(--text-muted);padding:20px 0;">No se encontraron resultados.</p></div>'; return; }
 
       renderHero(filtered[0]);
 
       const forceGrid = state.viewMode === 'grid' || state.genre || state.mood || state.letter || state.actor || q || state.filter === 'favorites' || state.filter === 'continue';
       if (forceGrid) {
-        const sec = document.createElement('section');
-        sec.className = 'row';
-        const title = state.actor ? `Reparto: ${state.actor} (${filtered.length})`
-          : q ? `Búsqueda "${state.search}" (${filtered.length})`
-          : state.mood ? `Estado de ánimo (${filtered.length})`
-          : state.filter === 'favorites' ? `Favoritos (${filtered.length})`
-          : state.filter === 'continue' ? `Seguir viendo (${filtered.length})`
-          : `Resultados (${filtered.length})`;
-        sec.innerHTML = `<h2 class="row-title">${title}</h2>`;
-        const grid = document.createElement('div');
-        grid.className = 'catalog-grid';
+        const sec = document.createElement('section'); sec.className = 'row';
+        sec.innerHTML = `<h2 class="row-title">${q ? `Búsqueda "${state.search}"` : state.mood ? 'Estado de ánimo' : 'Resultados'} (${filtered.length})</h2>`;
+        const grid = document.createElement('div'); grid.className = 'catalog-grid';
         filtered.forEach(item => grid.appendChild(createCard(item)));
-        sec.appendChild(grid);
-        container.appendChild(sec);
+        sec.appendChild(grid); container.appendChild(sec);
         return;
       }
 
       const continueWatching = filtered.filter(i => (i.UserData?.PlayedPercentage ?? 0) > 0 && !i.UserData?.Played);
       const favorites = filtered.filter(i => i.UserData?.IsFavorite);
-      const topRated = [...filtered].filter(i => i.CommunityRating).sort((a, b) => (b.CommunityRating || 0) - (a.CommunityRating || 0)).slice(0, 30);
+      const topRated = [...filtered].filter(i => i.CommunityRating).sort((a, b) => (b.CommunityRating || 0) - (a.CommunityRating || 0)).slice(0, ROW_LIMIT);
       const movies = filtered.filter(i => i.Type === 'Movie');
       const series = filtered.filter(i => i.Type === 'Series');
 
       const sections = [];
-      if (continueWatching.length) sections.push({ title: 'Seguir viendo', list: continueWatching });
-      if (favorites.length) sections.push({ title: 'Favoritos', list: favorites });
-      sections.push({ title: 'Añadidas recientemente', list: filtered.slice(0, 30) });
+      if (continueWatching.length) sections.push({ title: 'Seguir viendo', list: continueWatching.slice(0, ROW_LIMIT) });
+      if (favorites.length) sections.push({ title: 'Favoritos', list: favorites.slice(0, ROW_LIMIT) });
+      sections.push({ title: 'Añadidas recientemente', list: filtered.slice(0, ROW_LIMIT) });
       if (topRated.length) sections.push({ title: 'Mejor valoradas', list: topRated });
-      if (movies.length && state.filter !== 'Series') sections.push({ title: `Películas (${movies.length})`, list: movies });
-      if (series.length && state.filter !== 'Movie') sections.push({ title: `Series (${series.length})`, list: series });
+      if (movies.length && state.filter !== 'Series') sections.push({ title: `Películas (${movies.length})`, list: movies.slice(0, ROW_LIMIT) });
+      if (series.length && state.filter !== 'Movie') sections.push({ title: `Series (${series.length})`, list: series.slice(0, ROW_LIMIT) });
 
       sections.forEach(sec => {
-        const row = document.createElement('section');
-        row.className = 'row';
+        const row = document.createElement('section'); row.className = 'row';
         row.innerHTML = `<h2 class="row-title">${sec.title}</h2>`;
-        const carousel = document.createElement('div');
-        carousel.className = 'carousel';
+        const carousel = document.createElement('div'); carousel.className = 'carousel';
         sec.list.forEach(item => carousel.appendChild(createCard(item)));
-        row.appendChild(carousel);
-        container.appendChild(row);
+        row.appendChild(carousel); container.appendChild(row);
       });
     }
 
-    // Biografía del Actor y búsqueda directa en Jellyfin
+    // Biografía actor y búsqueda servidor
     async function openActorModal(actorId, actorName) {
       activeActorModal = { id: actorId, name: actorName };
-      $('actorModalName').textContent = actorName;
-      $('actorModalBirth').textContent = '';
-      $('actorModalBio').textContent = 'Cargando biografía...';
-      const photoBox = $('actorModalPhoto');
-      photoBox.innerHTML = actorId
-        ? `<img src="${state.serverUrl}/Items/${actorId}/Images/Primary?maxWidth=240&api_key=${encodeURIComponent(state.accessToken)}" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove()">`
-        : '👤';
-      $('actorModal').classList.add('open');
-      setTimeout(() => setTvFocus($('btnFilterByActorModal')), 60);
-
-      if (!actorId) {
-        $('actorModalBio').textContent = 'No hay ficha de biografía disponible en Jellyfin para este actor.';
-        return;
-      }
-
+      $('actorModalName').textContent = actorName; $('actorModalBirth').textContent = ''; $('actorModalBio').textContent = 'Cargando biografía...';
+      $('actorModalPhoto').innerHTML = actorId ? `<img src="${state.serverUrl}/Items/${actorId}/Images/Primary?maxWidth=180&api_key=${encodeURIComponent(state.accessToken)}" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove()">` : '👤';
+      $('actorModal').classList.add('open'); setTimeout(() => setTvFocus($('btnFilterByActorModal')), 60);
+      if (!actorId) { $('actorModalBio').textContent = 'No hay biografía disponible.'; return; }
       try {
-        const res = await fetch(`${state.serverUrl}/Users/${state.userId}/Items/${actorId}`, {
-          headers: { 'Authorization': authHeader() }
-        });
+        const res = await fetch(`${state.serverUrl}/Users/${state.userId}/Items/${actorId}`, { headers: { 'Authorization': authHeader() } });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         const parts = [];
         if (data.PremiereDate) parts.push(`Nacimiento: ${data.PremiereDate.slice(0, 10)}`);
-        if (data.ProductionLocations && data.ProductionLocations.length) parts.push(data.ProductionLocations[0]);
+        if (data.ProductionLocations?.[0]) parts.push(data.ProductionLocations[0]);
         $('actorModalBirth').textContent = parts.join(' • ');
-        $('actorModalBio').textContent = (data.Overview && data.Overview.trim())
-          ? data.Overview.trim()
-          : 'No hay biografía guardada en Jellyfin para este actor.';
-      } catch (e) {
-        $('actorModalBio').textContent = `No se pudo cargar la biografía (${e.message}).`;
-      }
+        $('actorModalBio').textContent = data.Overview?.trim() || 'No hay biografía guardada en Jellyfin para este actor.';
+      } catch (e) { $('actorModalBio').textContent = `No se pudo cargar la biografía (${e.message}).`; }
     }
 
     async function searchByActorOnServer(personId, personName) {
-      const container = $('rowsContainer');
-      container.innerHTML = `<div class="row"><p style="color:var(--text-muted);">Buscando títulos de ${personName}...</p></div>`;
+      const container = $('rowsContainer'); container.innerHTML = `<div class="row"><p style="color:var(--text-muted);">Buscando títulos de ${personName}...</p></div>`;
       try {
-        const res = await fetch(
-          `${state.serverUrl}/Users/${state.userId}/Items?PersonIds=${encodeURIComponent(personId)}&IncludeItemTypes=Movie,Series&Recursive=true&Fields=Overview,CommunityRating,ProductionYear,RunTimeTicks,UserData,Genres`,
-          { headers: { 'Authorization': authHeader() } }
-        );
-        const data = await res.json();
-        const found = data.Items || [];
-        state.lastFiltered = found;
-        container.innerHTML = '';
-        const sec = document.createElement('section');
-        sec.className = 'row';
+        const res = await fetch(`${state.serverUrl}/Users/${state.userId}/Items?PersonIds=${encodeURIComponent(personId)}&IncludeItemTypes=Movie,Series&Recursive=true&Fields=Overview,CommunityRating,ProductionYear,RunTimeTicks,UserData,Genres`, { headers: { 'Authorization': authHeader() } });
+        const found = (await res.json()).Items || []; state.lastFiltered = found;
+        container.innerHTML = ''; const sec = document.createElement('section'); sec.className = 'row';
         sec.innerHTML = `<h2 class="row-title">Películas y series de ${personName} (${found.length})</h2>`;
-        if (!found.length) {
-          sec.innerHTML += `<p style="color:var(--text-muted);">No hay títulos de ${personName} en tu biblioteca.</p>`;
-        } else {
-          const grid = document.createElement('div');
-          grid.className = 'catalog-grid';
-          found.forEach(item => grid.appendChild(createCard(item)));
-          sec.appendChild(grid);
-        }
+        if (!found.length) sec.innerHTML += `<p style="color:var(--text-muted);">No hay títulos de ${personName} en tu biblioteca.</p>`;
+        else { const grid = document.createElement('div'); grid.className = 'catalog-grid'; found.forEach(item => grid.appendChild(createCard(item))); sec.appendChild(grid); }
         container.appendChild(sec);
-      } catch (e) {
-        container.innerHTML = `<div class="row"><p style="color:#fecaca;">Error buscando actor: ${e.message}</p></div>`;
-      }
+      } catch (e) { container.innerHTML = `<div class="row"><p style="color:#fecaca;">Error: ${e.message}</p></div>`; }
     }
 
     async function loadItemCast(itemId) {
-      const section = $('castSection');
-      const list = $('castList');
-      list.innerHTML = '';
+      const section = $('castSection'), list = $('castList'); list.innerHTML = '';
       try {
-        const res = await fetch(`${state.serverUrl}/Users/${state.userId}/Items/${itemId}`, {
-          headers: { 'Authorization': authHeader() }
-        });
+        const res = await fetch(`${state.serverUrl}/Users/${state.userId}/Items/${itemId}`, { headers: { 'Authorization': authHeader() } });
         if (!res.ok) { section.style.display = 'none'; return; }
-        const fullItem = await res.json();
-        const actors = (fullItem.People || []).filter(p => p.Type === 'Actor').slice(0, 14);
+        const actors = ((await res.json()).People || []).filter(p => p.Type === 'Actor').slice(0, 12);
         if (!actors.length) { section.style.display = 'none'; return; }
         section.style.display = 'block';
         actors.forEach(actor => {
-          const card = document.createElement('div');
-          card.className = 'cast-card';
-          card.tabIndex = 0;
-          const imgUrl = actor.Id ? `${state.serverUrl}/Items/${actor.Id}/Images/Primary?maxWidth=180&api_key=${encodeURIComponent(state.accessToken)}` : '';
-          card.innerHTML = `
-            <div class="cast-photo">${imgUrl ? `<img src="${imgUrl}" loading="lazy" onerror="this.remove()">` : '👤'}</div>
-            <div class="cast-name">${actor.Name}</div>
-            <div class="cast-role">${actor.Role || ''}</div>
-          `;
+          const card = document.createElement('div'); card.className = 'cast-card'; card.tabIndex = 0;
+          const imgUrl = actor.Id ? `${state.serverUrl}/Items/${actor.Id}/Images/Primary?maxWidth=140&api_key=${encodeURIComponent(state.accessToken)}` : '';
+          card.innerHTML = `<div class="cast-photo">${imgUrl ? `<img src="${imgUrl}" loading="lazy" decoding="async" onerror="this.remove()">` : '👤'}</div><div class="cast-name">${actor.Name}</div><div class="cast-role">${actor.Role || ''}</div>`;
           card.addEventListener('click', () => openActorModal(actor.Id, actor.Name));
           list.appendChild(card);
         });
-      } catch {
-        section.style.display = 'none';
-      }
+      } catch { section.style.display = 'none'; }
+    }
+
+    async function loadBoxSetItems(boxSet) {
+      const section = $('episodesSection'), listEl = $('episodesList');
+      $('episodesSectionTitle').textContent = 'Películas de esta saga';
+      $('seasonSelect').style.display = 'none';
+      section.style.display = 'block'; listEl.innerHTML = '<p style="color:var(--text-muted);">Cargando saga...</p>';
+      try {
+        const res = await fetch(`${state.serverUrl}/Users/${state.userId}/Items?ParentId=${encodeURIComponent(boxSet.Id)}&SortBy=PremiereDate,SortName&Fields=Overview,RunTimeTicks,UserData`, { headers: { 'Authorization': authHeader() } });
+        const movies = (await res.json()).Items || [];
+        listEl.innerHTML = '';
+        movies.forEach((m, idx) => {
+          const row = document.createElement('div'); row.className = 'episode-row'; row.tabIndex = 0;
+          row.innerHTML = `<div class="ep-num">${idx + 1}</div><div class="ep-thumb"><img src="${getImageUrl(m, 'Primary', 160, 70)}" loading="lazy" onerror="this.remove()"></div><div class="ep-info"><div class="ep-title"><span>${m.Name}</span><span class="ep-duration">${m.ProductionYear || ''}</span></div><div class="ep-overview">${m.Overview || ''}</div></div>`;
+          row.addEventListener('click', () => playVideoItem(m, m.Name));
+          listEl.appendChild(row);
+        });
+      } catch (e) { listEl.innerHTML = `<p style="color:#fecaca;">Error al cargar saga: ${e.message}</p>`; }
     }
 
     async function fetchAndSortEpisodes(seriesId) {
-      const res = await fetch(
-        `${state.serverUrl}/Shows/${seriesId}/Episodes?userId=${encodeURIComponent(state.userId)}&isMissing=false&isVirtualUnaired=false&Fields=Overview,RunTimeTicks,UserData,MediaSources,LocationType`,
-        { headers: { 'Authorization': authHeader() } }
-      );
+      const res = await fetch(`${state.serverUrl}/Shows/${seriesId}/Episodes?userId=${encodeURIComponent(state.userId)}&isMissing=false&isVirtualUnaired=false&Fields=Overview,RunTimeTicks,UserData,MediaSources,LocationType`, { headers: { 'Authorization': authHeader() } });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      const validEpisodes = (data.Items || []).filter(ep => {
-        if (ep.Type !== 'Episode') return false;
-        if (ep.LocationType === 'Virtual' || ep.IsVirtualItem) return false;
-        return (ep.RunTimeTicks || 0) > 0;
-      });
-      return validEpisodes.sort((a, b) => {
-        const sa = a.ParentIndexNumber ?? 1, sb = b.ParentIndexNumber ?? 1;
-        if (sa !== sb) return sa - sb;
-        return (a.IndexNumber ?? 0) - (b.IndexNumber ?? 0);
-      });
+      return ((await res.json()).Items || []).filter(ep => ep.Type === 'Episode' && ep.LocationType !== 'Virtual' && !ep.IsVirtualItem && (ep.RunTimeTicks || 0) > 0)
+        .sort((a, b) => (a.ParentIndexNumber ?? 1) - (b.ParentIndexNumber ?? 1) || (a.IndexNumber ?? 0) - (b.IndexNumber ?? 0));
     }
 
     async function playRandomEpisodeFromSeries(seriesItem) {
       if (!seriesItem) return;
       try {
         const eps = await fetchAndSortEpisodes(seriesItem.Id);
-        const regularEps = eps.filter(ep => (ep.ParentIndexNumber ?? 1) >= 1);
-        const fullPool = regularEps.length ? regularEps : eps;
+        const fullPool = eps.filter(ep => (ep.ParentIndexNumber ?? 1) >= 1).length ? eps.filter(ep => (ep.ParentIndexNumber ?? 1) >= 1) : eps;
         if (!fullPool.length) return;
-
         const hist = getRandomHistory()[seriesItem.Id] || [];
-        let pool = fullPool.filter(ep => !hist.includes(ep.Id));
-        if (!pool.length) pool = fullPool;
-
+        const pool = fullPool.filter(ep => !hist.includes(ep.Id)).length ? fullPool.filter(ep => !hist.includes(ep.Id)) : fullPool;
         state.episodesCache = fullPool;
         const randomEp = pool[Math.floor(Math.random() * pool.length)];
         recordRandomHistory(seriesItem.Id, randomEp.Id);
-
-        const sNum = randomEp.ParentIndexNumber ?? 1;
-        const eNum = randomEp.IndexNumber ?? '?';
-        playVideoItem(randomEp, `${seriesItem.Name} — T${sNum}·E${eNum} (Aleatorio)`, seriesItem.Id, seriesItem.Name);
-      } catch (e) {
-        setPlayerStatus(`No se pudo cargar un capítulo aleatorio: ${e.message}`);
-      }
+        playVideoItem(randomEp, `${seriesItem.Name} — T${randomEp.ParentIndexNumber ?? 1}·E${randomEp.IndexNumber ?? '?'} (Aleatorio)`, seriesItem.Id, seriesItem.Name);
+      } catch (e) { setPlayerStatus(`Error: ${e.message}`); }
     }
 
     function playRandomMovie() {
-      const source = state.lastFiltered.filter(i => i.Type === 'Movie');
-      const allMovies = state.items.filter(i => i.Type === 'Movie');
-      const poolBase = source.length ? source : allMovies;
+      const poolBase = state.lastFiltered.filter(i => i.Type === 'Movie').length ? state.lastFiltered.filter(i => i.Type === 'Movie') : state.items.filter(i => i.Type === 'Movie');
       if (!poolBase.length) return;
-      const unwatched = poolBase.filter(m => !m.UserData?.Played);
-      const pool = unwatched.length ? unwatched : poolBase;
+      const pool = poolBase.filter(m => !m.UserData?.Played).length ? poolBase.filter(m => !m.UserData?.Played) : poolBase;
       const pick = pool[Math.floor(Math.random() * pool.length)];
       $('randomModal').classList.remove('open');
       playVideoItem(pick, `${pick.Name} (Sorpresa)`);
@@ -1224,83 +1115,53 @@
 
     async function loadSeriesEpisodes(seriesItem) {
       const section = $('episodesSection'), select = $('seasonSelect'), listEl = $('episodesList');
-      section.style.display = 'block'; select.innerHTML = '';
-      listEl.innerHTML = '<p style="color:var(--text-muted);">Cargando episodios...</p>';
+      $('episodesSectionTitle').textContent = 'Episodios'; select.style.display = 'inline-block';
+      section.style.display = 'block'; select.innerHTML = ''; listEl.innerHTML = '<p style="color:var(--text-muted);">Cargando episodios...</p>';
       try {
         const episodes = await fetchAndSortEpisodes(seriesItem.Id);
         state.episodesCache = episodes;
-        if (!episodes.length) { listEl.innerHTML = '<p style="color:var(--text-muted);">Esta serie no tiene episodios reales disponibles.</p>'; return; }
+        if (!episodes.length) { listEl.innerHTML = '<p style="color:var(--text-muted);">Sin episodios reales disponibles.</p>'; return; }
+        const nextEp = episodes.find(ep => !ep.UserData?.Played) || episodes[0];
+        state.nextEpForSeries = nextEp;
+        const contBtn = $('detailContinueEpBtn');
+        contBtn.textContent = `▶ Continuar T${nextEp.ParentIndexNumber ?? 1}·E${nextEp.IndexNumber ?? 1}`;
+        contBtn.style.display = 'inline-flex';
         const seasons = [...new Set(episodes.map(ep => ep.ParentIndexNumber ?? 1))].sort((a, b) => a - b);
-        seasons.forEach(s => {
-          const opt = document.createElement('option');
-          opt.value = s; opt.textContent = s === 0 ? 'Especiales' : `Temporada ${s}`;
-          select.appendChild(opt);
-        });
+        seasons.forEach(s => { const opt = document.createElement('option'); opt.value = s; opt.textContent = s === 0 ? 'Especiales' : `Temporada ${s}`; select.appendChild(opt); });
         renderSeasonEpisodes(seasons[0]);
         select.onchange = () => renderSeasonEpisodes(Number(select.value));
-      } catch (e) {
-        listEl.innerHTML = `<p style="color:#fecaca;">Error al cargar episodios: ${e.message}</p>`;
-      }
+      } catch (e) { listEl.innerHTML = `<p style="color:#fecaca;">Error: ${e.message}</p>`; }
     }
 
     function renderSeasonEpisodes(seasonNum) {
-      const listEl = $('episodesList');
-      listEl.innerHTML = '';
-      const eps = state.episodesCache.filter(ep => (ep.ParentIndexNumber ?? 1) === seasonNum);
-      eps.forEach(ep => {
-        const row = document.createElement('div');
-        row.className = 'episode-row';
-        row.tabIndex = 0;
-        const thumbUrl = getImageUrl(ep, 'Primary', 260);
-        const overviewText = (ep.Overview && ep.Overview.trim().length > 0) ? ep.Overview.trim() : 'Sin descripción disponible en los metadatos de Jellyfin.';
-        const isPlayed = !!ep.UserData?.Played;
-        const prog = ep.UserData?.PlayedPercentage ?? 0;
-
-        row.innerHTML = `
-          <div class="ep-num">${ep.IndexNumber || '•'}</div>
-          <div class="ep-thumb">
-            <img src="${thumbUrl}" loading="lazy" onerror="this.remove()">
-            ${prog > 0 && !isPlayed ? `<div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, prog)}%"></div></div>` : ''}
-          </div>
-          <div class="ep-info">
-            <div class="ep-title"><span>${ep.Name}</span><span class="ep-duration">${formatRuntime(ep.RunTimeTicks)}</span></div>
-            <div class="ep-overview">${overviewText}</div>
-          </div>
-          <div class="ep-actions">
-            <button class="ep-mark-btn ${isPlayed ? 'watched' : ''}">${isPlayed ? '✓ Visto' : '○ Visto'}</button>
-            <div style="font-size:1.1rem;color:#fff;">▶</div>
-          </div>
-        `;
-        const markBtn = row.querySelector('.ep-mark-btn');
-        markBtn.addEventListener('click', async e => {
-          e.stopPropagation();
-          const newState = !ep.UserData?.Played;
-          await setPlayedStatus(ep, newState);
-          markBtn.classList.toggle('watched', newState);
-          markBtn.textContent = newState ? '✓ Visto' : '○ Visto';
-        });
+      const listEl = $('episodesList'); listEl.innerHTML = '';
+      state.episodesCache.filter(ep => (ep.ParentIndexNumber ?? 1) === seasonNum).forEach(ep => {
+        const row = document.createElement('div'); row.className = 'episode-row'; row.tabIndex = 0;
+        const isPlayed = !!ep.UserData?.Played, prog = ep.UserData?.PlayedPercentage ?? 0;
+        row.innerHTML = `<div class="ep-num">${ep.IndexNumber || '•'}</div><div class="ep-thumb"><img src="${getImageUrl(ep, 'Primary', 200, 70)}" loading="lazy" decoding="async" onerror="this.remove()">${prog > 0 && !isPlayed ? `<div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, prog)}%"></div></div>` : ''}</div><div class="ep-info"><div class="ep-title"><span>${ep.Name}</span><span class="ep-duration">${formatRuntime(ep.RunTimeTicks)}</span></div><div class="ep-overview">${ep.Overview?.trim() || 'Sin descripción.'}</div></div><div class="ep-actions"><button class="ep-mark-btn ${isPlayed ? 'watched' : ''}">${isPlayed ? '✓ Visto' : '○ Visto'}</button></div>`;
+        row.querySelector('.ep-mark-btn').addEventListener('click', async e => { e.stopPropagation(); const n = !ep.UserData?.Played; await setPlayedStatus(ep, n); e.target.classList.toggle('watched', n); e.target.textContent = n ? '✓ Visto' : '○ Visto'; });
         row.addEventListener('click', () => playVideoItem(ep, `${state.activeItem.Name} — T${seasonNum}·E${ep.IndexNumber || '?'}`, state.activeItem.Id, state.activeItem.Name));
         listEl.appendChild(row);
       });
     }
 
     function openDetails(item) {
-      state.activeItem = item;
-      $('detailTitle').textContent = item.Name;
-      applyClearLogo($('detailLogo'), $('detailTitle'), item);
+      state.activeItem = item; state.nextEpForSeries = null;
+      $('detailTitle').textContent = item.Name; applyClearLogo($('detailLogo'), $('detailTitle'), item);
       $('detailOverview').textContent = item.Overview || 'Sin sinopsis disponible.';
-      $('detailHero').style.backgroundImage = `url("${getImageUrl(item, 'Backdrop', 960)}")`;
-      $('detailMeta').innerHTML = [item.CommunityRating ? `<span class="match-badge">★ ${item.CommunityRating.toFixed(1)}</span>` : '', item.ProductionYear || '', formatRuntime(item.RunTimeTicks), item.Type === 'Series' ? 'Serie' : 'Película'].filter(Boolean).join(' • ');
+      $('detailHero').style.backgroundImage = `url("${getImageUrl(item, 'Backdrop', 720, 70)}")`;
+      $('detailMeta').innerHTML = [item.CommunityRating ? `<span class="match-badge">★ ${item.CommunityRating.toFixed(1)}</span>` : '', item.ProductionYear || '', formatRuntime(item.RunTimeTicks), item.Type === 'Series' ? 'Serie' : item.Type === 'BoxSet' ? 'Saga' : 'Película'].filter(Boolean).join(' • ');
       updateDetailButtons(item);
-      loadItemCast(item.Id);
-      if (item.Type === 'Series') {
-        $('detailPlayBtn').style.display = 'none';
-        $('detailRandomEpBtn').style.display = 'inline-flex';
-        loadSeriesEpisodes(item);
+      $('detailContinueEpBtn').style.display = 'none';
+      if (item.Type === 'BoxSet') {
+        $('detailPlayBtn').style.display = 'none'; $('detailRandomEpBtn').style.display = 'none';
+        $('castSection').style.display = 'none'; loadBoxSetItems(item);
+      } else if (item.Type === 'Series') {
+        $('detailPlayBtn').style.display = 'none'; $('detailRandomEpBtn').style.display = 'inline-flex';
+        loadItemCast(item.Id); loadSeriesEpisodes(item);
       } else {
-        $('detailPlayBtn').style.display = 'inline-flex';
-        $('detailRandomEpBtn').style.display = 'none';
-        $('episodesSection').style.display = 'none';
+        $('detailPlayBtn').style.display = 'inline-flex'; $('detailRandomEpBtn').style.display = 'none';
+        $('episodesSection').style.display = 'none'; loadItemCast(item.Id);
       }
       $('detailModal').classList.add('open');
       setTimeout(() => setTvFocus(item.Type === 'Series' ? $('detailRandomEpBtn') : $('detailPlayBtn')), 60);
@@ -1312,49 +1173,28 @@
 
     async function reportPlayingStart() {
       if (!currentPlayback.itemId) return;
-      try {
-        await fetch(`${state.serverUrl}/Sessions/Playing`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': authHeader() },
-          body: JSON.stringify({ ItemId: currentPlayback.itemId, MediaSourceId: currentPlayback.mediaSourceId, PlaySessionId: currentPlayback.playSessionId })
-        });
-      } catch {}
+      fetch(`${state.serverUrl}/Sessions/Playing`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': authHeader() }, body: JSON.stringify({ ItemId: currentPlayback.itemId, MediaSourceId: currentPlayback.mediaSourceId, PlaySessionId: currentPlayback.playSessionId }) }).catch(() => {});
     }
-
     async function reportProgress(stopped = false) {
       if (!currentPlayback.itemId) return;
-      try {
-        await fetch(`${state.serverUrl}${stopped ? '/Sessions/Playing/Stopped' : '/Sessions/Playing/Progress'}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': authHeader() },
-          body: JSON.stringify({ ItemId: currentPlayback.itemId, MediaSourceId: currentPlayback.mediaSourceId, PlaySessionId: currentPlayback.playSessionId, PositionTicks: Math.floor(getRealTime() * 10000000), IsPaused: $('videoEl').paused })
-        });
-      } catch {}
+      fetch(`${state.serverUrl}${stopped ? '/Sessions/Playing/Stopped' : '/Sessions/Playing/Progress'}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': authHeader() }, body: JSON.stringify({ ItemId: currentPlayback.itemId, MediaSourceId: currentPlayback.mediaSourceId, PlaySessionId: currentPlayback.playSessionId, PositionTicks: Math.floor(getRealTime() * 10000000), IsPaused: $('videoEl').paused }) }).catch(() => {});
     }
-
     function startProgressTimer() { if (progressTimer) clearInterval(progressTimer); progressTimer = setInterval(() => reportProgress(false), 12000); }
     function stopProgressTimer() { if (progressTimer) { clearInterval(progressTimer); progressTimer = null; } }
 
     function applySubtitles(selectedIndex) {
-      const video = $('videoEl');
-      Array.from(video.querySelectorAll('track')).forEach(t => t.remove());
+      const video = $('videoEl'); Array.from(video.querySelectorAll('track')).forEach(t => t.remove());
       if (selectedIndex === '' || !currentPlayback.itemId || !currentPlayback.mediaSourceId) return;
       const subStream = currentPlayback.subtitleStreams.find(s => String(s.Index) === String(selectedIndex));
-      const track = document.createElement('track');
-      track.kind = 'subtitles'; track.label = subStream?.DisplayTitle || `Sub ${selectedIndex}`; track.srclang = subStream?.Language || 'es';
+      const track = document.createElement('track'); track.kind = 'subtitles'; track.label = subStream?.DisplayTitle || `Sub ${selectedIndex}`; track.srclang = subStream?.Language || 'es';
       track.src = `${state.serverUrl}/Videos/${currentPlayback.itemId}/${currentPlayback.mediaSourceId}/Subtitles/${selectedIndex}/Stream.vtt?api_key=${encodeURIComponent(state.accessToken)}`;
-      track.default = true; video.appendChild(track);
-      if (video.textTracks[0]) video.textTracks[0].mode = 'showing';
+      track.default = true; video.appendChild(track); if (video.textTracks[0]) video.textTracks[0].mode = 'showing';
     }
 
     function buildTranscodeParams(extra = {}, startSeconds = 0) {
-      const maxBitrate = Number($('qualitySelect').value || 0);
-      const audioIndex = $('audioSelect').value;
-      const newSessionId = `ts-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-      currentPlayback.playSessionId = newSessionId;
-      const params = new URLSearchParams({
-        api_key: state.accessToken, MediaSourceId: currentPlayback.mediaSourceId, PlaySessionId: newSessionId,
-        VideoCodec: 'h264', AudioCodec: 'aac', TranscodingMaxAudioChannels: '2', AudioBitRate: '192000',
-        VideoBitRate: maxBitrate > 0 ? String(maxBitrate) : '8000000', ...extra
-      });
+      const maxBitrate = Number($('qualitySelect').value || 0), audioIndex = $('audioSelect').value;
+      currentPlayback.playSessionId = `ts-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
+      const params = new URLSearchParams({ api_key: state.accessToken, MediaSourceId: currentPlayback.mediaSourceId, PlaySessionId: currentPlayback.playSessionId, VideoCodec: 'h264', AudioCodec: 'aac', TranscodingMaxAudioChannels: '2', AudioBitRate: '192000', VideoBitRate: maxBitrate > 0 ? String(maxBitrate) : '8000000', ...extra });
       if (audioIndex !== '') params.set('AudioStreamIndex', audioIndex);
       if (startSeconds > 0) params.set('StartTimeTicks', String(Math.floor(startSeconds * 10000000)));
       return params;
@@ -1363,329 +1203,214 @@
     function applyPlaybackRate() { $('videoEl').playbackRate = Number($('speedSelect').value || 1); }
 
     function fallbackToTranscodedMp4(resumeSeconds, reason) {
-      const video = $('videoEl');
-      currentPlayback.mode = 'mp4';
-      currentOffsetSeconds = Math.max(0, resumeSeconds || 0);
-      const mp4Url = `${state.serverUrl}/Videos/${currentPlayback.itemId}/stream.mp4?${buildTranscodeParams({ static: 'false' }, currentOffsetSeconds).toString()}`;
-      setPlayerStatus(`MP4 AAC (${reason}) — ${formatTime(currentOffsetSeconds)}...`);
-      video.src = mp4Url;
+      const video = $('videoEl'); currentPlayback.mode = 'mp4'; currentOffsetSeconds = Math.max(0, resumeSeconds || 0);
+      video.src = `${state.serverUrl}/Videos/${currentPlayback.itemId}/stream.mp4?${buildTranscodeParams({ static: 'false' }, currentOffsetSeconds).toString()}`;
+      setPlayerStatus(`MP4 AAC (${reason})...`);
       video.onloadedmetadata = () => { applySubtitles($('subSelect').value); applyPlaybackRate(); };
       video.play().then(() => { setPlayerStatus(''); $('playPauseBtn').textContent = '⏸ Pausa'; }).catch(() => {
         currentPlayback.mode = 'direct'; currentOffsetSeconds = 0; video.src = currentPlayback.directUrl;
-        video.play().then(() => { setPlayerStatus('Reproduciendo en directo.'); applyPlaybackRate(); }).catch(() => setPlayerStatus(`Error al reproducir (${reason}). Pulsa "↗ Directo".`));
+        video.play().then(() => { setPlayerStatus('Directo.'); applyPlaybackRate(); }).catch(() => setPlayerStatus(`Error (${reason}). Pulsa "↗ Directo".`));
       });
     }
 
     function startStream(resumeSeconds = 0) {
-      const video = $('videoEl');
-      destroyHls();
-      if (!currentPlayback.itemId || !currentPlayback.mediaSourceId) return;
+      const video = $('videoEl'); destroyHls(); if (!currentPlayback.itemId || !currentPlayback.mediaSourceId) return;
       currentOffsetSeconds = 0; currentPlayback.mode = 'hls';
       const hlsUrl = `${state.serverUrl}/Videos/${currentPlayback.itemId}/main.m3u8?${buildTranscodeParams({}, 0).toString()}`;
-      setPlayerStatus('Iniciando vídeo con audio AAC...');
+      setPlayerStatus('Iniciando vídeo...');
       if (window.Hls && Hls.isSupported()) {
-        hlsInstance = new Hls({ enableWorker: true });
-        hlsInstance.loadSource(hlsUrl); hlsInstance.attachMedia(video);
-        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
-          setPlayerStatus('');
-          if (resumeSeconds > 2) video.currentTime = resumeSeconds;
-          applyPlaybackRate(); video.play().catch(() => {});
-          $('playPauseBtn').textContent = '⏸ Pausa';
-          applySubtitles($('subSelect').value);
-        });
-        hlsInstance.on(Hls.Events.ERROR, (ev, data) => {
-          if (data.fatal) { const reason = data.response ? `HTTP ${data.response.code}` : data.details; destroyHls(); fallbackToTranscodedMp4(resumeSeconds, reason); }
-        });
+        hlsInstance = new Hls({ enableWorker: true }); hlsInstance.loadSource(hlsUrl); hlsInstance.attachMedia(video);
+        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => { setPlayerStatus(''); if (resumeSeconds > 2) video.currentTime = resumeSeconds; applyPlaybackRate(); video.play().catch(() => {}); $('playPauseBtn').textContent = '⏸ Pausa'; applySubtitles($('subSelect').value); });
+        hlsInstance.on(Hls.Events.ERROR, (ev, data) => { if (data.fatal) { destroyHls(); fallbackToTranscodedMp4(resumeSeconds, data.response ? `HTTP ${data.response.code}` : data.details); } });
       } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-        video.src = hlsUrl;
-        video.onloadedmetadata = () => { if (resumeSeconds > 2) video.currentTime = resumeSeconds; applyPlaybackRate(); applySubtitles($('subSelect').value); };
-        video.play().then(() => setPlayerStatus('')).catch(() => fallbackToTranscodedMp4(resumeSeconds, 'Safari HLS'));
-      } else {
-        fallbackToTranscodedMp4(resumeSeconds, 'Sin soporte HLS');
-      }
+        video.src = hlsUrl; video.onloadedmetadata = () => { if (resumeSeconds > 2) video.currentTime = resumeSeconds; applyPlaybackRate(); applySubtitles($('subSelect').value); };
+        video.play().then(() => setPlayerStatus('')).catch(() => fallbackToTranscodedMp4(resumeSeconds, 'HLS'));
+      } else fallbackToTranscodedMp4(resumeSeconds, 'Sin HLS');
     }
 
     function seekTo(targetSeconds) {
       const clamped = Math.max(0, currentDurationSeconds ? Math.min(currentDurationSeconds - 2, targetSeconds) : targetSeconds);
       if (currentPlayback.mode === 'hls' && hlsInstance) $('videoEl').currentTime = clamped;
-      else fallbackToTranscodedMp4(clamped, `salto a ${formatTime(clamped)}`);
+      else fallbackToTranscodedMp4(clamped, `salto ${formatTime(clamped)}`);
+      sendSyncCommand('seek', Math.floor(clamped * 10000000));
       showControlsTemporarily();
     }
 
     async function playVideoItem(item, customTitle = null, seriesIdOverride = null, seriesNameOverride = null) {
-      if (!item) return;
-      clearNextEpOverlay(); closeDetails();
-      $('playerTitle').textContent = customTitle || item.Name;
-      $('playerOverlay').classList.add('open');
-      showControlsTemporarily();
-      setPlayerStatus('Obteniendo pistas de vídeo, audio y subtítulos...');
-      destroyHls(); currentOffsetSeconds = 0; autoAdvanceTriggered = false; autoMarkedWatched = false;
-
+      if (!item) return; clearNextEpOverlay(); closeDetails();
+      $('playerTitle').textContent = customTitle || item.Name; $('playerOverlay').classList.add('open'); showControlsTemporarily();
+      setPlayerStatus('Preparando reproducción...'); destroyHls(); currentOffsetSeconds = 0; autoAdvanceTriggered = false; autoMarkedWatched = false;
       try {
         let target = item;
         let sId = seriesIdOverride || item.SeriesId || (item.Type === 'Series' ? item.Id : null);
         let sName = seriesNameOverride || item.SeriesName || (item.Type === 'Series' ? item.Name : state.activeItem?.Name || item.Name);
-
         if (item.Type === 'Series') {
-          const eps = await fetchAndSortEpisodes(item.Id);
-          state.episodesCache = eps;
-          if (!eps.length) throw new Error('Sin episodios reales disponibles.');
-          target = eps.find(e => !e.UserData?.Played) || eps[0];
-          $('playerTitle').textContent = `${item.Name} — T${target.ParentIndexNumber ?? 1}·E${target.IndexNumber ?? 1}`;
-        } else if (item.Type === 'Episode' && sId && (!state.episodesCache.length || !state.episodesCache.some(e => e.Id === item.Id))) {
-          state.episodesCache = await fetchAndSortEpisodes(sId).catch(() => []);
+          const eps = await fetchAndSortEpisodes(item.Id); state.episodesCache = eps; if (!eps.length) throw new Error('Sin episodios.');
+          target = eps.find(e => !e.UserData?.Played) || eps[0]; $('playerTitle').textContent = `${item.Name} — T${target.ParentIndexNumber ?? 1}·E${target.IndexNumber ?? 1}`;
+        }
+        currentDurationSeconds = (target.RunTimeTicks || item.RunTimeTicks || 0) / 10000000;
+        $('seekSlider').max = Math.max(100, Math.floor(currentDurationSeconds)); $('durationLabel').textContent = formatTime(currentDurationSeconds);
+        const resumeSeconds = target.UserData?.PlaybackPositionTicks ? Math.floor(target.UserData.PlaybackPositionTicks / 10000000) : 0;
+
+        if (state.syncGroupId) {
+          syncPlayRequest('/SyncPlay/SetNewQueue', { PlayingQueue: [target.Id], PlayingItemPosition: 0, StartPositionTicks: Math.floor(resumeSeconds * 10000000) }).catch(() => {});
         }
 
-        currentDurationSeconds = (target.RunTimeTicks || item.RunTimeTicks || 0) / 10000000;
-        $('seekSlider').max = Math.max(100, Math.floor(currentDurationSeconds));
-        $('durationLabel').textContent = formatTime(currentDurationSeconds);
-        const resumePosTicks = target.UserData?.PlaybackPositionTicks || 0;
-        const resumeSeconds = resumePosTicks > 0 ? Math.floor(resumePosTicks / 10000000) : 0;
+        const info = await (await fetch(`${state.serverUrl}/Items/${target.Id}/PlaybackInfo?UserId=${encodeURIComponent(state.userId)}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': authHeader() }, body: JSON.stringify({ DeviceProfile: { MaxStreamingBitrate: 120000000 } }) })).json();
+        const mediaSource = info.MediaSources?.[0]; if (!mediaSource) throw new Error('Sin fuente de reproducción.');
+        const streams = mediaSource.MediaStreams || [], audioStreams = streams.filter(s => s.Type === 'Audio'), subStreams = streams.filter(s => s.Type === 'Subtitle' && !s.IsForced);
 
-        const infoRes = await fetch(`${state.serverUrl}/Items/${target.Id}/PlaybackInfo?UserId=${encodeURIComponent(state.userId)}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': authHeader() },
-          body: JSON.stringify({ DeviceProfile: { MaxStreamingBitrate: 120000000 } })
-        });
-        const info = await infoRes.json();
-        const mediaSource = info.MediaSources?.[0];
-        if (!mediaSource) throw new Error('Jellyfin no devolvió ninguna fuente de reproducción.');
-
-        const streams = mediaSource.MediaStreams || [];
-        const audioStreams = streams.filter(s => s.Type === 'Audio');
-        const subStreams = streams.filter(s => s.Type === 'Subtitle' && !s.IsForced);
-
-        currentPlayback = {
-          itemId: target.Id, itemType: target.Type, seriesId: sId, seriesName: sName,
-          mediaSourceId: mediaSource.Id || target.Id, playSessionId: info.PlaySessionId || String(Date.now()),
-          directUrl: `${state.serverUrl}/Videos/${target.Id}/stream?static=true&mediaSourceId=${mediaSource.Id || target.Id}&api_key=${encodeURIComponent(state.accessToken)}`,
-          subtitleStreams: subStreams, mode: 'hls'
-        };
-
+        currentPlayback = { itemId: target.Id, itemType: target.Type, seriesId: sId, seriesName: sName, mediaSourceId: mediaSource.Id || target.Id, playSessionId: info.PlaySessionId || String(Date.now()), directUrl: `${state.serverUrl}/Videos/${target.Id}/stream?static=true&mediaSourceId=${mediaSource.Id || target.Id}&api_key=${encodeURIComponent(state.accessToken)}`, subtitleStreams: subStreams, mode: 'hls' };
         $('nextEpManualBtn').style.display = findNextQueueItem() ? 'inline-flex' : 'none';
 
-        const prefs = loadPrefs();
-        const audioSelect = $('audioSelect'); audioSelect.innerHTML = '';
+        const prefs = loadPrefs(), audioSelect = $('audioSelect'); audioSelect.innerHTML = '';
         if (!audioStreams.length) audioSelect.innerHTML = '<option value="">Audio: Predet.</option>';
-        else {
-          let matched = false;
-          audioStreams.forEach(a => {
-            const opt = document.createElement('option');
-            opt.value = a.Index; opt.dataset.lang = a.Language || '';
-            opt.textContent = `🔊 ${a.DisplayTitle || `${a.Language || '?'} (${a.Codec || ''})`}`;
-            if (!matched && prefs.audioLang && (a.Language || '').toLowerCase().includes(prefs.audioLang.toLowerCase())) { opt.selected = true; matched = true; }
-            else if (!matched && a.IsDefault) opt.selected = true;
-            audioSelect.appendChild(opt);
-          });
-        }
-
+        else { let m = false; audioStreams.forEach(a => { const o = document.createElement('option'); o.value = a.Index; o.dataset.lang = a.Language || ''; o.textContent = `🔊 ${a.DisplayTitle || a.Language || 'Audio'}`; if (!m && prefs.audioLang && (a.Language || '').toLowerCase().includes(prefs.audioLang.toLowerCase())) { o.selected = true; m = true; } else if (!m && a.IsDefault) o.selected = true; audioSelect.appendChild(o); }); }
         const subSelect = $('subSelect'); subSelect.innerHTML = '<option value="">CC: Off</option>';
-        subStreams.forEach(s => {
-          const opt = document.createElement('option');
-          opt.value = s.Index; opt.dataset.lang = s.Language || '';
-          opt.textContent = `CC: ${s.DisplayTitle || s.Language || 'Sub'}`;
-          if (prefs.subLang && (s.Language || '').toLowerCase().includes(prefs.subLang.toLowerCase())) opt.selected = true;
-          subSelect.appendChild(opt);
-        });
+        subStreams.forEach(s => { const o = document.createElement('option'); o.value = s.Index; o.dataset.lang = s.Language || ''; o.textContent = `CC: ${s.DisplayTitle || s.Language || 'Sub'}`; if (prefs.subLang && (s.Language || '').toLowerCase().includes(prefs.subLang.toLowerCase())) o.selected = true; subSelect.appendChild(o); });
 
-        loadIntroTimestamps(target.Id);
-        reportPlayingStart();
-        startStream(resumeSeconds);
-        startProgressTimer();
-      } catch (err) {
-        setPlayerStatus(`Error al reproducir: ${err.message}`);
-      }
+        loadIntroTimestamps(target.Id); reportPlayingStart(); startStream(resumeSeconds); startProgressTimer();
+      } catch (err) { setPlayerStatus(`Error: ${err.message}`); }
     }
 
     async function closePlayer() {
-      clearNextEpOverlay(); if (controlsTimer) clearTimeout(controlsTimer);
-      $('skipIntroBtn').classList.remove('visible');
-      await reportProgress(true); stopProgressTimer(); destroyHls();
-      currentOffsetSeconds = 0;
-      const video = $('videoEl'); video.pause(); video.src = '';
-      setPlayerStatus('');
-      $('playerOverlay').classList.remove('open', 'controls-hidden');
-      loadCatalog(state.serverUrl, state.accessToken, state.userId, state.username).catch(() => {});
+      clearNextEpOverlay(); if (controlsTimer) clearTimeout(controlsTimer); $('skipIntroBtn').classList.remove('visible');
+      await reportProgress(true); stopProgressTimer(); destroyHls(); currentOffsetSeconds = 0;
+      const v = $('videoEl'); v.pause(); v.src = ''; setPlayerStatus(''); $('playerOverlay').classList.remove('open', 'controls-hidden');
     }
 
     async function loadCatalog(base, token, userId, username) {
-      const itemsRes = await fetch(
-        `${base}/Users/${userId}/Items?IncludeItemTypes=Movie,Series&Recursive=true&Fields=Overview,CommunityRating,ProductionYear,RunTimeTicks,UserData,Genres&SortBy=DateCreated&SortOrder=Descending`,
-        { headers: { 'Authorization': `${AUTH_CLIENT_HEADER}, Token="${token}"` } }
-      );
+      const [itemsRes, boxRes] = await Promise.all([
+        fetch(`${base}/Users/${userId}/Items?IncludeItemTypes=Movie,Series&Recursive=true&Fields=Overview,CommunityRating,ProductionYear,RunTimeTicks,UserData,Genres&SortBy=DateCreated&SortOrder=Descending`, { headers: { 'Authorization': `${AUTH_CLIENT_HEADER}, Token="${token}"` } }),
+        fetch(`${base}/Users/${userId}/Items?IncludeItemTypes=BoxSet&Recursive=true&Fields=Overview,ProductionYear,UserData&SortBy=SortName`, { headers: { 'Authorization': `${AUTH_CLIENT_HEADER}, Token="${token}"` } }).catch(() => null)
+      ]);
       if (!itemsRes.ok) throw new Error(`HTTP ${itemsRes.status}`);
       const data = await itemsRes.json();
+      const boxSets = (boxRes && boxRes.ok) ? ((await boxRes.json()).Items || []) : [];
+
       state.serverUrl = base; state.accessToken = token; state.userId = userId; state.username = username;
-      state.items = data.Items || [];
+      state.items = data.Items || []; state.boxSets = boxSets;
       saveConfig({ serverUrl: base, username, token, userId });
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify({ items: state.items.slice(0, 200), boxSets: state.boxSets })); } catch {}
       $('statusBadge').textContent = `${username} (${state.items.length})`;
       showAppShell(); buildFilterControls(); renderRows();
     }
 
-    // Navegación espacial con la cruceta del mando para TODOS los botones, filtros y tarjetas
+    // Foco espacial rápido (solo elementos visibles cerca del viewport)
     let currentFocusEl = null;
     function setTvFocus(el) {
       if (!el) return;
       if (currentFocusEl) currentFocusEl.classList.remove('tv-focus');
-      currentFocusEl = el;
-      el.classList.add('tv-focus');
+      currentFocusEl = el; el.classList.add('tv-focus');
       try { el.focus({ preventScroll: true }); } catch {}
-      el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+      el.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'nearest' });
     }
-
     function getActiveFocusScope() {
-      const modals = ['actorModal', 'profilesModal', 'sleepModal', 'randomModal', 'detailModal', 'playerOverlay'];
-      for (const id of modals) {
+      for (const id of ['syncPlayModal', 'actorModal', 'profilesModal', 'sleepModal', 'randomModal', 'detailModal', 'playerOverlay']) {
         if ($(id).classList.contains('open')) return $(id);
       }
       return $('appShell');
     }
-
     function getFocusables(scope) {
+      const vh = window.innerHeight, vw = window.innerWidth;
       return Array.from(scope.querySelectorAll('button, select, input, .card, .episode-row, .cast-card, .profile-card'))
         .filter(el => {
           if (el.disabled) return false;
-          const style = window.getComputedStyle(el);
-          if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') return false;
-          const rect = el.getBoundingClientRect();
-          return rect.width > 0 && rect.height > 0;
+          const r = el.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0) return false;
+          if (scope === $('appShell') && (r.bottom < -120 || r.top > vh + 240 || r.right < -200 || r.left > vw + 240)) return false;
+          return true;
         });
     }
-
     function moveSpatialFocus(direction) {
-      const scope = getActiveFocusScope();
-      const items = getFocusables(scope);
-      if (!items.length) return;
-
-      if (!currentFocusEl || !items.includes(currentFocusEl)) {
-        setTvFocus(items[0]);
-        return;
-      }
-
-      const cur = currentFocusEl.getBoundingClientRect();
-      const cx = cur.left + cur.width / 2;
-      const cy = cur.top + cur.height / 2;
-
-      let best = null;
-      let bestScore = Infinity;
-
+      const items = getFocusables(getActiveFocusScope()); if (!items.length) return;
+      if (!currentFocusEl || !items.includes(currentFocusEl)) { setTvFocus(items[0]); return; }
+      const cur = currentFocusEl.getBoundingClientRect(), cx = cur.left + cur.width / 2, cy = cur.top + cur.height / 2;
+      let best = null, bestScore = Infinity;
       for (const el of items) {
         if (el === currentFocusEl) continue;
-        const r = el.getBoundingClientRect();
-        const ex = r.left + r.width / 2;
-        const ey = r.top + r.height / 2;
-        const dx = ex - cx;
-        const dy = ey - cy;
-
-        if (direction === 'right' && dx <= 5) continue;
-        if (direction === 'left' && dx >= -5) continue;
-        if (direction === 'down' && dy <= 5) continue;
-        if (direction === 'up' && dy >= -5) continue;
-
-        let primary = (direction === 'left' || direction === 'right') ? Math.abs(dx) : Math.abs(dy);
-        let secondary = (direction === 'left' || direction === 'right') ? Math.abs(dy) : Math.abs(dx);
+        const r = el.getBoundingClientRect(), dx = (r.left + r.width / 2) - cx, dy = (r.top + r.height / 2) - cy;
+        if (direction === 'right' && dx <= 5) continue; if (direction === 'left' && dx >= -5) continue;
+        if (direction === 'down' && dy <= 5) continue; if (direction === 'up' && dy >= -5) continue;
+        const primary = (direction === 'left' || direction === 'right') ? Math.abs(dx) : Math.abs(dy);
+        const secondary = (direction === 'left' || direction === 'right') ? Math.abs(dy) : Math.abs(dx);
         const score = primary + secondary * 2.5;
         if (score < bestScore) { bestScore = score; best = el; }
       }
-
       if (best) setTvFocus(best);
     }
 
-    // Perfiles
-    $('btnProfiles').addEventListener('click', async () => {
-      $('profileError').style.display = 'none';
-      $('profilePassword').value = '';
-      $('profilesServerLabel').textContent = `Servidor: ${state.serverUrl}`;
-      const list = $('profileList'); list.innerHTML = '<p style="color:var(--text-muted);">Cargando usuarios...</p>';
-      $('profilesModal').classList.add('open');
+    // Eventos SyncPlay
+    $('btnSyncPlay').addEventListener('click', () => { $('syncError').style.display = 'none'; $('syncPlayModal').classList.add('open'); loadSyncGroups(); });
+    $('syncPill').addEventListener('click', () => { $('syncError').style.display = 'none'; $('syncPlayModal').classList.add('open'); loadSyncGroups(); });
+    $('closeSyncPlayModal').addEventListener('click', () => $('syncPlayModal').classList.remove('open'));
+    $('btnRefreshSyncGroups').addEventListener('click', loadSyncGroups);
+    $('btnCreateSyncGroup').addEventListener('click', async () => {
+      $('syncError').style.display = 'none';
+      const name = $('syncGroupName').value.trim() || `Sala de ${state.username}`;
       try {
-        const res = await fetch(`${state.serverUrl}/Users/Public`);
-        const users = await res.json();
-        list.innerHTML = '';
-        selectedProfileUsername = state.username;
+        await syncPlayRequest('/SyncPlay/New', { GroupName: name });
+        const groups = await syncPlayRequest('/SyncPlay/List', null, 'GET');
+        const created = (groups || []).find(g => g.GroupName === name) || (groups || [])[0];
+        if (created) { state.syncGroupId = created.GroupId; state.syncGroupName = created.GroupName || name; }
+        updateSyncUI(); loadSyncGroups();
+      } catch (e) { $('syncError').textContent = `No se pudo crear la sala: ${e.message}`; $('syncError').style.display = 'block'; }
+    });
+    $('btnLeaveSyncGroup').addEventListener('click', async () => {
+      try { await syncPlayRequest('/SyncPlay/Leave', {}); } catch {}
+      state.syncGroupId = ''; state.syncGroupName = ''; updateSyncUI(); loadSyncGroups();
+    });
+
+    // Otros eventos
+    $('btnProfiles').addEventListener('click', async () => {
+      $('profileError').style.display = 'none'; $('profilePassword').value = ''; $('profilesServerLabel').textContent = `Servidor: ${state.serverUrl}`;
+      const list = $('profileList'); list.innerHTML = '<p style="color:var(--text-muted);">Cargando...</p>'; $('profilesModal').classList.add('open');
+      try {
+        const users = await (await fetch(`${state.serverUrl}/Users/Public`)).json();
+        list.innerHTML = ''; selectedProfileUsername = state.username;
         users.forEach(u => {
-          const card = document.createElement('div');
-          card.className = 'profile-card' + (u.Name === state.username ? ' active' : '');
-          card.tabIndex = 0;
-          card.innerHTML = `<div class="profile-avatar">${(u.Name || '?').charAt(0).toUpperCase()}</div><div style="font-size:0.88rem;font-weight:700;">${u.Name}</div>`;
-          card.addEventListener('click', () => {
-            document.querySelectorAll('.profile-card').forEach(c => c.classList.remove('active'));
-            card.classList.add('active');
-            selectedProfileUsername = u.Name;
-          });
+          const card = document.createElement('div'); card.className = 'profile-card' + (u.Name === state.username ? ' active' : ''); card.tabIndex = 0;
+          card.innerHTML = `<div class="profile-avatar">${(u.Name || '?').charAt(0).toUpperCase()}</div><div style="font-size:0.86rem;font-weight:700;">${u.Name}</div>`;
+          card.addEventListener('click', () => { document.querySelectorAll('.profile-card').forEach(c => c.classList.remove('active')); card.classList.add('active'); selectedProfileUsername = u.Name; });
           list.appendChild(card);
         });
-        setTimeout(() => setTvFocus(list.firstElementChild || $('btnSwitchProfile')), 60);
-      } catch (e) {
-        list.innerHTML = `<p style="color:#fecaca;">No se pudieron cargar los usuarios públicos: ${e.message}</p>`;
-      }
+      } catch (e) { list.innerHTML = `<p style="color:#fecaca;">Error: ${e.message}</p>`; }
     });
     $('closeProfilesModal').addEventListener('click', () => $('profilesModal').classList.remove('open'));
     $('btnSwitchProfile').addEventListener('click', async () => {
-      const errBox = $('profileError'); errBox.style.display = 'none';
-      if (!selectedProfileUsername) return;
       try {
-        const authRes = await fetch(`${state.serverUrl}/Users/AuthenticateByName`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': AUTH_CLIENT_HEADER },
-          body: JSON.stringify({ Username: selectedProfileUsername, Pw: $('profilePassword').value })
-        });
-        if (!authRes.ok) throw new Error(`HTTP ${authRes.status} — Verifica la contraseña`);
-        const authData = await authRes.json();
-        $('profilesModal').classList.remove('open');
-        await loadCatalog(state.serverUrl, authData.AccessToken, authData.User.Id, selectedProfileUsername);
-      } catch (err) {
-        errBox.textContent = err.message; errBox.style.display = 'block';
-      }
+        const authRes = await fetch(`${state.serverUrl}/Users/AuthenticateByName`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': AUTH_CLIENT_HEADER }, body: JSON.stringify({ Username: selectedProfileUsername, Pw: $('profilePassword').value }) });
+        if (!authRes.ok) throw new Error(`HTTP ${authRes.status}`);
+        const d = await authRes.json(); $('profilesModal').classList.remove('open');
+        await loadCatalog(state.serverUrl, d.AccessToken, d.User.Id, selectedProfileUsername);
+      } catch (e) { $('profileError').textContent = e.message; $('profileError').style.display = 'block'; }
     });
 
-    // Eventos UI y Actor Modal
     $('closeActorModal').addEventListener('click', () => $('actorModal').classList.remove('open'));
-    $('btnFilterByActorModal').addEventListener('click', () => {
-      $('actorModal').classList.remove('open');
-      closeDetails();
-      state.actor = activeActorModal.name;
-      state.actorId = activeActorModal.id;
-      buildFilterControls();
-      searchByActorOnServer(activeActorModal.id, activeActorModal.name);
-    });
-
-    $('splashAudioBtn').addEventListener('click', () => playRetroIntroMusic());
+    $('btnFilterByActorModal').addEventListener('click', () => { $('actorModal').classList.remove('open'); closeDetails(); state.actor = activeActorModal.name; state.actorId = activeActorModal.id; buildFilterControls(); searchByActorOnServer(activeActorModal.id, activeActorModal.name); });
+    $('splashAudioBtn').addEventListener('click', playRetroIntroMusic);
     $('splashSkipBtn').addEventListener('click', hideSplash);
     $('speedSelect').addEventListener('change', applyPlaybackRate);
-
-    $('sleepTimerBtn').addEventListener('click', () => {
-      $('sleepModal').classList.add('open'); showControlsTemporarily();
-      setTimeout(() => setTvFocus(document.querySelector('.sleep-preset')), 60);
-    });
+    $('sleepTimerBtn').addEventListener('click', () => { $('sleepModal').classList.add('open'); showControlsTemporarily(); });
     $('closeSleepModal').addEventListener('click', () => $('sleepModal').classList.remove('open'));
-    document.querySelectorAll('.sleep-preset').forEach(btn => btn.addEventListener('click', () => { startSleepTimer(Number(btn.dataset.min)); $('sleepModal').classList.remove('open'); }));
+    document.querySelectorAll('.sleep-preset').forEach(b => b.addEventListener('click', () => { startSleepTimer(Number(b.dataset.min)); $('sleepModal').classList.remove('open'); }));
     $('btnStartSleep').addEventListener('click', () => { const v = Number($('sleepCustomMinutes').value); if (v > 0) { startSleepTimer(v); $('sleepModal').classList.remove('open'); } });
     $('btnCancelSleep').addEventListener('click', () => { stopSleepTimer(); $('sleepModal').classList.remove('open'); });
 
     $('loginForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      const errBox = $('authError'); errBox.style.display = 'none';
+      e.preventDefault(); $('authError').style.display = 'none';
       const base = normalizeUrl($('serverUrl').value), username = $('username').value.trim(), password = $('password').value;
       try {
         $('btnConnect').textContent = 'Conectando...';
-        const authRes = await fetch(`${base}/Users/AuthenticateByName`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': AUTH_CLIENT_HEADER },
-          body: JSON.stringify({ Username: username, Pw: password })
-        });
+        const authRes = await fetch(`${base}/Users/AuthenticateByName`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': AUTH_CLIENT_HEADER }, body: JSON.stringify({ Username: username, Pw: password }) });
         if (!authRes.ok) throw new Error(`HTTP ${authRes.status}`);
-        const authData = await authRes.json();
-        await loadCatalog(base, authData.AccessToken, authData.User.Id, username);
-      } catch (err) {
-        errBox.textContent = `No se pudo conectar: ${err.message}`; errBox.style.display = 'block';
-      } finally { $('btnConnect').textContent = 'Iniciar sesión'; }
+        const d = await authRes.json();
+        await loadCatalog(base, d.AccessToken, d.User.Id, username);
+      } catch (err) { $('authError').textContent = `No se pudo conectar: ${err.message}`; $('authError').style.display = 'block'; }
+      finally { $('btnConnect').textContent = 'Iniciar sesión'; }
     });
 
-    $('btnLogout').addEventListener('click', () => {
-      stopSleepTimer();
-      localStorage.removeItem('totalserver_cfg');
-      sessionStorage.removeItem('totalserver_splash_done');
-      state.accessToken = ''; state.userId = ''; state.items = [];
-      showLoginScreen();
-    });
+    $('btnLogout').addEventListener('click', () => { stopSleepTimer(); localStorage.removeItem('totalserver_cfg'); localStorage.removeItem(CACHE_KEY); sessionStorage.removeItem('totalserver_splash_done'); state.accessToken = ''; state.userId = ''; state.items = []; showLoginScreen(); });
     $('moodSelect').addEventListener('change', e => { state.mood = e.target.value; renderRows(); });
     $('genreSelect').addEventListener('change', e => { state.genre = e.target.value; renderRows(); });
     $('clearActorBtn').addEventListener('click', () => { state.actor = ''; state.actorId = ''; buildFilterControls(); renderRows(); });
@@ -1695,82 +1420,48 @@
 
     $('btnRandom').addEventListener('click', () => {
       const seriesList = state.items.filter(i => i.Type === 'Series').sort((a, b) => a.Name.localeCompare(b.Name, 'es'));
-      const sel = $('randomSeriesSelect'); sel.innerHTML = '';
-      seriesList.forEach(s => { const opt = document.createElement('option'); opt.value = s.Id; opt.textContent = s.Name; sel.appendChild(opt); });
+      const sel = $('randomSeriesSelect'); sel.innerHTML = ''; seriesList.forEach(s => { const o = document.createElement('option'); o.value = s.Id; o.textContent = s.Name; sel.appendChild(o); });
       $('randomModal').classList.add('open');
-      setTimeout(() => setTvFocus(seriesList.length ? $('btnPlayRandomSeries') : $('btnPlayRandomMovie')), 60);
     });
     $('closeRandomModal').addEventListener('click', () => $('randomModal').classList.remove('open'));
-    $('btnPlayRandomSeries').addEventListener('click', () => {
-      const series = state.items.find(i => i.Id === $('randomSeriesSelect').value);
-      $('randomModal').classList.remove('open');
-      if (series) playRandomEpisodeFromSeries(series);
-    });
+    $('btnPlayRandomSeries').addEventListener('click', () => { const s = state.items.find(i => i.Id === $('randomSeriesSelect').value); $('randomModal').classList.remove('open'); if (s) playRandomEpisodeFromSeries(s); });
     $('btnPlayRandomMovie').addEventListener('click', playRandomMovie);
 
-    $('detailRandomEpBtn').addEventListener('click', () => { if (state.activeItem && state.activeItem.Type === 'Series') playRandomEpisodeFromSeries(state.activeItem); });
+    $('detailContinueEpBtn').addEventListener('click', () => { if (state.nextEpForSeries && state.activeItem) playVideoItem(state.nextEpForSeries, `${state.activeItem.Name} — T${state.nextEpForSeries.ParentIndexNumber ?? 1}·E${state.nextEpForSeries.IndexNumber ?? 1}`, state.activeItem.Id, state.activeItem.Name); });
+    $('detailRandomEpBtn').addEventListener('click', () => { if (state.activeItem?.Type === 'Series') playRandomEpisodeFromSeries(state.activeItem); });
     $('detailFavBtn').addEventListener('click', () => { if (state.activeItem) toggleFavorite(state.activeItem); });
     $('detailWatchedBtn').addEventListener('click', () => { if (state.activeItem) setPlayedStatus(state.activeItem, !state.activeItem.UserData?.Played); });
-    $('themeMuteBtn').addEventListener('click', () => { const audio = $('themeAudio'); audio.muted = !audio.muted; $('themeMuteBtn').textContent = audio.muted ? '🔇' : '🔊'; });
+    $('themeMuteBtn').addEventListener('click', () => { const a = $('themeAudio'); a.muted = !a.muted; $('themeMuteBtn').textContent = a.muted ? '🔇' : '🔊'; });
 
     $('playerOverlay').addEventListener('mousemove', showControlsTemporarily);
     $('playerOverlay').addEventListener('click', showControlsTemporarily);
-
     $('videoEl').addEventListener('timeupdate', () => {
       const real = getRealTime();
-      if (!isSeekingSlider) {
-        $('currentTimeLabel').textContent = formatTime(real);
-        if (currentDurationSeconds > 0) $('seekSlider').value = Math.min(currentDurationSeconds, Math.floor(real));
-      }
-      if (introBounds && real >= introBounds.start && real <= introBounds.end) $('skipIntroBtn').classList.add('visible');
-      else $('skipIntroBtn').classList.remove('visible');
-
-      if (!autoMarkedWatched && currentDurationSeconds > 30 && real >= currentDurationSeconds * 0.90) {
-        autoMarkedWatched = true;
-        fetch(`${state.serverUrl}/Users/${state.userId}/PlayedItems/${currentPlayback.itemId}`, { method: 'POST', headers: { 'Authorization': authHeader() } }).catch(() => {});
-      }
-      if (!autoAdvanceTriggered && currentDurationSeconds > 30 && real >= currentDurationSeconds - 3) {
-        const nextItem = findNextQueueItem();
-        if (nextItem) { autoAdvanceTriggered = true; startNextCountdown(nextItem); }
-      }
+      if (!isSeekingSlider) { $('currentTimeLabel').textContent = formatTime(real); if (currentDurationSeconds > 0) $('seekSlider').value = Math.min(currentDurationSeconds, Math.floor(real)); }
+      if (introBounds && real >= introBounds.start && real <= introBounds.end) $('skipIntroBtn').classList.add('visible'); else $('skipIntroBtn').classList.remove('visible');
+      if (!autoMarkedWatched && currentDurationSeconds > 30 && real >= currentDurationSeconds * 0.90) { autoMarkedWatched = true; fetch(`${state.serverUrl}/Users/${state.userId}/PlayedItems/${currentPlayback.itemId}`, { method: 'POST', headers: { 'Authorization': authHeader() } }).catch(() => {}); }
+      if (!autoAdvanceTriggered && currentDurationSeconds > 30 && real >= currentDurationSeconds - 3) { const n = findNextQueueItem(); if (n) { autoAdvanceTriggered = true; startNextCountdown(n); } }
     });
-
-    $('videoEl').addEventListener('ended', () => {
-      if (!autoMarkedWatched && currentPlayback.itemId) {
-        autoMarkedWatched = true;
-        fetch(`${state.serverUrl}/Users/${state.userId}/PlayedItems/${currentPlayback.itemId}`, { method: 'POST', headers: { 'Authorization': authHeader() } }).catch(() => {});
-      }
-      const nextItem = findNextQueueItem();
-      if (nextItem && !autoAdvanceTriggered) { autoAdvanceTriggered = true; startNextCountdown(nextItem); }
-    });
-
     $('skipIntroBtn').addEventListener('click', () => { if (introBounds) seekTo(introBounds.end + 1); $('skipIntroBtn').classList.remove('visible'); });
-    $('nextEpPlayNow').addEventListener('click', () => {
-      if (!nextQueueItem) return;
-      const item = nextQueueItem; clearNextEpOverlay();
-      if (item.Type === 'Episode') playVideoItem(item, `${currentPlayback.seriesName || ''} — T${item.ParentIndexNumber || 1}·E${item.IndexNumber || '?'}`, currentPlayback.seriesId, currentPlayback.seriesName);
-      else playVideoItem(item, item.Name);
-    });
+    $('nextEpPlayNow').addEventListener('click', () => { if (!nextQueueItem) return; const i = nextQueueItem; clearNextEpOverlay(); if (i.Type === 'Episode') playVideoItem(i, `${currentPlayback.seriesName || ''} — T${i.ParentIndexNumber || 1}·E${i.IndexNumber || '?'}`, currentPlayback.seriesId, currentPlayback.seriesName); else playVideoItem(i, i.Name); });
     $('nextEpCancel').addEventListener('click', clearNextEpOverlay);
-    $('nextEpManualBtn').addEventListener('click', () => {
-      const nextItem = findNextQueueItem();
-      if (!nextItem) return;
-      if (nextItem.Type === 'Episode') playVideoItem(nextItem, `${currentPlayback.seriesName || ''} — T${nextItem.ParentIndexNumber || 1}·E${nextItem.IndexNumber || '?'}`, currentPlayback.seriesId, currentPlayback.seriesName);
-      else playVideoItem(nextItem, nextItem.Name);
-    });
+    $('nextEpManualBtn').addEventListener('click', () => { const i = findNextQueueItem(); if (!i) return; if (i.Type === 'Episode') playVideoItem(i, `${currentPlayback.seriesName || ''} — T${i.ParentIndexNumber || 1}·E${i.IndexNumber || '?'}`, currentPlayback.seriesId, currentPlayback.seriesName); else playVideoItem(i, i.Name); });
 
     $('seekSlider').addEventListener('input', () => { isSeekingSlider = true; $('currentTimeLabel').textContent = formatTime(Number($('seekSlider').value)); });
     $('seekSlider').addEventListener('change', () => { isSeekingSlider = false; seekTo(Number($('seekSlider').value)); });
-    $('playPauseBtn').addEventListener('click', () => { const v = $('videoEl'); if (v.paused) { v.play(); $('playPauseBtn').textContent = '⏸ Pausa'; showControlsTemporarily(); } else { v.pause(); $('playPauseBtn').textContent = '▶ Reproducir'; $('playerOverlay').classList.remove('controls-hidden'); } });
+    $('playPauseBtn').addEventListener('click', () => {
+      const v = $('videoEl');
+      if (v.paused) { v.play(); $('playPauseBtn').textContent = '⏸ Pausa'; sendSyncCommand('unpause'); showControlsTemporarily(); }
+      else { v.pause(); $('playPauseBtn').textContent = '▶ Reproducir'; sendSyncCommand('pause'); $('playerOverlay').classList.remove('controls-hidden'); }
+    });
     $('seekBackBtn').addEventListener('click', () => seekTo(getRealTime() - 30));
     $('seekFwdBtn').addEventListener('click', () => seekTo(getRealTime() + 30));
-    $('fullscreenBtn').addEventListener('click', () => { const el = $('playerOverlay'); if (!document.fullscreenElement) el.requestFullscreen?.(); else document.exitFullscreen?.(); });
-
+    $('fullscreenBtn').addEventListener('click', () => { if (!document.fullscreenElement) $('playerOverlay').requestFullscreen?.(); else document.exitFullscreen?.(); });
     $('qualitySelect').addEventListener('change', () => startStream(getRealTime()));
-    $('audioSelect').addEventListener('change', e => { const opt = e.target.selectedOptions[0]; const prefs = loadPrefs(); prefs.audioLang = opt?.dataset.lang || ''; savePrefs(prefs); startStream(getRealTime()); });
-    $('subSelect').addEventListener('change', e => { const opt = e.target.selectedOptions[0]; const prefs = loadPrefs(); prefs.subLang = opt?.dataset.lang || ''; savePrefs(prefs); applySubtitles(e.target.value); });
+    $('audioSelect').addEventListener('change', e => { const p = loadPrefs(); p.audioLang = e.target.selectedOptions[0]?.dataset.lang || ''; savePrefs(p); startStream(getRealTime()); });
+    $('subSelect').addEventListener('change', e => { const p = loadPrefs(); p.subLang = e.target.selectedOptions[0]?.dataset.lang || ''; savePrefs(p); applySubtitles(e.target.value); });
 
-    window.addEventListener('scroll', () => $('navbar').classList.toggle('scrolled', window.scrollY > 30));
+    window.addEventListener('scroll', () => $('navbar').classList.toggle('scrolled', window.scrollY > 30), { passive: true });
     $('closeDetail').addEventListener('click', closeDetails);
     $('closePlayer').addEventListener('click', closePlayer);
     $('openExternalBtn').addEventListener('click', () => { if (currentPlayback.directUrl) window.open(currentPlayback.directUrl, '_blank'); });
@@ -1780,150 +1471,95 @@
 
     $('btnSearch').addEventListener('click', () => { $('searchBox').classList.toggle('open'); if ($('searchBox').classList.contains('open')) $('searchInput').focus(); });
     $('searchInput').addEventListener('input', e => {
-      const val = e.target.value.trim();
-      state.search = val;
-      renderRows();
-      clearTimeout(searchDebounce);
-      if (val.length < 3) return;
+      const val = e.target.value.trim(); state.search = val; renderRows();
+      clearTimeout(searchDebounce); if (val.length < 3) return;
       searchDebounce = setTimeout(async () => {
         try {
-          const pRes = await fetch(`${state.serverUrl}/Persons?searchTerm=${encodeURIComponent(val)}&Limit=3`, {
-            headers: { 'Authorization': authHeader() }
-          });
-          if (!pRes.ok) return;
-          const pData = await pRes.json();
-          const actors = pData.Items || [];
+          let actors = personSearchCache.get(val.toLowerCase());
+          if (!actors) {
+            const pRes = await fetch(`${state.serverUrl}/Persons?searchTerm=${encodeURIComponent(val)}&Limit=3`, { headers: { 'Authorization': authHeader() } });
+            if (!pRes.ok) return;
+            actors = (await pRes.json()).Items || [];
+            personSearchCache.set(val.toLowerCase(), actors);
+          }
           if (!actors.length) return;
-          const bar = document.createElement('div');
-          bar.className = 'row';
-          bar.style.marginBottom = '12px';
-          bar.style.display = 'flex';
-          bar.style.gap = '10px';
-          bar.style.flexWrap = 'wrap';
-          actors.forEach(actor => {
-            const btn = document.createElement('button');
-            btn.className = 'btn btn-ghost';
-            btn.style.border = '1px solid #e50914';
-            btn.textContent = `👤 ${actor.Name} — Ver biografía y películas`;
-            btn.addEventListener('click', () => openActorModal(actor.Id, actor.Name));
-            bar.appendChild(btn);
-          });
+          const bar = document.createElement('div'); bar.className = 'row'; bar.style.cssText = 'margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;';
+          actors.forEach(a => { const btn = document.createElement('button'); btn.className = 'btn btn-ghost'; btn.style.border = '1px solid #e50914'; btn.textContent = `👤 ${a.Name} — Biografía y títulos`; btn.addEventListener('click', () => openActorModal(a.Id, a.Name)); bar.appendChild(btn); });
           $('rowsContainer').prepend(bar);
         } catch {}
-      }, 350);
+      }, 300);
     });
 
-    document.querySelectorAll('.nav-links button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active'); state.filter = btn.dataset.filter; renderRows();
-      });
-    });
-
-    // Botón Atrás con historial de filtros y doble pulsación para salir
-    function showExitToast(msg) {
-      const toast = $('exitToast');
-      toast.textContent = msg;
-      toast.classList.add('visible');
-    }
+    document.querySelectorAll('.nav-links button').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active')); btn.classList.add('active'); state.filter = btn.dataset.filter; renderRows(); }));
 
     window.handleBackPress = function() {
-      if ($('actorModal').classList.contains('open')) { $('actorModal').classList.remove('open'); return true; }
-      if ($('profilesModal').classList.contains('open')) { $('profilesModal').classList.remove('open'); return true; }
-      if ($('sleepModal').classList.contains('open')) { $('sleepModal').classList.remove('open'); return true; }
-      if ($('playerOverlay').classList.contains('open')) { closePlayer(); return true; }
-      if ($('randomModal').classList.contains('open')) { $('randomModal').classList.remove('open'); return true; }
-      if ($('detailModal').classList.contains('open')) { closeDetails(); return true; }
-      if ($('searchBox').classList.contains('open')) { $('searchBox').classList.remove('open'); return true; }
-
-      if (state.genre || state.mood || state.letter || state.actor || state.search || state.filter !== 'all') {
-        state.genre = ''; state.mood = ''; state.letter = ''; state.actor = ''; state.actorId = ''; state.search = ''; state.filter = 'all';
-        $('searchInput').value = '';
-        document.querySelectorAll('.nav-links button').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
-        buildFilterControls();
-        renderRows();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return true;
+      for (const id of ['syncPlayModal','actorModal','profilesModal','sleepModal','randomModal','detailModal']) {
+        if ($(id).classList.contains('open')) { if (id === 'detailModal') closeDetails(); else $(id).classList.remove('open'); return true; }
       }
-
+      if ($('playerOverlay').classList.contains('open')) { closePlayer(); return true; }
+      if ($('searchBox').classList.contains('open')) { $('searchBox').classList.remove('open'); return true; }
+      if (state.genre || state.mood || state.letter || state.actor || state.search || state.filter !== 'all') {
+        state.genre = ''; state.mood = ''; state.letter = ''; state.actor = ''; state.actorId = ''; state.search = ''; state.filter = 'all'; $('searchInput').value = '';
+        document.querySelectorAll('.nav-links button').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+        buildFilterControls(); renderRows(); window.scrollTo({ top: 0, behavior: 'smooth' }); return true;
+      }
       backPressCount++;
       if (backPressCount === 1) {
-        showExitToast('Pulsa Atrás otra vez para salir de TotalServer');
+        $('exitToast').classList.add('visible');
         if (backPressTimer) clearTimeout(backPressTimer);
-        backPressTimer = setTimeout(() => {
-          backPressCount = 0;
-          $('exitToast').classList.remove('visible');
-        }, 2000);
+        backPressTimer = setTimeout(() => { backPressCount = 0; $('exitToast').classList.remove('visible'); }, 2000);
         return true;
       }
-
-      backPressCount = 0;
-      return false;
+      backPressCount = 0; return false;
     };
 
     document.addEventListener('keydown', e => {
-      if (e.target.tagName === 'INPUT' && e.target.type !== 'range') {
-        if (e.key === 'Escape') { $('searchBox').classList.remove('open'); e.target.blur(); }
-        return;
-      }
+      if (e.target.tagName === 'INPUT' && e.target.type !== 'range') { if (e.key === 'Escape') { $('searchBox').classList.remove('open'); e.target.blur(); } return; }
       if (!$('splashScreen').classList.contains('hidden')) { if (e.key === 'Enter' || e.key === ' ') hideSplash(); return; }
       if (!$('loginScreen').classList.contains('hidden')) return;
       if (e.key === 'Escape' || e.key === 'Backspace') { window.handleBackPress(); return; }
-
       if ($('playerOverlay').classList.contains('open')) {
         showControlsTemporarily();
         if (e.key === 'ArrowLeft') { e.preventDefault(); seekTo(getRealTime() - 30); return; }
         if (e.key === 'ArrowRight') { e.preventDefault(); seekTo(getRealTime() + 30); return; }
-        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
-          e.preventDefault();
-          moveSpatialFocus(e.key === 'ArrowUp' ? 'up' : 'down');
-          return;
-        }
-        if (e.key === ' ' || e.key === 'Enter') {
-          e.preventDefault();
-          if ($('nextEpOverlay').classList.contains('visible')) { $('nextEpPlayNow').click(); return; }
-          if ($('skipIntroBtn').classList.contains('visible')) { $('skipIntroBtn').click(); return; }
-          if (currentFocusEl && $('playerOverlay').contains(currentFocusEl)) { currentFocusEl.click(); return; }
-          $('playPauseBtn').click();
-          return;
-        }
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { e.preventDefault(); moveSpatialFocus(e.key === 'ArrowUp' ? 'up' : 'down'); return; }
+        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (currentFocusEl && $('playerOverlay').contains(currentFocusEl)) { currentFocusEl.click(); return; } $('playPauseBtn').click(); return; }
         return;
       }
-
-      if (e.key === 'ArrowRight') { e.preventDefault(); moveSpatialFocus('right'); return; }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); moveSpatialFocus('left'); return; }
-      if (e.key === 'ArrowDown') { e.preventDefault(); moveSpatialFocus('down'); return; }
-      if (e.key === 'ArrowUp') { e.preventDefault(); moveSpatialFocus('up'); return; }
-      if (e.key === 'Enter' || e.key === ' ') {
-        if (currentFocusEl) {
-          if (currentFocusEl.tagName === 'SELECT') return;
-          e.preventDefault();
-          currentFocusEl.click();
-        }
-      }
+      if (e.key === 'ArrowRight') { e.preventDefault(); moveSpatialFocus('right'); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); moveSpatialFocus('left'); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); moveSpatialFocus('down'); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); moveSpatialFocus('up'); }
+      else if ((e.key === 'Enter' || e.key === ' ') && currentFocusEl && currentFocusEl.tagName !== 'SELECT') { e.preventDefault(); currentFocusEl.click(); }
     });
 
     (async function init() {
       const cfg = loadConfig();
       const splashDone = sessionStorage.getItem('totalserver_splash_done') === '1';
-
-      if (splashDone || (cfg && cfg.serverUrl && cfg.token && cfg.userId)) {
-        hideSplash();
-      } else {
-        playRetroIntroMusic();
-        setTimeout(() => { sessionStorage.setItem('totalserver_splash_done', '1'); hideSplash(); }, 2800);
-      }
+      if (splashDone || (cfg && cfg.serverUrl && cfg.token && cfg.userId)) hideSplash();
+      else { playRetroIntroMusic(); setTimeout(() => { sessionStorage.setItem('totalserver_splash_done', '1'); hideSplash(); }, 2200); }
 
       if (cfg && cfg.serverUrl && cfg.token && cfg.userId) {
-        showAppShell();
-        state.serverUrl = cfg.serverUrl;
-        state.accessToken = cfg.token;
-        state.userId = cfg.userId;
-        state.username = cfg.username;
+        state.serverUrl = cfg.serverUrl; state.accessToken = cfg.token; state.userId = cfg.userId; state.username = cfg.username;
+        // Pintado instantáneo desde caché local mientras actualiza en segundo plano
+        try {
+          const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+          if (cached && cached.items?.length) {
+            state.items = cached.items; state.boxSets = cached.boxSets || [];
+            showAppShell(); buildFilterControls(); renderRows();
+            $('statusBadge').textContent = `${cfg.username} (Actualizando...)`;
+          } else showAppShell();
+        } catch { showAppShell(); }
+
         try {
           await loadCatalog(cfg.serverUrl, cfg.token, cfg.userId, cfg.username);
         } catch (err) {
-          $('statusBadge').textContent = `${cfg.username || 'Sesión'} (Sin red: ${err.message})`;
+          if (String(err.message).includes('401')) {
+            localStorage.removeItem('totalserver_cfg');
+            showLoginScreen('Tu sesión ha caducado. Vuelve a iniciar sesión.');
+          } else {
+            $('statusBadge').textContent = `${cfg.username || 'Sesión'} (Sin red: ${err.message})`;
+          }
         }
         return;
       }
