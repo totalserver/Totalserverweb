@@ -17,172 +17,100 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: var(--bg); color: var(--text); overflow-x: hidden; min-height: 100vh; }
 
-    body {
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      overflow-x: hidden;
-      min-height: 100vh;
-    }
+    .tv-focus, button:focus, select:focus, input:focus, textarea:focus { outline: 3px solid #ffffff !important; outline-offset: 2px; z-index: 20 !important; }
 
-    /* Foco universal muy visible y ligero para Android TV */
-    .tv-focus, button:focus, select:focus, input:focus {
-      outline: 3px solid #ffffff !important;
-      outline-offset: 2px;
-      z-index: 20 !important;
-    }
-
-    /* Intro de carga retro */
-    .splash-screen {
+    /* Intro & Pre-Roll */
+    .splash-screen, .preroll-overlay {
       position: fixed; inset: 0; z-index: 900;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       background: radial-gradient(circle at center, #240608 0%, #0b0b0d 65%);
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
-    .splash-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-logo {
-      font-size: clamp(2.8rem, 7vw, 5.2rem);
-      font-weight: 900; letter-spacing: 6px;
-      color: var(--red); text-transform: uppercase;
-    }
+    .splash-screen.hidden, .preroll-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .preroll-overlay { z-index: 950; }
+    .splash-logo { font-size: clamp(2.8rem, 7vw, 5.2rem); font-weight: 900; letter-spacing: 6px; color: var(--red); text-transform: uppercase; animation: prerollZoom 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
     .splash-logo span { color: #fff; }
     .splash-sub { margin-top: 12px; font-size: 0.95rem; letter-spacing: 4px; color: #b3b3b8; text-transform: uppercase; }
     .splash-bar { width: 240px; height: 4px; background: rgba(255,255,255,0.14); border-radius: 999px; margin-top: 26px; overflow: hidden; }
     .splash-bar-fill { width: 0%; height: 100%; background: var(--red); animation: loadBar 2.2s ease-out forwards; }
     .splash-actions { margin-top: 22px; display: flex; gap: 10px; }
     @keyframes loadBar { from { width: 0%; } to { width: 100%; } }
+    @keyframes prerollZoom { 0% { transform: scale(0.75); opacity: 0; } 60% { transform: scale(1.04); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
 
     /* Login */
-    .login-screen {
-      position: fixed; inset: 0; z-index: 500;
-      display: flex; align-items: center; justify-content: center; padding: 20px;
-      background: #0b0b0d;
-    }
+    .login-screen { position: fixed; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: center; padding: 20px; background: #0b0b0d; }
     .login-screen.hidden { display: none; }
-    .login-box {
-      width: 100%; max-width: 440px;
-      background: #141417;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 14px; padding: 36px 32px;
-    }
+    .login-box { width: 100%; max-width: 440px; background: #141417; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 36px 32px; }
     .login-brand { font-size: 2.2rem; font-weight: 900; letter-spacing: 2px; color: var(--red); text-transform: uppercase; text-align: center; margin-bottom: 6px; }
     .login-brand span { color: #fff; }
     .login-subtitle { text-align: center; color: var(--text-muted); font-size: 0.92rem; margin-bottom: 24px; }
 
     .app-shell.hidden { display: none; }
 
-    .navbar {
-      position: fixed; top: 0; left: 0; right: 0; height: 68px; padding: 0 4%;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0) 100%);
-      z-index: 100; transition: background 0.25s ease;
-    }
+    /* Navbar */
+    .navbar { position: fixed; top: 0; left: 0; right: 0; height: 68px; padding: 0 4%; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0) 100%); z-index: 100; transition: background 0.25s ease; }
     .navbar.scrolled { background: rgba(11, 11, 13, 0.97); }
-    .nav-left { display: flex; align-items: center; gap: 20px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .nav-left { display: flex; align-items: center; gap: 14px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
     .nav-left::-webkit-scrollbar { display: none; }
-    .brand { font-size: 1.55rem; font-weight: 900; letter-spacing: 2px; color: var(--red); text-transform: uppercase; user-select: none; flex-shrink: 0; }
+    .brand { font-size: 1.4rem; font-weight: 900; letter-spacing: 2px; color: var(--red); text-transform: uppercase; user-select: none; flex-shrink: 0; }
     .brand span { color: #fff; }
-    .nav-links { display: flex; gap: 6px; list-style: none; flex-shrink: 0; }
-    .nav-links button {
-      background: none; border: 2px solid transparent; color: #ddd; font-size: 0.9rem;
-      cursor: pointer; padding: 6px 10px; border-radius: 6px; white-space: nowrap;
-    }
-    .nav-links button:hover, .nav-links button.active {
-      color: #fff; background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.25);
-    }
-
-    .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .icon-btn {
-      background: rgba(255,255,255,0.1); border: 2px solid transparent; color: #fff;
-      width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
-      display: flex; align-items: center; justify-content: center; font-size: 1rem;
-    }
+    .nav-links { display: flex; gap: 4px; list-style: none; flex-shrink: 0; }
+    .nav-links button { background: none; border: 2px solid transparent; color: #ddd; font-size: 0.85rem; cursor: pointer; padding: 6px 8px; border-radius: 6px; white-space: nowrap; }
+    .nav-links button:hover, .nav-links button.active { color: #fff; background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.25); }
+    .nav-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .icon-btn { background: rgba(255,255,255,0.1); border: 2px solid transparent; color: #fff; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.92rem; }
     .icon-btn:hover { background: rgba(255,255,255,0.22); }
-    .status-badge {
-      font-size: 0.75rem; padding: 4px 10px; border-radius: 999px;
-      background: rgba(34,197,94,0.18); border: 1px solid rgba(34,197,94,0.5); color: #86efac; white-space: nowrap;
-    }
-    .sync-pill {
-      display: none; font-size: 0.75rem; padding: 4px 10px; border-radius: 999px;
-      background: rgba(229,9,20,0.22); border: 1px solid var(--red); color: #fff; white-space: nowrap;
-      cursor: pointer;
-    }
+    .icon-btn.active { background: var(--red); border-color: #fff; }
+    .status-badge { font-size: 0.72rem; padding: 4px 9px; border-radius: 999px; background: rgba(34,197,94,0.18); border: 1px solid rgba(34,197,94,0.5); color: #86efac; white-space: nowrap; }
+    .sync-pill { display: none; font-size: 0.72rem; padding: 4px 9px; border-radius: 999px; background: rgba(229,9,20,0.22); border: 1px solid var(--red); color: #fff; white-space: nowrap; cursor: pointer; }
     .sync-pill.active { display: inline-flex; align-items: center; gap: 6px; }
 
-    .hero {
-      position: relative; height: 60vh; min-height: 360px;
-      display: flex; align-items: flex-end; padding: 0 4% 4%;
-      background-size: cover; background-position: center 20%;
-    }
-    .hero::before {
-      content: ''; position: absolute; inset: 0;
-      background: linear-gradient(to right, rgba(11,11,13,0.94) 0%, rgba(11,11,13,0.55) 45%, rgba(11,11,13,0.15) 100%),
-                  linear-gradient(to top, rgba(11,11,13,1) 0%, rgba(11,11,13,0) 40%);
-    }
+    /* Hero */
+    .hero { position: relative; height: 55vh; min-height: 330px; display: flex; align-items: flex-end; padding: 0 4% 4%; background-size: cover; background-position: center 20%; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(11,11,13,0.94) 0%, rgba(11,11,13,0.55) 45%, rgba(11,11,13,0.15) 100%), linear-gradient(to top, rgba(11,11,13,1) 0%, rgba(11,11,13,0) 40%); }
     .hero-content { position: relative; z-index: 2; max-width: 640px; }
-    .hero-logo { max-width: 380px; max-height: 105px; object-fit: contain; margin-bottom: 10px; display: none; }
-    .hero-title { font-size: clamp(1.9rem, 4.2vw, 3.2rem); font-weight: 800; line-height: 1.1; margin-bottom: 10px; }
-    .hero-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 0.9rem; color: #ddd; flex-wrap: wrap; }
+    .hero-logo { max-width: 380px; max-height: 100px; object-fit: contain; margin-bottom: 10px; display: none; }
+    .hero-title { font-size: clamp(1.9rem, 4.2vw, 3rem); font-weight: 800; line-height: 1.1; margin-bottom: 10px; }
+    .hero-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.9rem; color: #ddd; flex-wrap: wrap; }
     .match-badge { color: #46d369; font-weight: 700; }
-    .hero-overview { font-size: 0.98rem; line-height: 1.48; color: #e2e2e6; margin-bottom: 18px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .hero-overview { font-size: 0.95rem; line-height: 1.45; color: #e2e2e6; margin-bottom: 16px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn {
-      padding: 10px 18px; border-radius: 6px; font-size: 0.92rem; font-weight: 700;
-      border: 2px solid transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
-    }
+    .btn { padding: 9px 16px; border-radius: 6px; font-size: 0.9rem; font-weight: 700; border: 2px solid transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
     .btn-play { background: #fff; color: #000; }
     .btn-info { background: rgba(109,109,110,0.75); color: #fff; }
-    .btn-red { background: var(--red); color: #fff; width: 100%; justify-content: center; padding: 12px; }
+    .btn-red { background: var(--red); color: #fff; width: 100%; justify-content: center; padding: 11px; }
     .btn-ghost { background: #2c2c32; color: #fff; }
     .btn-active { background: var(--red) !important; border-color: #fff !important; }
 
+    /* Banner Reto Diario */
+    .daily-banner { margin: 0 4% 16px; padding: 14px 18px; border-radius: 10px; background: linear-gradient(90deg, rgba(229,9,20,0.22), rgba(20,20,25,0.95)); border: 1px solid rgba(229,9,20,0.45); display: none; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .daily-banner.visible { display: flex; }
+
     /* Filtros */
-    .filter-bar {
-      position: relative; z-index: 6;
-      margin: 0 4% 20px; padding: 12px 14px;
-      background: #141418; border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 10px; display: flex; flex-direction: column; gap: 10px;
-    }
+    .filter-bar { position: relative; z-index: 6; margin: 0 4% 18px; padding: 12px 14px; background: #141418; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; display: flex; flex-direction: column; gap: 10px; }
     .filter-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .season-select, .player-select {
-      background: #232329; color: #fff; border: 1px solid #52525b;
-      padding: 7px 10px; border-radius: 6px; font-size: 0.84rem; cursor: pointer;
-    }
+    .season-select, .player-select { background: #232329; color: #fff; border: 1px solid #52525b; padding: 7px 10px; border-radius: 6px; font-size: 0.84rem; cursor: pointer; }
     .view-toggle { display: flex; gap: 6px; }
     .view-btn { background: #232329; color: #d4d4d8; border: 1px solid #3f3f46; padding: 6px 12px; border-radius: 6px; font-size: 0.82rem; cursor: pointer; font-weight: 600; }
     .view-btn.active { background: var(--red); color: #fff; border-color: var(--red); }
-
-    .actor-pill {
-      display: none; align-items: center; gap: 6px;
-      background: rgba(229,9,20,0.22); border: 1px solid var(--red); color: #fff;
-      padding: 5px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
-    }
+    .actor-pill { display: none; align-items: center; gap: 6px; background: rgba(229,9,20,0.22); border: 1px solid var(--red); color: #fff; padding: 5px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; }
     .actor-pill.visible { display: inline-flex; }
-
     .az-bar { display: flex; gap: 4px; flex-wrap: wrap; }
-    .az-btn {
-      background: #202026; color: #ccc; border: 1px solid transparent;
-      min-width: 28px; height: 28px; padding: 0 6px; border-radius: 5px;
-      font-size: 0.78rem; font-weight: 700; cursor: pointer;
-    }
+    .az-btn { background: #202026; color: #ccc; border: 1px solid transparent; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 5px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
     .az-btn.active { background: var(--red); color: #fff; }
 
+    /* Catálogo */
     main { position: relative; z-index: 5; padding-bottom: 60px; }
     .row { margin-bottom: 24px; padding: 0 4%; }
-    .row-title { font-size: 1.18rem; font-weight: 700; margin-bottom: 8px; color: #f1f1f3; }
+    .row-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 8px; color: #f1f1f3; }
     .carousel { display: flex; gap: 12px; overflow-x: auto; padding: 8px 4px 14px; scrollbar-width: none; }
     .carousel::-webkit-scrollbar { display: none; }
-
     .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 14px; padding: 8px 0 20px; }
 
-    .card {
-      flex: 0 0 165px; height: 242px; border-radius: 8px; background: var(--bg-card);
-      position: relative; overflow: hidden; cursor: pointer; border: 3px solid transparent;
-      transform: translateZ(0);
-      transition: transform 0.14s ease, border-color 0.14s ease;
-    }
+    .card { flex: 0 0 165px; height: 242px; border-radius: 8px; background: var(--bg-card); position: relative; overflow: hidden; cursor: pointer; border: 3px solid transparent; transform: translateZ(0); transition: transform 0.14s ease, border-color 0.14s ease; }
     .catalog-grid .card { width: 100%; flex: none; }
     .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-fallback { width: 100%; height: 100%; display: flex; align-items: flex-end; padding: 12px; background: linear-gradient(135deg, #27272a, #18181b 55%, #3b0d11); font-weight: 700; font-size: 0.88rem; }
@@ -195,25 +123,26 @@
 
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; }
-    .form-group input { width: 100%; padding: 11px 12px; background: #232329; border: 1px solid #3f3f46; border-radius: 6px; color: #fff; font-size: 0.94rem; }
+    .form-group input, .form-group textarea { width: 100%; padding: 11px 12px; background: #232329; border: 1px solid #3f3f46; border-radius: 6px; color: #fff; font-size: 0.94rem; font-family: inherit; }
     .alert-error { background: rgba(229, 9, 20, 0.15); border: 1px solid rgba(229, 9, 20, 0.5); color: #fecaca; padding: 10px 12px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 12px; display: none; }
+    .alert-ok { background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.5); color: #bbf7d0; padding: 10px 12px; border-radius: 6px; font-size: 0.85rem; margin-bottom: 12px; display: none; }
 
     /* Modales */
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.86); display: none; align-items: center; justify-content: center; z-index: 400; padding: 16px; overflow-y: auto; }
     .modal-backdrop.open { display: flex; }
     .modal { background: #141417; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; width: 100%; max-width: 900px; max-height: 92vh; overflow-y: auto; }
-    .modal-sm { max-width: 500px; }
+    .modal-sm { max-width: 540px; }
     .modal-body { padding: 16px 22px 22px; }
-    .detail-hero { height: 250px; background-size: cover; background-position: center; position: relative; display: flex; align-items: flex-end; padding: 20px; }
+    .detail-hero { height: 245px; background-size: cover; background-position: center; position: relative; display: flex; align-items: flex-end; padding: 20px; }
     .detail-hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #141417 5%, rgba(20,20,23,0.3) 100%); }
-    .detail-logo { position: relative; z-index: 2; max-width: 320px; max-height: 90px; object-fit: contain; display: none; }
+    .detail-logo { position: relative; z-index: 2; max-width: 320px; max-height: 88px; object-fit: contain; display: none; }
     .detail-hero h2 { position: relative; z-index: 2; font-size: 1.9rem; }
     .close-abs { position: absolute; top: 12px; right: 12px; z-index: 3; background: rgba(0,0,0,0.7); color: #fff; border: none; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.15rem; }
     .theme-mute-btn { position: absolute; top: 12px; right: 54px; z-index: 3; background: rgba(0,0,0,0.7); color: #fff; border: 1px solid rgba(255,255,255,0.2); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1rem; display: none; align-items: center; justify-content: center; }
     .theme-mute-btn.visible { display: flex; }
     .detail-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
 
-    /* Reparto */
+    /* Reparto / Episodios */
     .cast-section { margin-top: 16px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 12px; }
     .cast-list { display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px 8px; scrollbar-width: none; }
     .cast-list::-webkit-scrollbar { display: none; }
@@ -223,8 +152,6 @@
     .cast-photo img { width: 100%; height: 100%; object-fit: cover; }
     .cast-name { font-size: 0.76rem; font-weight: 700; color: #f4f4f5; line-height: 1.2; }
     .cast-role { font-size: 0.68rem; color: var(--text-muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    /* Episodios */
     .episodes-section { margin-top: 18px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; }
     .episodes-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; flex-wrap: wrap; gap: 10px; }
     .episodes-list { display: flex; flex-direction: column; gap: 10px; }
@@ -241,71 +168,79 @@
     .ep-mark-btn { background: rgba(255,255,255,0.08); color: #ddd; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 4px 8px; font-size: 0.72rem; cursor: pointer; }
     .ep-mark-btn.watched { background: rgba(70,211,105,0.2); border-color: #46d369; color: #86efac; }
 
-    /* Perfiles y Salas SyncPlay */
+    /* Quiz & Ranking & Musical */
+    .quiz-img { width: 100%; height: 185px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; display: none; background: #202026; }
+    .quiz-music-box { display: none; background: #1c1c21; border: 1px solid rgba(229,9,20,0.45); border-radius: 8px; padding: 14px; text-align: center; margin-bottom: 12px; }
+    .quiz-music-box.visible { display: block; }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .quiz-opt { background: #232329; color: #fff; border: 2px solid #3f3f46; border-radius: 8px; padding: 10px; font-size: 0.88rem; font-weight: 600; cursor: pointer; text-align: center; }
+    .quiz-opt.correct { background: rgba(34,197,94,0.25); border-color: #22c55e; }
+    .quiz-opt.wrong { background: rgba(229,9,20,0.25); border-color: var(--red); }
+
+    /* Tinder */
+    .tinder-card { background: #1c1c21; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+    .tinder-card img { width: 100%; height: 220px; object-fit: cover; display: block; background: #232329; }
+    .tinder-card-body { padding: 14px; }
+
+    /* Logros & Estadísticas */
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .stat-box { background: #1c1c21; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 12px; text-align: center; }
+    .stat-val { font-size: 1.5rem; font-weight: 900; color: var(--red); }
+    .stat-lbl { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+    .ach-item { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: #1c1c21; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); margin-bottom: 6px; font-size: 0.86rem; opacity: 0.45; }
+    .ach-item.unlocked { opacity: 1; border-color: #46d369; }
+
+    /* Perfiles / SyncPlay / Cast TV */
     .profile-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .profile-card { background: #232329; border: 2px solid transparent; border-radius: 10px; padding: 12px 8px; text-align: center; cursor: pointer; }
     .profile-card.active, .profile-card.tv-focus { border-color: var(--red); background: #2d2d35; }
     .profile-avatar { width: 48px; height: 48px; border-radius: 50%; margin: 0 auto 6px; background: var(--red); color: #fff; font-weight: 900; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
-
-    .sync-group-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; background: #202026; border: 1px solid #3f3f46; border-radius: 8px; margin-bottom: 8px;
-    }
+    .sync-group-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: #202026; border: 1px solid #3f3f46; border-radius: 8px; margin-bottom: 8px; }
 
     /* Reproductor */
     .player-overlay { position: fixed; inset: 0; background: #000; z-index: 300; display: none; flex-direction: column; }
     .player-overlay.open { display: flex; }
     .player-overlay.controls-hidden { cursor: none; }
     .player-overlay.controls-hidden .player-top, .player-overlay.controls-hidden .player-bottom { opacity: 0; pointer-events: none; }
-    .player-top {
-      position: absolute; top: 0; left: 0; right: 0; padding: 12px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.92), transparent); z-index: 10; transition: opacity 0.25s ease;
-    }
+    .player-top { position: absolute; top: 0; left: 0; right: 0; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: linear-gradient(to bottom, rgba(0,0,0,0.92), transparent); z-index: 10; transition: opacity 0.25s ease; }
     .player-top-left { display: flex; align-items: center; gap: 12px; }
     .player-controls-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .player-overlay video { width: 100%; height: 100%; background: #000; }
-    .player-bottom {
-      position: absolute; bottom: 0; left: 0; right: 0; padding: 14px 20px 18px;
-      background: linear-gradient(to top, rgba(0,0,0,0.94), transparent);
-      z-index: 11; display: flex; flex-direction: column; gap: 8px; transition: opacity 0.25s ease;
-    }
+    .player-bottom { position: absolute; bottom: 0; left: 0; right: 0; padding: 14px 20px 18px; background: linear-gradient(to top, rgba(0,0,0,0.94), transparent); z-index: 11; display: flex; flex-direction: column; gap: 8px; transition: opacity 0.25s ease; }
     .timeline-row { display: flex; align-items: center; gap: 10px; }
     .time-label { font-size: 0.84rem; color: #e4e4e7; font-variant-numeric: tabular-nums; min-width: 54px; text-align: center; }
     .seek-slider { flex: 1; -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: rgba(255,255,255,0.28); outline: none; cursor: pointer; }
     .seek-slider::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 50%; background: var(--red); cursor: pointer; border: 2px solid #fff; }
     .bottom-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .bottom-left-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
     .skip-intro-btn { position: absolute; bottom: 112px; right: 24px; z-index: 15; background: rgba(255,255,255,0.94); color: #000; border: 2px solid #fff; padding: 9px 20px; border-radius: 6px; font-weight: 800; font-size: 0.92rem; cursor: pointer; display: none; }
     .skip-intro-btn.visible { display: inline-flex; }
-
-    .next-ep-overlay { position: absolute; bottom: 112px; right: 24px; z-index: 16; background: rgba(20,20,23,0.96); border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 14px 18px; width: 320px; display: none; }
+    .next-ep-overlay { position: absolute; bottom: 112px; right: 24px; z-index: 16; background: rgba(20,20,23,0.96); border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 14px 18px; width: 340px; display: none; }
     .next-ep-overlay.visible { display: block; }
     .next-ep-overlay h4 { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 4px; }
     .next-ep-overlay p { font-size: 0.96rem; font-weight: 700; margin-bottom: 10px; }
-    .next-ep-actions { display: flex; gap: 8px; }
-
+    .next-ep-actions { display: flex; gap: 8px; flex-wrap: wrap; }
     .player-status { position: absolute; bottom: 92px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.88); color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 0.88rem; z-index: 12; display: none; text-align: center; border: 1px solid rgba(255,255,255,0.15); }
 
-    .search-box { position: fixed; top: 72px; right: 4%; background: #141417; border: 1px solid #3f3f46; border-radius: 8px; padding: 10px; display: none; z-index: 150; width: 290px; }
-    .search-box.open { display: block; }
-    .search-box input { width: 100%; padding: 8px 12px; background: #232329; border: 1px solid #52525b; border-radius: 6px; color: #fff; }
+    /* Buscador con botón de voz */
+    .search-box { position: fixed; top: 72px; right: 4%; background: #141417; border: 1px solid #3f3f46; border-radius: 8px; padding: 10px; display: none; z-index: 150; width: 310px; }
+    .search-box.open { display: flex; gap: 6px; align-items: center; }
+    .search-box input { flex: 1; padding: 8px 12px; background: #232329; border: 1px solid #52525b; border-radius: 6px; color: #fff; }
+    .voice-btn { background: #232329; border: 1px solid #52525b; color: #fff; width: 36px; height: 36px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .voice-btn.listening { background: var(--red); border-color: #fff; }
 
-    .exit-toast {
-      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
-      background: rgba(20,20,23,0.96); color: #fff; padding: 10px 22px;
-      border-radius: 999px; border: 1px solid var(--red); font-size: 0.92rem;
-      z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
-    }
+    .exit-toast { position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%); background: rgba(20,20,23,0.96); color: #fff; padding: 10px 22px; border-radius: 999px; border: 1px solid var(--red); font-size: 0.92rem; z-index: 9999; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
     .exit-toast.visible { opacity: 1; }
+    .ach-toast { position: fixed; top: 82px; right: 4%; background: #141417; border: 2px solid #46d369; color: #fff; padding: 12px 18px; border-radius: 10px; z-index: 9998; opacity: 0; pointer-events: none; transition: opacity 0.25s ease; font-size: 0.9rem; }
+    .ach-toast.visible { opacity: 1; }
   </style>
 </head>
 <body>
 
   <div class="exit-toast" id="exitToast">Pulsa Atrás otra vez para salir de TotalServer</div>
+  <div class="ach-toast" id="achToast">🏆 ¡Logro desbloqueado!</div>
 
-  <!-- Intro -->
+  <!-- Intro inicial -->
   <div class="splash-screen" id="splashScreen">
     <div class="splash-logo">TOTAL<span>SERVER</span></div>
     <div class="splash-sub">Cargando biblioteca...</div>
@@ -316,25 +251,26 @@
     </div>
   </div>
 
+  <!-- Cortinilla Pre-Roll -->
+  <div class="preroll-overlay hidden" id="prerollOverlay">
+    <div class="splash-logo">TOTAL<span>SERVER</span></div>
+    <div class="splash-sub" id="prerollTitle">Preparando proyección...</div>
+    <div class="splash-actions">
+      <button class="btn btn-ghost" id="prerollSkipBtn" style="padding:8px 16px;font-size:0.85rem;">Saltar →</button>
+    </div>
+  </div>
+
   <audio id="themeAudio" loop></audio>
+  <audio id="quizAudio"></audio>
 
   <!-- Login -->
   <div class="login-screen hidden" id="loginScreen">
     <form class="login-box" id="loginForm">
       <div class="login-brand">TOTAL<span>SERVER</span></div>
       <p class="login-subtitle">Inicia sesión en tu servidor Jellyfin</p>
-      <div class="form-group">
-        <label for="serverUrl">URL del servidor</label>
-        <input type="text" id="serverUrl" placeholder="http://192.168.68.77:8096" required />
-      </div>
-      <div class="form-group">
-        <label for="username">Usuario</label>
-        <input type="text" id="username" placeholder="Tu usuario de Jellyfin" required />
-      </div>
-      <div class="form-group">
-        <label for="password">Contraseña</label>
-        <input type="password" id="password" placeholder="Tu contraseña" />
-      </div>
+      <div class="form-group"><label for="serverUrl">URL del servidor</label><input type="text" id="serverUrl" placeholder="http://192.168.68.77:8096" required /></div>
+      <div class="form-group"><label for="username">Usuario</label><input type="text" id="username" placeholder="Tu usuario de Jellyfin" required /></div>
+      <div class="form-group"><label for="password">Contraseña</label><input type="password" id="password" placeholder="Tu contraseña" /></div>
       <div class="alert-error" id="authError"></div>
       <button type="submit" class="btn btn-red" id="btnConnect">Iniciar sesión</button>
     </form>
@@ -357,16 +293,22 @@
       <div class="nav-right">
         <span class="sync-pill" id="syncPill" title="Sala Ver Juntos activa">🔗 En sala</span>
         <span class="status-badge" id="statusBadge">Conectado</span>
+        <button class="icon-btn" id="btnKids" title="Modo infantil / Control parental">👶</button>
+        <button class="icon-btn" id="btnTinder" title="Tinder de películas">💘</button>
+        <button class="icon-btn" id="btnStats" title="Mis Logros y Estadísticas">🏆</button>
+        <button class="icon-btn" id="btnQuiz" title="Quiz y Quiz Musical">🎮</button>
+        <button class="icon-btn" id="btnRequest" title="Pedir película o serie">📩</button>
         <button class="icon-btn" id="btnSyncPlay" title="Ver juntos (SyncPlay)">🔗</button>
         <button class="icon-btn" id="btnProfiles" title="Cambiar de usuario">👥</button>
         <button class="icon-btn" id="btnRandom" title="Aleatorio">🎲</button>
-        <button class="icon-btn" id="btnSearch" title="Buscar título o actor">🔍</button>
+        <button class="icon-btn" id="btnSearch" title="Buscar (texto o voz)">🔍</button>
         <button class="icon-btn" id="btnLogout" title="Cerrar sesión">🚪</button>
       </div>
     </header>
 
     <div class="search-box" id="searchBox">
       <input type="text" id="searchInput" placeholder="Buscar título o actor..." />
+      <button class="voice-btn" id="btnVoiceSearch" title="Buscar por voz">🎤</button>
     </div>
 
     <section class="hero" id="hero">
@@ -382,6 +324,19 @@
       </div>
     </section>
 
+    <!-- Reto Diario -->
+    <section class="daily-banner" id="dailyBanner">
+      <div>
+        <div style="font-size:0.78rem;color:#fca5a5;font-weight:800;letter-spacing:1px;text-transform:uppercase;">📅 Reto Diario — Recomendación de hoy</div>
+        <div style="font-size:1.15rem;font-weight:800;margin-top:2px;" id="dailyTitle">Película del día</div>
+        <div style="font-size:0.84rem;color:var(--text-muted);" id="dailyMeta"></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-play" id="dailyPlayBtn" style="padding:8px 14px;font-size:0.86rem;">▶ Ver reto de hoy</button>
+        <button class="btn btn-ghost" id="dailyInfoBtn" style="padding:8px 14px;font-size:0.86rem;">Ficha</button>
+      </div>
+    </section>
+
     <section class="filter-bar" id="filterBar">
       <div class="filter-top">
         <div class="filter-group">
@@ -392,9 +347,7 @@
             <option value="drama">🛋️ Manta / Drama</option>
             <option value="short">⏱️ Algo corto (&lt; 95 min)</option>
           </select>
-          <select class="season-select" id="genreSelect">
-            <option value="">Todos los géneros</option>
-          </select>
+          <select class="season-select" id="genreSelect"><option value="">Todos los géneros</option></select>
           <span class="actor-pill" id="actorPill">Actor: <span id="actorPillName"></span> <button id="clearActorBtn" style="background:none;border:none;color:#fff;cursor:pointer;font-weight:900;">✕</button></span>
           <button class="btn btn-ghost" id="btnClearFilters" style="padding:6px 10px;font-size:0.8rem;">Limpiar</button>
         </div>
@@ -409,6 +362,130 @@
     <main id="rowsContainer"></main>
   </div>
 
+  <!-- Modal Mandar a TV (Control Remoto) -->
+  <div class="modal-backdrop" id="castModal">
+    <div class="modal modal-sm">
+      <div class="modal-body" style="padding:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3 style="font-size:1.25rem;">📺 Mandar a la TV</h3>
+          <button class="icon-btn" id="closeCastModal" style="width:32px;height:32px;">✕</button>
+        </div>
+        <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:12px;" id="castTargetTitle">Elige en qué dispositivo quieres reproducirlo:</p>
+        <div id="castSessionsList"><p style="color:var(--text-muted);font-size:0.85rem;">Buscando sesiones activas en Jellyfin...</p></div>
+        <div class="alert-error" id="castError" style="margin-top:10px;"></div>
+        <div class="alert-ok" id="castOk" style="margin-top:10px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Logros y Estadísticas -->
+  <div class="modal-backdrop" id="statsModal">
+    <div class="modal modal-sm">
+      <div class="modal-body" style="padding:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h3 style="font-size:1.25rem;">🏆 Logros y Estadísticas</h3>
+          <button class="icon-btn" id="closeStatsModal" style="width:32px;height:32px;">✕</button>
+        </div>
+        <div class="stats-grid" id="statsGrid"></div>
+        <h4 style="font-size:0.95rem;margin-bottom:8px;">Tus medallas</h4>
+        <div id="achievementsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tinder de Películas -->
+  <div class="modal-backdrop" id="tinderModal">
+    <div class="modal modal-sm">
+      <div class="modal-body" style="padding:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3 style="font-size:1.25rem;">💘 Tinder de Películas</h3>
+          <button class="icon-btn" id="closeTinderModal" style="width:32px;height:32px;">✕</button>
+        </div>
+        <div id="tinderDeck">
+          <div class="tinder-card">
+            <img id="tinderImg" alt="Película" />
+            <div class="tinder-card-body">
+              <h4 id="tinderTitle" style="font-size:1.15rem;margin-bottom:4px;">Título</h4>
+              <div id="tinderMeta" style="font-size:0.82rem;color:#46d369;margin-bottom:8px;"></div>
+              <p id="tinderOverview" style="font-size:0.86rem;color:#d4d4d8;line-height:1.45;max-height:80px;overflow-y:auto;"></p>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <button class="btn btn-ghost" id="btnTinderNope" style="flex:1;justify-content:center;padding:12px;">← Paso</button>
+            <button class="btn btn-red" id="btnTinderLike" style="flex:1;padding:12px;">Quiero verla →</button>
+          </div>
+          <p style="text-align:center;font-size:0.8rem;color:var(--text-muted);margin-top:10px;" id="tinderCountLabel">Elegidas: 0 / 3</p>
+        </div>
+        <div id="tinderResults" style="display:none;">
+          <p style="font-size:0.9rem;margin-bottom:12px;color:#86efac;">¡Aquí tienes tus elegidas! ¿Cuál arrancamos?</p>
+          <div id="tinderMatchesList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div>
+          <button class="btn btn-ghost" id="btnTinderReset" style="width:100%;justify-content:center;">Seguir eligiendo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Quiz + Quiz Musical + Clasificación -->
+  <div class="modal-backdrop" id="quizModal">
+    <div class="modal modal-sm">
+      <div class="modal-body" style="padding:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h3 style="font-size:1.25rem;">🎮 Quiz TotalServer</h3>
+          <button class="icon-btn" id="closeQuizModal" style="width:32px;height:32px;">✕</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-bottom:10px;">
+          <button class="btn btn-active" id="quizModeClassicBtn" style="flex:1;justify-content:center;padding:7px;font-size:0.82rem;">🎬 Clásico</button>
+          <button class="btn btn-ghost" id="quizModeMusicBtn" style="flex:1;justify-content:center;padding:7px;font-size:0.82rem;">🎵 Quiz Musical</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">
+          <span id="quizScoreLabel">Puntos sesión: 0</span>
+          <span id="quizStreakLabel">Racha: 0 🔥</span>
+        </div>
+        <img id="quizImg" class="quiz-img" alt="Pista" />
+        <div id="quizMusicBox" class="quiz-music-box">
+          <div style="font-size:0.9rem;margin-bottom:8px;" id="quizMusicStatus">🔊 Escuchando banda sonora...</div>
+          <button class="btn btn-ghost" id="btnReplayQuizAudio" style="padding:6px 14px;font-size:0.82rem;">↻ Repetir audio</button>
+        </div>
+        <p id="quizQuestion" style="font-size:0.98rem;font-weight:700;line-height:1.4;margin-bottom:6px;">Preparando pregunta...</p>
+        <div class="quiz-options" id="quizOptions"></div>
+        <p id="quizFeedback" style="margin-top:10px;font-size:0.88rem;min-height:20px;"></p>
+        <button class="btn btn-red" id="btnNextQuiz" style="margin-top:10px;">Siguiente pregunta →</button>
+
+        <div style="margin-top:14px;border-top:1px solid rgba(255,255,255,0.12);padding-top:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:0.9rem;">🏆 Clasificación del Quiz</strong>
+            <span id="quizAccuracyLabel" style="font-size:0.78rem;color:var(--text-muted);">Acierto: 0%</span>
+          </div>
+          <div id="quizLeaderboard" style="display:flex;flex-direction:column;gap:6px;max-height:140px;overflow-y:auto;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pedir película / serie -->
+  <div class="modal-backdrop" id="requestModal">
+    <div class="modal modal-sm">
+      <div class="modal-body" style="padding:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h3 style="font-size:1.25rem;">📩 Pedir título</h3>
+          <button class="icon-btn" id="closeRequestModal" style="width:32px;height:32px;">✕</button>
+        </div>
+        <div class="form-group"><label for="reqTitle">Título</label><input type="text" id="reqTitle" placeholder="Ej: Dune: Parte Tres" /></div>
+        <div style="display:flex;gap:10px;margin-bottom:14px;">
+          <div style="flex:1;"><label for="reqType" style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:6px;">Tipo</label><select class="season-select" id="reqType" style="width:100%;padding:10px;"><option value="Película">Película</option><option value="Serie">Serie</option></select></div>
+          <div style="width:120px;"><label for="reqYear" style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:6px;">Año (opc.)</label><input type="text" id="reqYear" placeholder="2026" style="width:100%;padding:9px 10px;background:#232329;border:1px solid #3f3f46;border-radius:6px;color:#fff;" /></div>
+        </div>
+        <div class="form-group"><label for="reqNote">Nota adicional (opcional)</label><textarea id="reqNote" rows="2" placeholder="Ej: En español..."></textarea></div>
+        <div class="alert-error" id="reqError"></div>
+        <div class="alert-ok" id="reqOk"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-red" id="btnSendReqTelegram" style="flex:1;">Enviar por Telegram</button>
+          <button class="btn btn-ghost" id="btnSendReqEmail" style="flex:1;justify-content:center;">Enviar por Correo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal Ver Juntos (SyncPlay) -->
   <div class="modal-backdrop" id="syncPlayModal">
     <div class="modal modal-sm">
@@ -417,24 +494,18 @@
           <h3 style="font-size:1.25rem;">🔗 Ver juntos (SyncPlay)</h3>
           <button class="icon-btn" id="closeSyncPlayModal" style="width:32px;height:32px;">✕</button>
         </div>
-        <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:14px;">
-          Crea una sala o únete a una existente para ver la misma película o serie sincronizada entre dos dispositivos.
-        </p>
         <div id="syncActiveBox" style="display:none;background:rgba(229,9,20,0.16);border:1px solid var(--red);border-radius:8px;padding:12px;margin-bottom:14px;">
           <div style="font-size:0.88rem;font-weight:700;margin-bottom:8px;" id="syncActiveLabel">Conectado a sala</div>
           <button class="btn btn-ghost" id="btnLeaveSyncGroup" style="width:100%;justify-content:center;padding:8px;">Salir de la sala</button>
         </div>
-        <div class="form-group">
-          <label for="syncGroupName">Nombre de nueva sala</label>
-          <input type="text" id="syncGroupName" placeholder="Ej: Noche de cine" />
-        </div>
+        <div class="form-group"><label for="syncGroupName">Nombre de nueva sala</label><input type="text" id="syncGroupName" placeholder="Ej: Noche de cine" /></div>
         <button class="btn btn-red" id="btnCreateSyncGroup" style="margin-bottom:16px;">+ Crear sala y entrar</button>
         <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <strong style="font-size:0.9rem;">Salas activas en Jellyfin</strong>
+            <strong style="font-size:0.9rem;">Salas activas</strong>
             <button class="btn btn-ghost" id="btnRefreshSyncGroups" style="padding:4px 10px;font-size:0.78rem;">↻ Actualizar</button>
           </div>
-          <div id="syncGroupsList"><p style="color:var(--text-muted);font-size:0.85rem;">Cargando salas...</p></div>
+          <div id="syncGroupsList"></div>
         </div>
         <div class="alert-error" id="syncError" style="margin-top:10px;"></div>
       </div>
@@ -451,10 +522,7 @@
         </div>
         <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:12px;" id="profilesServerLabel"></p>
         <div class="profile-list" id="profileList"></div>
-        <div class="form-group">
-          <label for="profilePassword">Contraseña (si el usuario la requiere)</label>
-          <input type="password" id="profilePassword" placeholder="Vacío si no tiene" />
-        </div>
+        <div class="form-group"><label for="profilePassword">Contraseña (si requiere)</label><input type="password" id="profilePassword" placeholder="Vacío si no tiene" /></div>
         <div class="alert-error" id="profileError"></div>
         <button class="btn btn-red" id="btnSwitchProfile">Entrar con usuario seleccionado</button>
       </div>
@@ -469,10 +537,7 @@
           <h3 style="font-size:1.25rem;">🎲 Modo Aleatorio</h3>
           <button class="icon-btn" id="closeRandomModal" style="width:32px;height:32px;">✕</button>
         </div>
-        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:10px;">Elige una serie (evita repetir los últimos 10 episodios):</p>
-        <div class="form-group">
-          <select class="season-select" id="randomSeriesSelect" style="width:100%;padding:10px;"></select>
-        </div>
+        <div class="form-group"><select class="season-select" id="randomSeriesSelect" style="width:100%;padding:10px;"></select></div>
         <button class="btn btn-red" id="btnPlayRandomSeries" style="margin-bottom:10px;">▶ Poner capítulo aleatorio</button>
         <button class="btn btn-ghost" id="btnPlayRandomMovie" style="width:100%;justify-content:center;padding:12px;">🎬 Sorpréndeme (Película al azar)</button>
       </div>
@@ -490,20 +555,26 @@
       </div>
       <div class="modal-body">
         <div class="hero-meta" id="detailMeta" style="margin-bottom:10px;"></div>
-        <p id="detailOverview" style="line-height:1.55;color:#d4d4d8;margin-bottom:16px;"></p>
+        <p id="detailOverview" style="line-height:1.55;color:#d4d4d8;margin-bottom:14px;"></p>
         <div class="detail-actions">
-          <button class="btn btn-play" id="detailPlayBtn">▶ Reproducir ahora</button>
+          <button class="btn btn-play" id="detailPlayBtn">▶ Reproducir</button>
           <button class="btn btn-play" id="detailContinueEpBtn" style="display:none;">▶ Continuar</button>
-          <button class="btn btn-ghost" id="detailRandomEpBtn" style="display:none;">🎲 Capítulo aleatorio</button>
+          <button class="btn btn-ghost" id="detailCastTvBtn">📺 Mandar a TV</button>
+          <button class="btn btn-ghost" id="detailTrailerBtn">🎬 Tráiler</button>
+          <button class="btn btn-ghost" id="detailRandomEpBtn" style="display:none;">🎲 Aleatorio</button>
           <button class="btn btn-ghost" id="detailFavBtn">♡ Favorito</button>
-          <button class="btn btn-ghost" id="detailWatchedBtn">○ Marcar visto</button>
+          <button class="btn btn-ghost" id="detailWatchedBtn">○ Visto</button>
         </div>
-
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:0.84rem;color:var(--text-muted);">
+          <span>Tu reacción:</span>
+          <button class="btn btn-ghost react-btn" data-react="fire" style="padding:5px 10px;font-size:0.82rem;">🔥 Brutal</button>
+          <button class="btn btn-ghost react-btn" data-react="ok" style="padding:5px 10px;font-size:0.82rem;">👍 Entretenida</button>
+          <button class="btn btn-ghost react-btn" data-react="sleep" style="padding:5px 10px;font-size:0.82rem;">😴 Floja</button>
+        </div>
         <div class="cast-section" id="castSection" style="display:none;">
           <h3 style="font-size:1.02rem;margin-bottom:8px;">Reparto principal (pulsa para ver biografía)</h3>
           <div class="cast-list" id="castList"></div>
         </div>
-
         <div class="episodes-section" id="episodesSection" style="display:none;">
           <div class="episodes-header">
             <h3 style="font-size:1.15rem;" id="episodesSectionTitle">Episodios</h3>
@@ -522,10 +593,7 @@
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
           <div style="display:flex;gap:14px;align-items:center;">
             <div id="actorModalPhoto" style="width:78px;height:78px;border-radius:50%;overflow:hidden;background:#2c2c32;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.8rem;">👤</div>
-            <div>
-              <h3 id="actorModalName" style="font-size:1.3rem;margin-bottom:4px;">Actor</h3>
-              <p id="actorModalBirth" style="font-size:0.82rem;color:var(--text-muted);"></p>
-            </div>
+            <div><h3 id="actorModalName" style="font-size:1.3rem;margin-bottom:4px;">Actor</h3><p id="actorModalBirth" style="font-size:0.82rem;color:var(--text-muted);"></p></div>
           </div>
           <button class="icon-btn" id="closeActorModal" style="width:32px;height:32px;">✕</button>
         </div>
@@ -549,14 +617,8 @@
           <button class="btn btn-ghost sleep-preset" data-min="60" style="padding:8px 12px;font-size:0.85rem;">60 min</button>
           <button class="btn btn-ghost sleep-preset" data-min="90" style="padding:8px 12px;font-size:0.85rem;">90 min</button>
         </div>
-        <div class="form-group">
-          <label for="sleepCustomMinutes">Minutos personalizados</label>
-          <input type="number" id="sleepCustomMinutes" min="1" max="600" placeholder="Ej: 45" />
-        </div>
-        <div style="display:flex;gap:10px;">
-          <button class="btn btn-red" id="btnStartSleep" style="flex:1;">Activar contador</button>
-          <button class="btn btn-ghost" id="btnCancelSleep">Desactivar</button>
-        </div>
+        <div class="form-group"><label for="sleepCustomMinutes">Minutos personalizados</label><input type="number" id="sleepCustomMinutes" min="1" max="600" placeholder="Ej: 45" /></div>
+        <div style="display:flex;gap:10px;"><button class="btn btn-red" id="btnStartSleep" style="flex:1;">Activar</button><button class="btn btn-ghost" id="btnCancelSleep">Desactivar</button></div>
       </div>
     </div>
   </div>
@@ -569,21 +631,11 @@
         <span id="playerTitle" style="font-weight:700;font-size:1rem;"></span>
       </div>
       <div class="player-controls-right">
-        <select class="player-select" id="speedSelect">
-          <option value="0.75">0.75x</option>
-          <option value="1" selected>1x</option>
-          <option value="1.25">1.25x</option>
-          <option value="1.5">1.5x</option>
-          <option value="2">2x</option>
-        </select>
-        <select class="player-select" id="qualitySelect">
-          <option value="8000000">1080p (8 Mbps)</option>
-          <option value="4000000">720p (4 Mbps)</option>
-          <option value="1500000">480p (1.5 Mbps)</option>
-          <option value="0">Original / Máx</option>
-        </select>
-        <select class="player-select" id="audioSelect"><option value="">Audio: Predet.</option></select>
+        <select class="player-select" id="speedSelect"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option></select>
+        <select class="player-select" id="qualitySelect"><option value="8000000">1080p</option><option value="4000000">720p</option><option value="1500000">480p</option><option value="0">Original</option></select>
+        <select class="player-select" id="audioSelect"><option value="">Audio</option></select>
         <select class="player-select" id="subSelect"><option value="">CC: Off</option></select>
+        <button class="btn btn-ghost" id="btnReportIssue" style="padding:6px 10px;font-size:0.8rem;">⚠️ Fallo</button>
         <button class="btn btn-ghost" id="openExternalBtn" style="padding:6px 10px;font-size:0.8rem;">↗ Directo</button>
       </div>
     </div>
@@ -594,6 +646,11 @@
     <div class="next-ep-overlay" id="nextEpOverlay">
       <h4 id="nextEpCountdown">Siguiente en 8s</h4>
       <p id="nextEpTitle">Cargando...</p>
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <button class="btn btn-ghost player-react-btn" data-react="fire" style="padding:4px 8px;font-size:0.78rem;">🔥 Brutal</button>
+        <button class="btn btn-ghost player-react-btn" data-react="ok" style="padding:4px 8px;font-size:0.78rem;">👍 Buena</button>
+        <button class="btn btn-ghost player-react-btn" data-react="sleep" style="padding:4px 8px;font-size:0.78rem;">😴 Floja</button>
+      </div>
       <div class="next-ep-actions">
         <button class="btn btn-play" id="nextEpPlayNow" style="padding:7px 12px;font-size:0.84rem;">▶ Ver ahora</button>
         <button class="btn btn-ghost" id="nextEpCancel" style="padding:7px 12px;font-size:0.84rem;">Cancelar</button>
@@ -617,23 +674,34 @@
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
           <button class="btn btn-ghost" id="sleepTimerBtn" style="padding:6px 10px;font-size:0.84rem;">🌙 Apagado: Off</button>
-          <button class="btn btn-ghost" id="fullscreenBtn" style="padding:6px 10px;font-size:0.84rem;">⛶ Pantalla completa</button>
+          <button class="btn btn-ghost" id="fullscreenBtn" style="padding:6px 10px;font-size:0.84rem;">⛶ Pantalla</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    const AUTH_CLIENT_HEADER = 'MediaBrowser Client="TotalServer", Device="AndroidTV-Web", DeviceId="totalserver-tv-01", Version="3.2.0"';
-    const CACHE_KEY = 'totalserver_items_cache_v32';
+    // === CONFIGURACIÓN OPCIONAL ===
+    const TELEGRAM_BOT_TOKEN = '';
+    const TELEGRAM_CHAT_ID   = '';
+    const REQUEST_EMAIL      = '';
+    const SYNC_API_URL       = ''; // Opcional: URL en tu Synology para compartir ranking/logros en red (GET/POST JSON)
+    const PARENTAL_PIN       = '1234'; // PIN para salir del modo infantil
+    // ==============================
+
+    const AUTH_CLIENT_HEADER = 'MediaBrowser Client="TotalServer", Device="AndroidTV-Web", DeviceId="totalserver-tv-01", Version="3.5.0"';
+    const CACHE_KEY = 'totalserver_items_cache_v35';
+    const QUIZ_BOARD_KEY = 'totalserver_quiz_board';
+    const REACT_KEY = 'totalserver_reactions';
+    const ACH_KEY = 'totalserver_achievements';
     const ROW_LIMIT = 40;
 
     let state = {
       serverUrl: '', accessToken: '', userId: '', username: '',
       items: [], boxSets: [], lastFiltered: [],
       filter: 'all', genre: '', mood: '', letter: '', actor: '', actorId: '',
-      viewMode: 'rows', search: '',
-      featured: null, activeItem: null, episodesCache: [], nextEpForSeries: null,
+      viewMode: 'rows', search: '', kidsMode: false,
+      featured: null, activeItem: null, dailyPick: null, episodesCache: [], nextEpForSeries: null,
       syncGroupId: '', syncGroupName: ''
     };
 
@@ -642,749 +710,513 @@
     let introBounds = null, isSeekingSlider = false, currentOffsetSeconds = 0, currentDurationSeconds = 0;
     let retroAudioCtx = null, selectedProfileUsername = '', activeActorModal = { id: '', name: '' };
     let searchDebounce = null, sleepTimerInterval = null, sleepRemainingSeconds = 0;
-    let backPressCount = 0, backPressTimer = null;
+    let backPressCount = 0, backPressTimer = null, prerollCallback = null, prerollTimer = null;
+    let quizScore = 0, quizStreak = 0, quizAnswered = false, quizMode = 'classic';
+    let quizAudioStopTimer = null;
+    let tinderPool = [], tinderCurrent = null, tinderLikes = [];
     const personSearchCache = new Map();
 
-    let currentPlayback = {
-      itemId: null, itemType: null, seriesId: null, seriesName: null,
-      mediaSourceId: null, playSessionId: null, directUrl: '', subtitleStreams: [], mode: 'hls'
-    };
-
+    let currentPlayback = { itemId: null, itemType: null, seriesId: null, seriesName: null, mediaSourceId: null, playSessionId: null, directUrl: '', subtitleStreams: [], mode: 'hls' };
     const $ = id => document.getElementById(id);
 
-    // SyncPlay (Ver Juntos)
-    async function syncPlayRequest(path, body = null, method = 'POST') {
-      const opts = { method, headers: { 'Authorization': authHeader(), 'Content-Type': 'application/json' } };
-      if (body) opts.body = JSON.stringify(body);
-      const res = await fetch(`${state.serverUrl}${path}`, opts);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const text = await res.text();
-      return text ? JSON.parse(text) : null;
-    }
-
-    function updateSyncUI() {
-      const pill = $('syncPill');
-      if (state.syncGroupId) {
-        pill.textContent = `🔗 ${state.syncGroupName || 'En sala'}`;
-        pill.classList.add('active');
-        $('syncActiveBox').style.display = 'block';
-        $('syncActiveLabel').textContent = `Conectado a sala: ${state.syncGroupName || state.syncGroupId}`;
-      } else {
-        pill.classList.remove('active');
-        $('syncActiveBox').style.display = 'none';
-      }
-    }
-
-    async function loadSyncGroups() {
-      const list = $('syncGroupsList');
-      list.innerHTML = '<p style="color:var(--text-muted);font-size:0.84rem;">Cargando salas...</p>';
+    // ---- SINCRONIZACIÓN DE RANKING / LOGROS EN RED (OPCIONAL) ----
+    async function pushSharedStats() {
+      if (!SYNC_API_URL) return;
       try {
-        const groups = await syncPlayRequest('/SyncPlay/List', null, 'GET');
-        list.innerHTML = '';
-        if (!groups || !groups.length) {
-          list.innerHTML = '<p style="color:var(--text-muted);font-size:0.84rem;">No hay salas activas ahora mismo.</p>';
-          return;
-        }
-        groups.forEach(g => {
-          const id = g.GroupId;
-          const name = g.GroupName || 'Sala';
-          const count = (g.Participants || []).length;
-          const div = document.createElement('div');
-          div.className = 'sync-group-item';
-          div.innerHTML = `<div><strong>${name}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${count} participante(s)</div></div>`;
-          const btn = document.createElement('button');
-          btn.className = 'btn btn-ghost';
-          btn.style.padding = '6px 12px'; btn.style.fontSize = '0.82rem';
-          btn.textContent = (state.syncGroupId === id) ? 'Activa' : 'Unirse';
-          btn.addEventListener('click', async () => {
-            try {
-              await syncPlayRequest('/SyncPlay/Join', { GroupId: id });
-              state.syncGroupId = id; state.syncGroupName = name;
-              updateSyncUI(); loadSyncGroups();
-            } catch (e) { $('syncError').textContent = `Error al unirse: ${e.message}`; $('syncError').style.display = 'block'; }
-          });
-          div.appendChild(btn);
-          list.appendChild(div);
-        });
-      } catch (e) {
-        list.innerHTML = `<p style="color:#fecaca;font-size:0.84rem;">Error al listar salas (${e.message}). Comprueba que SyncPlay esté habilitado en Jellyfin.</p>`;
-      }
-    }
-
-    function sendSyncCommand(action, positionTicks = null) {
-      if (!state.syncGroupId) return;
-      if (action === 'pause') syncPlayRequest('/SyncPlay/Pause', {}).catch(() => {});
-      if (action === 'unpause') syncPlayRequest('/SyncPlay/Unpause', {}).catch(() => {});
-      if (action === 'seek' && positionTicks !== null) syncPlayRequest('/SyncPlay/Seek', { PositionTicks: positionTicks }).catch(() => {});
-    }
-
-    // Historial aleatorio
-    function getRandomHistory() { try { return JSON.parse(localStorage.getItem('totalserver_random_hist') || '{}'); } catch { return {}; } }
-    function recordRandomHistory(seriesId, episodeId) {
-      const hist = getRandomHistory();
-      const arr = hist[seriesId] || [];
-      arr.push(episodeId);
-      hist[seriesId] = arr.slice(-10);
-      localStorage.setItem('totalserver_random_hist', JSON.stringify(hist));
-    }
-
-    // Temporizador apagado
-    function formatSleepTime(secs) { return `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`; }
-    function updateSleepButton() {
-      const btn = $('sleepTimerBtn'); if (!btn) return;
-      if (sleepRemainingSeconds > 0) { btn.textContent = `🌙 ${formatSleepTime(sleepRemainingSeconds)}`; btn.classList.add('btn-active'); }
-      else { btn.textContent = '🌙 Apagado: Off'; btn.classList.remove('btn-active'); }
-    }
-    function stopSleepTimer() { if (sleepTimerInterval) { clearInterval(sleepTimerInterval); sleepTimerInterval = null; } sleepRemainingSeconds = 0; updateSleepButton(); }
-    function startSleepTimer(minutes) {
-      stopSleepTimer(); sleepRemainingSeconds = Math.max(1, parseInt(minutes, 10) || 0) * 60; updateSleepButton();
-      sleepTimerInterval = setInterval(() => {
-        sleepRemainingSeconds--;
-        if (sleepRemainingSeconds <= 0) {
-          stopSleepTimer(); clearNextEpOverlay(); stopThemeSong();
-          ['sleepModal','detailModal','actorModal','randomModal','profilesModal','syncPlayModal'].forEach(id => $(id).classList.remove('open'));
-          closePlayer(); window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else updateSleepButton();
-      }, 1000);
-    }
-
-    function playRetroIntroMusic() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return;
-        if (!retroAudioCtx) retroAudioCtx = new AudioCtx();
-        if (retroAudioCtx.state === 'suspended') retroAudioCtx.resume();
-        const now = retroAudioCtx.currentTime;
-        [220,261.63,329.63,440,174.61,220,261.63,349.23].forEach((f, i) => {
-          const osc = retroAudioCtx.createOscillator(), g = retroAudioCtx.createGain();
-          osc.type = i % 2 === 0 ? 'sawtooth' : 'square'; osc.frequency.setValueAtTime(f, now + i * 0.18);
-          g.gain.setValueAtTime(0.0001, now + i * 0.18); g.gain.exponentialRampToValueAtTime(0.06, now + i * 0.18 + 0.03);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.18 + 0.22);
-          osc.connect(g); g.connect(retroAudioCtx.destination); osc.start(now + i * 0.18); osc.stop(now + i * 0.18 + 0.24);
+        await fetch(SYNC_API_URL, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ quizBoard: loadQuizBoard(), reactions: loadReactions(), achievements: loadAchievements() })
         });
       } catch {}
     }
-    function hideSplash() {
-      $('splashScreen').classList.add('hidden');
-      if (retroAudioCtx && retroAudioCtx.state === 'running') { retroAudioCtx.close().catch(() => {}); retroAudioCtx = null; }
+    async function pullSharedStats() {
+      if (!SYNC_API_URL) return;
+      try {
+        const res = await fetch(SYNC_API_URL);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.quizBoard) localStorage.setItem(QUIZ_BOARD_KEY, JSON.stringify(data.quizBoard));
+        if (data.reactions) localStorage.setItem(REACT_KEY, JSON.stringify(data.reactions));
+        if (data.achievements) localStorage.setItem(ACH_KEY, JSON.stringify(data.achievements));
+      } catch {}
     }
 
-    function saveConfig(cfg) { localStorage.setItem('totalserver_cfg', JSON.stringify(cfg)); }
-    function loadConfig() { try { return JSON.parse(localStorage.getItem('totalserver_cfg') || 'null'); } catch { return null; } }
-    function savePrefs(prefs) { localStorage.setItem('totalserver_prefs', JSON.stringify(prefs)); }
-    function loadPrefs() { try { return JSON.parse(localStorage.getItem('totalserver_prefs') || '{"audioLang":"spa","subLang":""}'); } catch { return { audioLang: 'spa', subLang: '' }; } }
-    function normalizeUrl(url) { return url.trim().replace(/\/+$/, ''); }
-    function authHeader() { return `${AUTH_CLIENT_HEADER}, Token="${state.accessToken}"`; }
-
-    function showLoginScreen(errorMsg = '') {
-      stopThemeSong();
-      $('loginScreen').classList.remove('hidden'); $('appShell').classList.add('hidden');
-      const cfg = loadConfig();
-      if (cfg) { $('serverUrl').value = cfg.serverUrl || ''; $('username').value = cfg.username || ''; }
-      if (errorMsg) { $('authError').textContent = errorMsg; $('authError').style.display = 'block'; }
-    }
-    function showAppShell() { $('loginScreen').classList.add('hidden'); $('appShell').classList.remove('hidden'); }
-
-    function formatRuntime(ticks) {
-      if (!ticks) return '';
-      const mins = Math.round(ticks / 600000000), h = Math.floor(mins / 60), m = mins % 60;
-      return h > 0 ? `${h}h ${m}min` : `${m}min`;
-    }
-    function formatTime(secs) {
-      if (!secs || isNaN(secs) || secs < 0) return '0:00';
-      const s = Math.floor(secs), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), rem = s % 60;
-      return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}` : `${m}:${String(rem).padStart(2, '0')}`;
-    }
-    function getRealTime() { const v = $('videoEl'); return currentPlayback.mode === 'hls' ? (v.currentTime || 0) : (currentOffsetSeconds + (v.currentTime || 0)); }
-    function getImageUrl(item, type = 'Primary', maxW = 260, q = 75) {
-      return `${state.serverUrl}/Items/${item.Id}/Images/${type}?maxWidth=${maxW}&quality=${q}&api_key=${encodeURIComponent(state.accessToken)}`;
-    }
-    function setPlayerStatus(msg) { const el = $('playerStatus'); if (!msg) { el.style.display = 'none'; return; } el.textContent = msg; el.style.display = 'block'; }
-
-    function matchesMood(item, mood) {
-      if (!mood) return true;
+    // ---- MODO INFANTIL / CONTROL PARENTAL ----
+    function isKidsFriendly(item) {
+      const rating = (item.OfficialRating || '').toUpperCase();
+      if (['R', 'NC-17', 'TV-MA', '18', '+18', 'X'].some(bad => rating.includes(bad))) return false;
       const genres = (item.Genres || []).map(g => g.toLowerCase());
-      const hasAny = words => words.some(w => genres.some(g => g.includes(w)));
-      if (mood === 'laugh') return hasAny(['comedia', 'comedy', 'animación', 'animation', 'familia', 'family']);
-      if (mood === 'tension') return hasAny(['acción', 'action', 'suspense', 'thriller', 'ciencia ficción', 'science fiction', 'sci-fi']);
-      if (mood === 'drama') return hasAny(['drama', 'romance', 'misterio', 'mystery']);
-      if (mood === 'short') { const mins = (item.RunTimeTicks || 0) / 600000000; return mins > 0 && mins <= 95; }
+      if (genres.some(g => g.includes('terror') || g.includes('horror') || g.includes('erótic'))) return false;
       return true;
     }
 
+    // ---- BÚSQUEDA POR VOZ ----
+    function startVoiceSearch() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { alert('Tu navegador/WebView no soporta reconocimiento de voz.'); return; }
+      const btn = $('btnVoiceSearch');
+      const rec = new SR();
+      rec.lang = 'es-ES'; rec.interimResults = false; rec.maxAlternatives = 1;
+      btn.classList.add('listening');
+      rec.onresult = e => {
+        const text = e.results[0][0].transcript || '';
+        $('searchInput').value = text;
+        $('searchInput').dispatchEvent(new Event('input'));
+      };
+      rec.onerror = () => btn.classList.remove('listening');
+      rec.onend = () => btn.classList.remove('listening');
+      rec.start();
+    }
+
+    // ---- CONTROL REMOTO / MANDAR A TV ----
+    async function openCastModal(item) {
+      if (!item) return;
+      $('castError').style.display = 'none'; $('castOk').style.display = 'none';
+      $('castTargetTitle').textContent = `Mandar "${item.Name}" a:`;
+      const list = $('castSessionsList'); list.innerHTML = '<p style="color:var(--text-muted);font-size:0.85rem;">Buscando sesiones activas...</p>';
+      $('castModal').classList.add('open');
+      try {
+        const res = await fetch(`${state.serverUrl}/Sessions`, { headers: { 'Authorization': authHeader() } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const sessions = (await res.json()).filter(s => s.SupportsRemoteControl);
+        list.innerHTML = '';
+        if (!sessions.length) {
+          list.innerHTML = '<p style="color:var(--text-muted);font-size:0.85rem;">No hay otras sesiones con control remoto abiertas en Jellyfin ahora mismo.</p>';
+          return;
+        }
+        sessions.forEach(s => {
+          const div = document.createElement('div'); div.className = 'sync-group-item';
+          div.innerHTML = `<div><strong>${s.DeviceName || s.Client}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${s.UserName || ''} · ${s.Client || ''}</div></div>`;
+          const btn = document.createElement('button'); btn.className = 'btn btn-red'; btn.style.cssText = 'width:auto;padding:6px 12px;font-size:0.82rem;';
+          btn.textContent = 'Enviar ▶';
+          btn.addEventListener('click', async () => {
+            try {
+              const pRes = await fetch(`${state.serverUrl}/Sessions/${s.Id}/Playing?PlayCommand=PlayNow&ItemIds=${encodeURIComponent(item.Id)}`, { method: 'POST', headers: { 'Authorization': authHeader() } });
+              if (!pRes.ok) throw new Error(`HTTP ${pRes.status}`);
+              $('castOk').textContent = `✅ Enviado a ${s.DeviceName || s.Client}`; $('castOk').style.display = 'block';
+            } catch (e) { $('castError').textContent = e.message; $('castError').style.display = 'block'; }
+          });
+          div.appendChild(btn); list.appendChild(div);
+        });
+      } catch (e) {
+        list.innerHTML = `<p style="color:#fecaca;font-size:0.85rem;">Error: ${e.message}</p>`;
+      }
+    }
+
+    // ---- REACCIONES & LOGROS ----
+    function loadReactions() { try { return JSON.parse(localStorage.getItem(REACT_KEY) || '{}'); } catch { return {}; } }
+    function getMyReactions() { return loadReactions()[state.username || 'Invitado'] || {}; }
+    function setReaction(itemId, value) {
+      const all = loadReactions(), u = state.username || 'Invitado'; if (!all[u]) all[u] = {}; all[u][itemId] = value;
+      localStorage.setItem(REACT_KEY, JSON.stringify(all)); pushSharedStats(); checkAchievements(); updateReactionButtons(itemId); renderRows();
+    }
+    function updateReactionButtons(itemId) { const mine = getMyReactions()[itemId] || ''; document.querySelectorAll('.react-btn').forEach(b => b.classList.toggle('btn-active', b.dataset.react === mine)); }
+
+    const ACH_DEFS = [
+      { id: 'first_watch', icon: '🎬', title: 'Primera proyección', desc: 'Ver al menos 1 título' },
+      { id: 'cinephile_10', icon: '🍿', title: 'Cinéfilo', desc: 'Marcar 10 títulos como vistos' },
+      { id: 'quiz_50', icon: '🧠', title: 'Cerebro de cine', desc: 'Alcanzar 50 puntos en el Quiz' },
+      { id: 'quiz_streak5', icon: '🔥', title: 'En racha', desc: 'Racha de 5 aciertos seguidos en el Quiz' },
+      { id: 'critic_5', icon: '✍️', title: 'Crítico', desc: 'Reaccionar a 5 películas o series' },
+      { id: 'night_owl', icon: '🦉', title: 'Búho nocturno', desc: 'Reproducir algo después de las 00:00' }
+    ];
+    function loadAchievements() { try { return JSON.parse(localStorage.getItem(ACH_KEY) || '{}'); } catch { return {}; } }
+    function unlockAch(id) {
+      const all = loadAchievements(), u = state.username || 'Invitado'; if (!all[u]) all[u] = []; if (all[u].includes(id)) return;
+      all[u].push(id); localStorage.setItem(ACH_KEY, JSON.stringify(all)); pushSharedStats();
+      const def = ACH_DEFS.find(a => a.id === id);
+      if (def) { const t = $('achToast'); t.textContent = `${def.icon} ¡Logro desbloqueado: ${def.title}!`; t.classList.add('visible'); setTimeout(() => t.classList.remove('visible'), 3200); }
+    }
+    function checkAchievements(byPlay = false) {
+      const wc = state.items.filter(i => i.UserData?.Played).length; if (wc >= 1) unlockAch('first_watch'); if (wc >= 10) unlockAch('cinephile_10');
+      if (Object.keys(getMyReactions()).length >= 5) unlockAch('critic_5');
+      const q = loadQuizBoard()[state.username || 'Invitado']; if (q?.score >= 50) unlockAch('quiz_50'); if (q?.bestStreak >= 5) unlockAch('quiz_streak5');
+      if (byPlay) { const h = new Date().getHours(); if (h >= 0 && h < 5) unlockAch('night_owl'); }
+    }
+    function openStatsModal() {
+      checkAchievements(); const watched = state.items.filter(i => i.UserData?.Played);
+      const gc = {}; watched.forEach(i => (i.Genres || []).forEach(g => gc[g] = (gc[g] || 0) + 1));
+      const topG = Object.entries(gc).sort((a, b) => b[1] - a[1])[0]?.[0] || '—';
+      const sorted = Object.entries(loadQuizBoard()).map(([name, s]) => ({ name, ...s })).sort((a, b) => b.score - a.score);
+      const rIdx = sorted.findIndex(x => x.name === (state.username || 'Invitado'));
+      $('statsGrid').innerHTML = `<div class="stat-box"><div class="stat-val">${watched.length}</div><div class="stat-lbl">Títulos vistos</div></div><div class="stat-box"><div class="stat-val">${topG}</div><div class="stat-lbl">Género favorito</div></div><div class="stat-box"><div class="stat-val">${rIdx >= 0 ? `#${rIdx + 1}` : '—'}</div><div class="stat-lbl">Puesto Quiz</div></div><div class="stat-box"><div class="stat-val">${Object.keys(getMyReactions()).length}</div><div class="stat-lbl">Reacciones</div></div>`;
+      const myAch = loadAchievements()[state.username || 'Invitado'] || [];
+      $('achievementsList').innerHTML = ACH_DEFS.map(a => `<div class="ach-item ${myAch.includes(a.id) ? 'unlocked' : ''}"><span style="font-size:1.3rem;">${a.icon}</span><div><strong>${a.title}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${a.desc}</div></div></div>`).join('');
+      $('statsModal').classList.add('open');
+    }
+
+    // ---- RETO DIARIO & TINDER ----
+    function updateDailyPick() {
+      const unw = state.items.filter(i => i.Type === 'Movie' && !i.UserData?.Played && (!state.kidsMode || isKidsFriendly(i)));
+      const pool = unw.length ? unw : state.items.filter(i => i.Type === 'Movie');
+      if (!pool.length) { $('dailyBanner').classList.remove('visible'); return; }
+      const d = new Date(); state.dailyPick = pool[(d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate()) % pool.length];
+      $('dailyTitle').textContent = state.dailyPick.Name;
+      $('dailyMeta').textContent = [state.dailyPick.ProductionYear || '', formatRuntime(state.dailyPick.RunTimeTicks), (state.dailyPick.Genres || []).slice(0, 2).join(', ')].filter(Boolean).join(' • ');
+      $('dailyBanner').classList.add('visible');
+    }
+    function startTinder() {
+      const movies = state.items.filter(i => i.Type === 'Movie' && !i.UserData?.Played && (!state.kidsMode || isKidsFriendly(i)));
+      tinderPool = (movies.length ? movies : state.items.filter(i => i.Type === 'Movie')).sort(() => Math.random() - 0.5);
+      tinderLikes = []; $('tinderDeck').style.display = 'block'; $('tinderResults').style.display = 'none'; $('tinderModal').classList.add('open'); showNextTinderCard();
+    }
+    function showNextTinderCard() {
+      if (tinderLikes.length >= 3 || !tinderPool.length) {
+        $('tinderDeck').style.display = 'none'; $('tinderResults').style.display = 'block';
+        const l = $('tinderMatchesList'); l.innerHTML = '';
+        tinderLikes.forEach(m => { const b = document.createElement('button'); b.className = 'btn btn-ghost'; b.style.cssText = 'width:100%;justify-content:space-between;'; b.innerHTML = `<span>🎬 ${m.Name}</span><span style="color:#46d369;">▶ Ver</span>`; b.addEventListener('click', () => { $('tinderModal').classList.remove('open'); playVideoItem(m, m.Name); }); l.appendChild(b); });
+        return;
+      }
+      tinderCurrent = tinderPool.pop();
+      $('tinderImg').src = getImageUrl(tinderCurrent, 'Backdrop', 500, 72); $('tinderTitle').textContent = tinderCurrent.Name;
+      $('tinderMeta').textContent = [tinderCurrent.ProductionYear || '', tinderCurrent.CommunityRating ? `★ ${tinderCurrent.CommunityRating.toFixed(1)}` : '', formatRuntime(tinderCurrent.RunTimeTicks)].filter(Boolean).join(' • ');
+      $('tinderOverview').textContent = tinderCurrent.Overview || 'Sin sinopsis.'; $('tinderCountLabel').textContent = `Elegidas: ${tinderLikes.length} / 3`;
+    }
+
+    // ---- QUIZ + QUIZ MUSICAL + CLASIFICACIÓN ----
+    function stopQuizAudio() {
+      if (quizAudioStopTimer) { clearTimeout(quizAudioStopTimer); quizAudioStopTimer = null; }
+      const qa = $('quizAudio'); qa.pause(); qa.removeAttribute('src'); qa.load();
+    }
+    function loadQuizBoard() { try { return JSON.parse(localStorage.getItem(QUIZ_BOARD_KEY) || '{}'); } catch { return {}; } }
+    function saveQuizBoard(b) { localStorage.setItem(QUIZ_BOARD_KEY, JSON.stringify(b)); pushSharedStats(); }
+    function recordQuizAnswer(ok) {
+      const u = state.username || 'Invitado', board = loadQuizBoard(); if (!board[u]) board[u] = { score: 0, bestStreak: 0, correct: 0, wrong: 0 };
+      if (ok) { board[u].score += 10; board[u].correct += 1; if (quizStreak > board[u].bestStreak) board[u].bestStreak = quizStreak; } else board[u].wrong += 1;
+      saveQuizBoard(board); renderQuizLeaderboard(); checkAchievements();
+    }
+    function renderQuizLeaderboard() {
+      const box = $('quizLeaderboard'), acc = $('quizAccuracyLabel'); if (!box) return;
+      const board = loadQuizBoard(), u = state.username || 'Invitado', me = board[u] || { correct: 0, wrong: 0 }, tot = me.correct + me.wrong;
+      acc.textContent = `Tu acierto: ${tot > 0 ? Math.round((me.correct / tot) * 100) : 0}% (${me.correct}/${tot})`;
+      const sorted = Object.entries(board).map(([name, s]) => ({ name, ...s })).sort((a, b) => b.score - a.score || b.bestStreak - a.bestStreak);
+      box.innerHTML = sorted.length ? '' : '<p style="font-size:0.82rem;color:var(--text-muted);">Aún no hay partidas.</p>';
+      sorted.forEach((e, idx) => {
+        const m = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}.`, t = e.correct + e.wrong, r = t > 0 ? Math.round((e.correct / t) * 100) : 0;
+        const row = document.createElement('div'); row.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#1c1c21;border-radius:6px;font-size:0.82rem;';
+        if (e.name === u) row.style.border = '1px solid #e50914';
+        row.innerHTML = `<span>${m} <strong>${e.name}</strong> <span style="color:var(--text-muted);">(${r}%)</span></span><span style="color:#46d369;font-weight:700;">${e.score} pts · 🔥${e.bestStreak}</span>`; box.appendChild(row);
+      });
+    }
+
+    async function playQuizMusicSample(itemId) {
+      stopQuizAudio();
+      try {
+        const r = await fetch(`${state.serverUrl}/Items/${itemId}/ThemeSongs?InheritFromParent=true`, { headers: { 'Authorization': authHeader() } });
+        if (!r.ok) return false;
+        const t = (await r.json()).Items?.[0]; if (!t) return false;
+        const qa = $('quizAudio');
+        qa.src = `${state.serverUrl}/Audio/${t.Id}/stream?static=true&api_key=${encodeURIComponent(state.accessToken)}`;
+        qa.volume = 0.65;
+        await qa.play().catch(() => {});
+        quizAudioStopTimer = setTimeout(() => { qa.pause(); $('quizMusicStatus').textContent = '⏸ Fragmento finalizado. ¿Cuál es?'; }, 8000);
+        return true;
+      } catch { return false; }
+    }
+
+    async function loadNextQuizQuestion() {
+      stopQuizAudio(); stopThemeSong();
+      const pool = state.items.filter(i => (i.Type === 'Movie' || i.Type === 'Series') && (!state.kidsMode || isKidsFriendly(i)));
+      if (pool.length < 4) { $('quizQuestion').textContent = 'Necesitas al menos 4 títulos para jugar.'; return; }
+      quizAnswered = false; $('quizFeedback').textContent = '';
+      const imgEl = $('quizImg'), musicBox = $('quizMusicBox'), optsEl = $('quizOptions'); optsEl.innerHTML = '';
+
+      if (quizMode === 'music') {
+        imgEl.style.display = 'none'; musicBox.classList.add('visible'); $('quizMusicStatus').textContent = '🎵 Buscando banda sonora en Jellyfin...';
+        $('quizQuestion').textContent = '¿A qué película o serie pertenece este tema musical?';
+        const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 12);
+        let foundTarget = null;
+        for (const cand of shuffled) {
+          const ok = await playQuizMusicSample(cand.Id);
+          if (ok) { foundTarget = cand; break; }
+        }
+        if (!foundTarget) {
+          musicBox.classList.remove('visible');
+          $('quizQuestion').textContent = 'No se encontraron bandas sonoras (ThemeSongs) en tu servidor. Cambia al modo Clásico.';
+          return;
+        }
+        $('quizMusicStatus').textContent = '🔊 Reproduciendo 8 segundos del tema...';
+        $('btnReplayQuizAudio').onclick = () => { $('quizMusicStatus').textContent = '🔊 Reproduciendo de nuevo...'; playQuizMusicSample(foundTarget.Id); };
+        const distractors = []; while (distractors.length < 3) { const c = pool[Math.floor(Math.random() * pool.length)]; if (c.Id !== foundTarget.Id && !distractors.some(d => d.Id === c.Id)) distractors.push(c); }
+        const choices = [foundTarget, ...distractors].map(x => x.Name).sort(() => Math.random() - 0.5);
+        renderQuizOptions(choices, foundTarget.Name);
+        return;
+      }
+
+      musicBox.classList.remove('visible');
+      const target = pool[Math.floor(Math.random() * pool.length)], distractors = [];
+      while (distractors.length < 3) { const c = pool[Math.floor(Math.random() * pool.length)]; if (c.Id !== target.Id && !distractors.some(d => d.Id === c.Id)) distractors.push(c); }
+      const mode = Math.floor(Math.random() * 3); let choices = [], correctVal = '';
+      if (mode === 2 && target.ProductionYear) {
+        imgEl.style.display = 'none'; $('quizQuestion').textContent = `¿De qué año es "${target.Name}"?`; correctVal = String(target.ProductionYear);
+        const yrs = new Set([correctVal]); while (yrs.size < 4) yrs.add(String(target.ProductionYear + Math.floor(Math.random() * 11) - 5));
+        choices = [...yrs].sort(() => Math.random() - 0.5);
+      } else if (mode === 1 && target.Overview && target.Overview.length > 35) {
+        imgEl.style.display = 'none'; $('quizQuestion').textContent = `¿A qué título pertenece: "${target.Overview.slice(0, 160)}..."?`;
+        correctVal = target.Name; choices = [target, ...distractors].map(x => x.Name).sort(() => Math.random() - 0.5);
+      } else {
+        imgEl.src = getImageUrl(target, 'Backdrop', 520, 70); imgEl.style.display = 'block';
+        $('quizQuestion').textContent = '¿A qué título corresponde esta escena?'; correctVal = target.Name;
+        choices = [target, ...distractors].map(x => x.Name).sort(() => Math.random() - 0.5);
+      }
+      renderQuizOptions(choices, correctVal);
+    }
+
+    function renderQuizOptions(choices, correctVal) {
+      const optsEl = $('quizOptions'); optsEl.innerHTML = '';
+      choices.forEach(choice => {
+        const btn = document.createElement('button'); btn.className = 'quiz-opt'; btn.textContent = choice;
+        btn.addEventListener('click', () => {
+          if (quizAnswered) return; quizAnswered = true; stopQuizAudio();
+          const allBtns = Array.from(optsEl.querySelectorAll('.quiz-opt'));
+          if (choice === correctVal) { btn.classList.add('correct'); quizScore += 10; quizStreak++; $('quizFeedback').textContent = '✅ ¡Correcto! +10 puntos'; recordQuizAnswer(true); }
+          else { btn.classList.add('wrong'); quizStreak = 0; const r = allBtns.find(b => b.textContent === correctVal); if (r) r.classList.add('correct'); $('quizFeedback').textContent = `❌ Era: ${correctVal}`; recordQuizAnswer(false); }
+          $('quizScoreLabel').textContent = `Puntos sesión: ${quizScore}`; $('quizStreakLabel').textContent = `Racha: ${quizStreak} 🔥`;
+        });
+        optsEl.appendChild(btn);
+      });
+      setTimeout(() => setTvFocus(optsEl.firstElementChild), 50);
+    }
+
+    // ---- PRE-ROLL, TRAILER, TELEGRAM, CORREO ----
+    function playPreRoll(t, onDone) { const ov = $('prerollOverlay'); $('prerollTitle').textContent = t || 'Iniciando...'; ov.classList.remove('hidden'); playRetroIntroMusic(); prerollCallback = () => { if (prerollTimer) { clearTimeout(prerollTimer); prerollTimer = null; } ov.classList.add('hidden'); const cb = onDone; onDone = null; prerollCallback = null; if (cb) cb(); }; prerollTimer = setTimeout(() => { if (prerollCallback) prerollCallback(); }, 2200); }
+    $('prerollSkipBtn').addEventListener('click', () => { if (prerollCallback) prerollCallback(); });
+    async function watchTrailer(item) {
+      if (!item) return;
+      try { const r = await fetch(`${state.serverUrl}/Users/${state.userId}/Items/${item.Id}/LocalTrailers`, { headers: { 'Authorization': authHeader() } }); if (r.ok) { const l = await r.json(); if (l?.length) { playVideoItem(l[0], `${item.Name} — Tráiler`, null, null, true); return; } } const f = await (await fetch(`${state.serverUrl}/Users/${state.userId}/Items/${item.Id}`, { headers: { 'Authorization': authHeader() } })).json(); if (f.RemoteTrailers?.[0]?.Url) { window.open(f.RemoteTrailers[0].Url, '_blank'); return; } } catch {}
+      window.open(`https://www.youtube.com/results?search_query=${encodeURIComponent(`${item.Name} ${item.ProductionYear || ''} trailer español`)}`, '_blank');
+    }
+    async function sendTelegramMessage(text) {
+      if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) throw new Error('Configura TELEGRAM_BOT_TOKEN y TELEGRAM_CHAT_ID en index.html');
+      const r = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text }) });
+      if (!r.ok) throw new Error(`Telegram HTTP ${r.status}`);
+    }
+    function openEmailClient(s, b) { window.open(`mailto:${encodeURIComponent(REQUEST_EMAIL || '')}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`, '_blank'); }
+
+    // ---- SYNCPLAY ----
+    async function syncPlayRequest(p, b = null, m = 'POST') { const o = { method: m, headers: { 'Authorization': authHeader(), 'Content-Type': 'application/json' } }; if (b) o.body = JSON.stringify(b); const r = await fetch(`${state.serverUrl}${p}`, o); if (!r.ok) throw new Error(`HTTP ${r.status}`); const t = await r.text(); return t ? JSON.parse(t) : null; }
+    function updateSyncUI() { const p = $('syncPill'); if (state.syncGroupId) { p.textContent = `🔗 ${state.syncGroupName || 'En sala'}`; p.classList.add('active'); $('syncActiveBox').style.display = 'block'; $('syncActiveLabel').textContent = `Sala: ${state.syncGroupName || state.syncGroupId}`; } else { p.classList.remove('active'); $('syncActiveBox').style.display = 'none'; } }
+    async function loadSyncGroups() {
+      const l = $('syncGroupsList'); l.innerHTML = '<p style="color:var(--text-muted);font-size:0.84rem;">Cargando...</p>';
+      try { const gs = await syncPlayRequest('/SyncPlay/List', null, 'GET'); l.innerHTML = ''; if (!gs?.length) { l.innerHTML = '<p style="color:var(--text-muted);font-size:0.84rem;">Sin salas activas.</p>'; return; } gs.forEach(g => { const d = document.createElement('div'); d.className = 'sync-group-item'; d.innerHTML = `<div><strong>${g.GroupName || 'Sala'}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${(g.Participants || []).length} part.</div></div>`; const b = document.createElement('button'); b.className = 'btn btn-ghost'; b.style.cssText = 'padding:6px 12px;font-size:0.82rem;'; b.textContent = state.syncGroupId === g.GroupId ? 'Activa' : 'Unirse'; b.addEventListener('click', async () => { try { await syncPlayRequest('/SyncPlay/Join', { GroupId: g.GroupId }); state.syncGroupId = g.GroupId; state.syncGroupName = g.GroupName || 'Sala'; updateSyncUI(); loadSyncGroups(); } catch (e) { $('syncError').textContent = e.message; $('syncError').style.display = 'block'; } }); d.appendChild(b); l.appendChild(d); }); } catch (e) { l.innerHTML = `<p style="color:#fecaca;font-size:0.84rem;">Error (${e.message}).</p>`; }
+    }
+    function sendSyncCommand(a, p = null) { if (!state.syncGroupId) return; if (a === 'pause') syncPlayRequest('/SyncPlay/Pause', {}).catch(() => {}); if (a === 'unpause') syncPlayRequest('/SyncPlay/Unpause', {}).catch(() => {}); if (a === 'seek' && p !== null) syncPlayRequest('/SyncPlay/Seek', { PositionTicks: p }).catch(() => {}); }
+
+    // ---- UTILIDADES ----
+    function getRandomHistory() { try { return JSON.parse(localStorage.getItem('totalserver_random_hist') || '{}'); } catch { return {}; } }
+    function recordRandomHistory(s, e) { const h = getRandomHistory(), a = h[s] || []; a.push(e); h[s] = a.slice(-10); localStorage.setItem('totalserver_random_hist', JSON.stringify(h)); }
+    function formatSleepTime(s) { return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+    function updateSleepButton() { const b = $('sleepTimerBtn'); if (!b) return; if (sleepRemainingSeconds > 0) { b.textContent = `🌙 ${formatSleepTime(sleepRemainingSeconds)}`; b.classList.add('btn-active'); } else { b.textContent = '🌙 Apagado: Off'; b.classList.remove('btn-active'); } }
+    function stopSleepTimer() { if (sleepTimerInterval) { clearInterval(sleepTimerInterval); sleepTimerInterval = null; } sleepRemainingSeconds = 0; updateSleepButton(); }
+    function startSleepTimer(min) { stopSleepTimer(); sleepRemainingSeconds = Math.max(1, parseInt(min, 10) || 0) * 60; updateSleepButton(); sleepTimerInterval = setInterval(() => { sleepRemainingSeconds--; if (sleepRemainingSeconds <= 0) { stopSleepTimer(); clearNextEpOverlay(); stopThemeSong(); ['sleepModal','detailModal','actorModal','randomModal','profilesModal','syncPlayModal','quizModal','requestModal','statsModal','tinderModal','castModal'].forEach(id => $(id).classList.remove('open')); closePlayer(); window.scrollTo({ top: 0, behavior: 'smooth' }); } else updateSleepButton(); }, 1000); }
+    function playRetroIntroMusic() { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; if (!retroAudioCtx) retroAudioCtx = new AC(); if (retroAudioCtx.state === 'suspended') retroAudioCtx.resume(); const now = retroAudioCtx.currentTime; [220,261.63,329.63,440,174.61,220,261.63,349.23].forEach((f, i) => { const o = retroAudioCtx.createOscillator(), g = retroAudioCtx.createGain(); o.type = i % 2 === 0 ? 'sawtooth' : 'square'; o.frequency.setValueAtTime(f, now + i * 0.16); g.gain.setValueAtTime(0.0001, now + i * 0.16); g.gain.exponentialRampToValueAtTime(0.06, now + i * 0.16 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.16 + 0.2); o.connect(g); g.connect(retroAudioCtx.destination); o.start(now + i * 0.16); o.stop(now + i * 0.16 + 0.22); }); } catch {} }
+    function hideSplash() { $('splashScreen').classList.add('hidden'); if (retroAudioCtx && retroAudioCtx.state === 'running') { retroAudioCtx.close().catch(() => {}); retroAudioCtx = null; } }
+    function saveConfig(c) { localStorage.setItem('totalserver_cfg', JSON.stringify(c)); }
+    function loadConfig() { try { return JSON.parse(localStorage.getItem('totalserver_cfg') || 'null'); } catch { return null; } }
+    function savePrefs(p) { localStorage.setItem('totalserver_prefs', JSON.stringify(p)); }
+    function loadPrefs() { try { return JSON.parse(localStorage.getItem('totalserver_prefs') || '{"audioLang":"spa","subLang":""}'); } catch { return { audioLang: 'spa', subLang: '' }; } }
+    function normalizeUrl(u) { return u.trim().replace(/\/+$/, ''); }
+    function authHeader() { return `${AUTH_CLIENT_HEADER}, Token="${state.accessToken}"`; }
+    function showLoginScreen(err = '') { stopThemeSong(); $('loginScreen').classList.remove('hidden'); $('appShell').classList.add('hidden'); const c = loadConfig(); if (c) { $('serverUrl').value = c.serverUrl || ''; $('username').value = c.username || ''; } if (err) { $('authError').textContent = err; $('authError').style.display = 'block'; } }
+    function showAppShell() { $('loginScreen').classList.add('hidden'); $('appShell').classList.remove('hidden'); }
+    function formatRuntime(t) { if (!t) return ''; const m = Math.round(t / 600000000), h = Math.floor(m / 60), r = m % 60; return h > 0 ? `${h}h ${r}min` : `${r}min`; }
+    function formatTime(secs) { if (!secs || isNaN(secs) || secs < 0) return '0:00'; const s = Math.floor(secs), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), rem = s % 60; return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}` : `${m}:${String(rem).padStart(2, '0')}`; }
+    function getRealTime() { const v = $('videoEl'); return currentPlayback.mode === 'hls' ? (v.currentTime || 0) : (currentOffsetSeconds + (v.currentTime || 0)); }
+    function getImageUrl(item, type = 'Primary', maxW = 260, q = 75) { return `${state.serverUrl}/Items/${item.Id}/Images/${type}?maxWidth=${maxW}&quality=${q}&api_key=${encodeURIComponent(state.accessToken)}`; }
+    function setPlayerStatus(msg) { const el = $('playerStatus'); if (!msg) { el.style.display = 'none'; return; } el.textContent = msg; el.style.display = 'block'; }
+    function matchesMood(item, mood) { if (!mood) return true; const g = (item.Genres || []).map(x => x.toLowerCase()), has = w => w.some(k => g.some(x => x.includes(k))); if (mood === 'laugh') return has(['comedia', 'comedy', 'animación', 'animation', 'familia', 'family']); if (mood === 'tension') return has(['acción', 'action', 'suspense', 'thriller', 'ciencia ficción', 'science fiction', 'sci-fi']); if (mood === 'drama') return has(['drama', 'romance', 'misterio', 'mystery']); if (mood === 'short') { const m = (item.RunTimeTicks || 0) / 600000000; return m > 0 && m <= 95; } return true; }
+
     function buildFilterControls() {
-      const azBar = $('azBar'); azBar.innerHTML = '';
-      ['', '#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')].forEach(l => {
-        const btn = document.createElement('button');
-        btn.className = 'az-btn' + (state.letter === l ? ' active' : '');
-        btn.textContent = l === '' ? 'Todas' : l;
-        btn.addEventListener('click', () => { state.letter = l; buildFilterControls(); renderRows(); });
-        azBar.appendChild(btn);
-      });
-      const genreSelect = $('genreSelect'), current = state.genre, genresSet = new Set();
-      state.items.forEach(i => (i.Genres || []).forEach(g => genresSet.add(g)));
-      genreSelect.innerHTML = '<option value="">Todos los géneros</option>';
-      [...genresSet].sort((a, b) => a.localeCompare(b, 'es')).forEach(g => {
-        const opt = document.createElement('option'); opt.value = g; opt.textContent = g;
-        if (g === current) opt.selected = true; genreSelect.appendChild(opt);
-      });
-      $('moodSelect').value = state.mood;
-      if (state.actor) { $('actorPillName').textContent = state.actor; $('actorPill').classList.add('visible'); }
-      else $('actorPill').classList.remove('visible');
+      const az = $('azBar'); az.innerHTML = '';
+      ['', '#', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')].forEach(l => { const b = document.createElement('button'); b.className = 'az-btn' + (state.letter === l ? ' active' : ''); b.textContent = l === '' ? 'Todas' : l; b.addEventListener('click', () => { state.letter = l; buildFilterControls(); renderRows(); }); az.appendChild(b); });
+      const gs = $('genreSelect'), cur = state.genre, set = new Set(); state.items.forEach(i => (i.Genres || []).forEach(g => set.add(g)));
+      gs.innerHTML = '<option value="">Todos los géneros</option>'; [...set].sort((a, b) => a.localeCompare(b, 'es')).forEach(g => { const o = document.createElement('option'); o.value = g; o.textContent = g; if (g === cur) o.selected = true; gs.appendChild(o); });
+      $('moodSelect').value = state.mood; if (state.actor) { $('actorPillName').textContent = state.actor; $('actorPill').classList.add('visible'); } else $('actorPill').classList.remove('visible');
     }
-
-    function applyClearLogo(imgEl, titleEl, item) {
-      const logoUrl = `${state.serverUrl}/Items/${item.Id}/Images/Logo?maxWidth=420&api_key=${encodeURIComponent(state.accessToken)}`;
-      imgEl.style.display = 'none'; titleEl.style.display = 'block';
-      imgEl.onload = () => { imgEl.style.display = 'block'; titleEl.style.display = 'none'; };
-      imgEl.onerror = () => { imgEl.style.display = 'none'; titleEl.style.display = 'block'; };
-      imgEl.src = logoUrl;
-    }
-
-    function showControlsTemporarily() {
-      const overlay = $('playerOverlay'); if (!overlay.classList.contains('open')) return;
-      overlay.classList.remove('controls-hidden');
-      if (controlsTimer) clearTimeout(controlsTimer);
-      controlsTimer = setTimeout(() => { if (!$('videoEl').paused) overlay.classList.add('controls-hidden'); }, 3000);
-    }
-
+    function applyClearLogo(imgEl, titleEl, item) { imgEl.style.display = 'none'; titleEl.style.display = 'block'; imgEl.onload = () => { imgEl.style.display = 'block'; titleEl.style.display = 'none'; }; imgEl.onerror = () => { imgEl.style.display = 'none'; titleEl.style.display = 'block'; }; imgEl.src = `${state.serverUrl}/Items/${item.Id}/Images/Logo?maxWidth=420&api_key=${encodeURIComponent(state.accessToken)}`; }
+    function showControlsTemporarily() { const ov = $('playerOverlay'); if (!ov.classList.contains('open')) return; ov.classList.remove('controls-hidden'); if (controlsTimer) clearTimeout(controlsTimer); controlsTimer = setTimeout(() => { if (!$('videoEl').paused) ov.classList.add('controls-hidden'); }, 3000); }
     function stopThemeSong() { const a = $('themeAudio'); a.pause(); a.removeAttribute('src'); a.load(); $('themeMuteBtn').classList.remove('visible'); }
-    async function playThemeSong(itemId) {
-      stopThemeSong();
-      try {
-        const res = await fetch(`${state.serverUrl}/Items/${itemId}/ThemeSongs?InheritFromParent=true`, { headers: { 'Authorization': authHeader() } });
-        if (!res.ok) return;
-        const theme = (await res.json()).Items?.[0]; if (!theme) return;
-        const a = $('themeAudio'); a.src = `${state.serverUrl}/Audio/${theme.Id}/stream?static=true&api_key=${encodeURIComponent(state.accessToken)}`;
-        a.volume = 0.35; $('themeMuteBtn').classList.add('visible'); $('themeMuteBtn').textContent = a.muted ? '🔇' : '🔊';
-        await a.play().catch(() => {});
-      } catch {}
-    }
-
-    async function toggleFavorite(item) {
-      const isFav = !!item.UserData?.IsFavorite;
-      const res = await fetch(`${state.serverUrl}/Users/${state.userId}/FavoriteItems/${item.Id}`, { method: isFav ? 'DELETE' : 'POST', headers: { 'Authorization': authHeader() } });
-      if (res.ok) { if (!item.UserData) item.UserData = {}; item.UserData.IsFavorite = !isFav; updateDetailButtons(item); renderRows(); }
-    }
-    async function setPlayedStatus(item, played) {
-      const res = await fetch(`${state.serverUrl}/Users/${state.userId}/PlayedItems/${item.Id}`, { method: played ? 'POST' : 'DELETE', headers: { 'Authorization': authHeader() } });
-      if (res.ok) {
-        if (!item.UserData) item.UserData = {}; item.UserData.Played = played; item.UserData.PlayedPercentage = played ? 100 : 0;
-        if (!played) item.UserData.PlaybackPositionTicks = 0;
-        if (state.activeItem && state.activeItem.Id === item.Id) updateDetailButtons(item);
-        renderRows();
-      }
-    }
-    function updateDetailButtons(item) {
-      const isFav = !!item.UserData?.IsFavorite, isPlayed = !!item.UserData?.Played;
-      $('detailFavBtn').textContent = isFav ? '♥ Favorito' : '♡ Favorito';
-      $('detailFavBtn').classList.toggle('btn-active', isFav);
-      $('detailWatchedBtn').textContent = isPlayed ? '✓ Visto' : '○ Marcar visto';
-      $('detailWatchedBtn').classList.toggle('btn-active', isPlayed);
-    }
-
-    async function loadIntroTimestamps(episodeId) {
-      introBounds = null; $('skipIntroBtn').classList.remove('visible');
-      try {
-        const res = await fetch(`${state.serverUrl}/Episode/${episodeId}/IntroTimestamps`, { headers: { 'Authorization': authHeader() } });
-        if (!res.ok) return;
-        const d = await res.json();
-        if (d && typeof d.IntroStart === 'number' && typeof d.IntroEnd === 'number' && d.IntroEnd > d.IntroStart) introBounds = { start: d.IntroStart, end: d.IntroEnd };
-      } catch {}
-    }
-
+    async function playThemeSong(id) { stopThemeSong(); try { const r = await fetch(`${state.serverUrl}/Items/${id}/ThemeSongs?InheritFromParent=true`, { headers: { 'Authorization': authHeader() } }); if (!r.ok) return; const t = (await r.json()).Items?.[0]; if (!t) return; const a = $('themeAudio'); a.src = `${state.serverUrl}/Audio/${t.Id}/stream?static=true&api_key=${encodeURIComponent(state.accessToken)}`; a.volume = 0.35; $('themeMuteBtn').classList.add('visible'); $('themeMuteBtn').textContent = a.muted ? '🔇' : '🔊'; await a.play().catch(() => {}); } catch {} }
+    async function toggleFavorite(item) { const f = !!item.UserData?.IsFavorite; const r = await fetch(`${state.serverUrl}/Users/${state.userId}/FavoriteItems/${item.Id}`, { method: f ? 'DELETE' : 'POST', headers: { 'Authorization': authHeader() } }); if (r.ok) { if (!item.UserData) item.UserData = {}; item.UserData.IsFavorite = !f; updateDetailButtons(item); renderRows(); } }
+    async function setPlayedStatus(item, p) { const r = await fetch(`${state.serverUrl}/Users/${state.userId}/PlayedItems/${item.Id}`, { method: p ? 'POST' : 'DELETE', headers: { 'Authorization': authHeader() } }); if (r.ok) { if (!item.UserData) item.UserData = {}; item.UserData.Played = p; item.UserData.PlayedPercentage = p ? 100 : 0; if (!p) item.UserData.PlaybackPositionTicks = 0; if (state.activeItem?.Id === item.Id) updateDetailButtons(item); checkAchievements(); renderRows(); } }
+    function updateDetailButtons(item) { const f = !!item.UserData?.IsFavorite, p = !!item.UserData?.Played; $('detailFavBtn').textContent = f ? '♥ Favorito' : '♡ Favorito'; $('detailFavBtn').classList.toggle('btn-active', f); $('detailWatchedBtn').textContent = p ? '✓ Visto' : '○ Visto'; $('detailWatchedBtn').classList.toggle('btn-active', p); }
+    async function loadIntroTimestamps(epId) { introBounds = null; $('skipIntroBtn').classList.remove('visible'); try { const r = await fetch(`${state.serverUrl}/Episode/${epId}/IntroTimestamps`, { headers: { 'Authorization': authHeader() } }); if (!r.ok) return; const d = await r.json(); if (d && typeof d.IntroStart === 'number' && d.IntroEnd > d.IntroStart) introBounds = { start: d.IntroStart, end: d.IntroEnd }; } catch {} }
     function clearNextEpOverlay() { if (nextEpTimer) { clearInterval(nextEpTimer); nextEpTimer = null; } $('nextEpOverlay').classList.remove('visible'); }
-    function findNextQueueItem() {
-      if (currentPlayback.itemType === 'Episode' && state.episodesCache.length) {
-        const idx = state.episodesCache.findIndex(e => e.Id === currentPlayback.itemId);
-        if (idx >= 0 && idx < state.episodesCache.length - 1) return state.episodesCache[idx + 1];
-      } else if (currentPlayback.itemType === 'Movie') {
-        const movies = state.lastFiltered.filter(i => i.Type === 'Movie');
-        if (movies.length > 1) { const idx = movies.findIndex(m => m.Id === currentPlayback.itemId); return movies[(idx + 1) % movies.length]; }
-      }
-      return null;
-    }
-
-    function startNextCountdown(nextItem) {
-      if (nextEpTimer || !nextItem) return; clearNextEpOverlay(); nextQueueItem = nextItem;
-      let left = 8; const isEp = nextItem.Type === 'Episode';
-      $('nextEpTitle').textContent = isEp ? `T${nextItem.ParentIndexNumber || 1}·E${nextItem.IndexNumber || '?'} — ${nextItem.Name}` : `Siguiente película: ${nextItem.Name}`;
-      $('nextEpCountdown').textContent = isEp ? `Siguiente episodio en ${left}s` : `Maratón en ${left}s`;
-      $('nextEpOverlay').classList.add('visible');
-      nextEpTimer = setInterval(() => {
-        left--;
-        if (left <= 0) {
-          clearNextEpOverlay();
-          if (isEp) playVideoItem(nextItem, `${currentPlayback.seriesName || ''} — T${nextItem.ParentIndexNumber || 1}·E${nextItem.IndexNumber || '?'}`, currentPlayback.seriesId, currentPlayback.seriesName);
-          else playVideoItem(nextItem, nextItem.Name);
-        } else $('nextEpCountdown').textContent = isEp ? `Siguiente episodio en ${left}s` : `Maratón en ${left}s`;
-      }, 1000);
-    }
-
-    function renderHero(item) {
-      if (!item) return; state.featured = item;
-      $('heroTitle').textContent = item.Name; applyClearLogo($('heroLogo'), $('heroTitle'), item);
-      $('heroOverview').textContent = item.Overview || 'Sin sinopsis disponible.';
-      const rating = item.CommunityRating ? `★ ${item.CommunityRating.toFixed(1)}` : '';
-      const typeLabel = item.Type === 'Series' ? 'Serie' : item.Type === 'BoxSet' ? 'Saga' : 'Película';
-      $('heroMeta').innerHTML = [rating ? `<span class="match-badge">${rating}</span>` : '', item.ProductionYear || '', formatRuntime(item.RunTimeTicks), typeLabel].filter(Boolean).join('<span>•</span>');
-      $('hero').style.backgroundImage = `url("${getImageUrl(item, 'Backdrop', 960, 72)}")`;
-    }
-
-    function createCard(item) {
-      const card = document.createElement('div'); card.className = 'card'; card.tabIndex = 0;
-      const img = document.createElement('img');
-      img.src = getImageUrl(item, 'Primary', 260, 75);
-      img.alt = item.Name; img.loading = 'lazy'; img.decoding = 'async';
-      img.onerror = () => { img.remove(); card.insertAdjacentHTML('afterbegin', `<div class="card-fallback">${item.Name}</div>`); };
-      card.appendChild(img);
-      const ov = document.createElement('div'); ov.className = 'card-overlay'; ov.textContent = item.Name; card.appendChild(ov);
-      if (item.UserData?.IsFavorite) card.insertAdjacentHTML('beforeend', `<div class="card-fav-badge">♥</div>`);
-      if (item.UserData?.Played) card.insertAdjacentHTML('beforeend', `<div class="card-badge">✓ Visto</div>`);
-      const prog = item.UserData?.PlayedPercentage ?? 0;
-      if (prog > 0 && !item.UserData?.Played) card.insertAdjacentHTML('beforeend', `<div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, prog)}%"></div></div>`);
-      card.addEventListener('click', () => openDetails(item));
-      return card;
-    }
+    function findNextQueueItem() { if (currentPlayback.itemType === 'Episode' && state.episodesCache.length) { const i = state.episodesCache.findIndex(e => e.Id === currentPlayback.itemId); if (i >= 0 && i < state.episodesCache.length - 1) return state.episodesCache[i + 1]; } else if (currentPlayback.itemType === 'Movie') { const m = state.lastFiltered.filter(i => i.Type === 'Movie'); if (m.length > 1) return m[(m.findIndex(x => x.Id === currentPlayback.itemId) + 1) % m.length]; } return null; }
+    function startNextCountdown(n) { if (nextEpTimer || !n) return; clearNextEpOverlay(); nextQueueItem = n; let l = 8; const isEp = n.Type === 'Episode'; $('nextEpTitle').textContent = isEp ? `T${n.ParentIndexNumber || 1}·E${n.IndexNumber || '?'} — ${n.Name}` : `Siguiente: ${n.Name}`; $('nextEpCountdown').textContent = isEp ? `Siguiente episodio en ${l}s` : `Maratón en ${l}s`; $('nextEpOverlay').classList.add('visible'); nextEpTimer = setInterval(() => { l--; if (l <= 0) { clearNextEpOverlay(); if (isEp) playVideoItem(n, `${currentPlayback.seriesName || ''} — T${n.ParentIndexNumber || 1}·E${n.IndexNumber || '?'}`, currentPlayback.seriesId, currentPlayback.seriesName); else playVideoItem(n, n.Name); } else $('nextEpCountdown').textContent = isEp ? `Siguiente episodio en ${l}s` : `Maratón en ${l}s`; }, 1000); }
+    function renderHero(item) { if (!item) return; state.featured = item; $('heroTitle').textContent = item.Name; applyClearLogo($('heroLogo'), $('heroTitle'), item); $('heroOverview').textContent = item.Overview || 'Sin sinopsis.'; const t = item.Type === 'Series' ? 'Serie' : item.Type === 'BoxSet' ? 'Saga' : 'Película'; $('heroMeta').innerHTML = [item.CommunityRating ? `<span class="match-badge">★ ${item.CommunityRating.toFixed(1)}</span>` : '', item.ProductionYear || '', formatRuntime(item.RunTimeTicks), t].filter(Boolean).join('<span>•</span>'); $('hero').style.backgroundImage = `url("${getImageUrl(item, 'Backdrop', 960, 72)}")`; }
+    function createCard(item) { const c = document.createElement('div'); c.className = 'card'; c.tabIndex = 0; const img = document.createElement('img'); img.src = getImageUrl(item, 'Primary', 260, 75); img.alt = item.Name; img.loading = 'lazy'; img.decoding = 'async'; img.onerror = () => { img.remove(); c.insertAdjacentHTML('afterbegin', `<div class="card-fallback">${item.Name}</div>`); }; c.appendChild(img); c.insertAdjacentHTML('beforeend', `<div class="card-overlay">${item.Name}</div>`); if (item.UserData?.IsFavorite) c.insertAdjacentHTML('beforeend', `<div class="card-fav-badge">♥</div>`); if (item.UserData?.Played) c.insertAdjacentHTML('beforeend', `<div class="card-badge">✓ Visto</div>`); const p = item.UserData?.PlayedPercentage ?? 0; if (p > 0 && !item.UserData?.Played) c.insertAdjacentHTML('beforeend', `<div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, p)}%"></div></div>`); c.addEventListener('click', () => openDetails(item)); return c; }
 
     function renderRows() {
       const container = $('rowsContainer'); container.innerHTML = '';
       if (state.filter === 'BoxSet') {
-        const list = state.boxSets;
-        if (!list.length) { container.innerHTML = '<div class="row"><p style="color:var(--text-muted);padding:20px 0;">No hay colecciones/sagas creadas en tu servidor Jellyfin.</p></div>'; return; }
-        renderHero(list[0]);
-        const sec = document.createElement('section'); sec.className = 'row';
-        sec.innerHTML = `<h2 class="row-title">Sagas / Colecciones (${list.length})</h2>`;
-        const grid = document.createElement('div'); grid.className = 'catalog-grid';
-        list.forEach(item => grid.appendChild(createCard(item)));
-        sec.appendChild(grid); container.appendChild(sec);
-        return;
+        if (!state.boxSets.length) { container.innerHTML = '<div class="row"><p style="color:var(--text-muted);padding:20px 0;">No hay sagas.</p></div>'; return; }
+        renderHero(state.boxSets[0]); const s = document.createElement('section'); s.className = 'row'; s.innerHTML = `<h2 class="row-title">Sagas / Colecciones (${state.boxSets.length})</h2>`; const g = document.createElement('div'); g.className = 'catalog-grid'; state.boxSets.forEach(i => g.appendChild(createCard(i))); s.appendChild(g); container.appendChild(s); return;
       }
-
       const q = (state.search || '').trim().toLowerCase();
       let filtered = state.items.filter(i => {
+        if (state.kidsMode && !isKidsFriendly(i)) return false;
         if (state.filter === 'Movie' && i.Type !== 'Movie') return false;
         if (state.filter === 'Series' && i.Type !== 'Series') return false;
         if (state.filter === 'continue' && !((i.UserData?.PlayedPercentage ?? 0) > 0 && !i.UserData?.Played)) return false;
         if (state.filter === 'favorites' && !i.UserData?.IsFavorite) return false;
         if (state.genre && !(i.Genres || []).includes(state.genre)) return false;
         if (state.mood && !matchesMood(i, state.mood)) return false;
-        if (state.letter) {
-          const first = (i.Name || '').trim().charAt(0).toUpperCase();
-          if (state.letter === '#') { if (/[A-Z]/.test(first)) return false; }
-          else if (first !== state.letter) return false;
-        }
+        if (state.letter) { const f = (i.Name || '').trim().charAt(0).toUpperCase(); if (state.letter === '#') { if (/[A-Z]/.test(f)) return false; } else if (f !== state.letter) return false; }
         if (q && !(i.Name || '').toLowerCase().includes(q)) return false;
         return true;
       });
-      state.lastFiltered = filtered;
-      if (!filtered.length) { container.innerHTML = '<div class="row"><p style="color:var(--text-muted);padding:20px 0;">No se encontraron resultados.</p></div>'; return; }
-
+      state.lastFiltered = filtered; if (!filtered.length) { container.innerHTML = '<div class="row"><p style="color:var(--text-muted);padding:20px 0;">Sin resultados.</p></div>'; return; }
       renderHero(filtered[0]);
-
       const forceGrid = state.viewMode === 'grid' || state.genre || state.mood || state.letter || state.actor || q || state.filter === 'favorites' || state.filter === 'continue';
-      if (forceGrid) {
-        const sec = document.createElement('section'); sec.className = 'row';
-        sec.innerHTML = `<h2 class="row-title">${q ? `Búsqueda "${state.search}"` : state.mood ? 'Estado de ánimo' : 'Resultados'} (${filtered.length})</h2>`;
-        const grid = document.createElement('div'); grid.className = 'catalog-grid';
-        filtered.forEach(item => grid.appendChild(createCard(item)));
-        sec.appendChild(grid); container.appendChild(sec);
-        return;
-      }
-
-      const continueWatching = filtered.filter(i => (i.UserData?.PlayedPercentage ?? 0) > 0 && !i.UserData?.Played);
-      const favorites = filtered.filter(i => i.UserData?.IsFavorite);
-      const topRated = [...filtered].filter(i => i.CommunityRating).sort((a, b) => (b.CommunityRating || 0) - (a.CommunityRating || 0)).slice(0, ROW_LIMIT);
-      const movies = filtered.filter(i => i.Type === 'Movie');
-      const series = filtered.filter(i => i.Type === 'Series');
-
+      if (forceGrid) { const s = document.createElement('section'); s.className = 'row'; s.innerHTML = `<h2 class="row-title">${q ? `Búsqueda "${state.search}"` : 'Resultados'} (${filtered.length})</h2>`; const g = document.createElement('div'); g.className = 'catalog-grid'; filtered.forEach(i => g.appendChild(createCard(i))); s.appendChild(g); container.appendChild(s); return; }
+      const myReacts = getMyReactions(), fire = filtered.filter(i => myReacts[i.Id] === 'fire'), cont = filtered.filter(i => (i.UserData?.PlayedPercentage ?? 0) > 0 && !i.UserData?.Played), favs = filtered.filter(i => i.UserData?.IsFavorite), top = [...filtered].filter(i => i.CommunityRating).sort((a, b) => (b.CommunityRating || 0) - (a.CommunityRating || 0)).slice(0, ROW_LIMIT), movies = filtered.filter(i => i.Type === 'Movie'), series = filtered.filter(i => i.Type === 'Series');
       const sections = [];
-      if (continueWatching.length) sections.push({ title: 'Seguir viendo', list: continueWatching.slice(0, ROW_LIMIT) });
-      if (favorites.length) sections.push({ title: 'Favoritos', list: favorites.slice(0, ROW_LIMIT) });
+      if (cont.length) sections.push({ title: 'Seguir viendo', list: cont.slice(0, ROW_LIMIT) });
+      if (fire.length) sections.push({ title: 'Tus favoritas de verdad (🔥)', list: fire.slice(0, ROW_LIMIT) });
+      if (favs.length) sections.push({ title: 'Favoritos', list: favs.slice(0, ROW_LIMIT) });
       sections.push({ title: 'Añadidas recientemente', list: filtered.slice(0, ROW_LIMIT) });
-      if (topRated.length) sections.push({ title: 'Mejor valoradas', list: topRated });
+      if (top.length) sections.push({ title: 'Mejor valoradas', list: top });
       if (movies.length && state.filter !== 'Series') sections.push({ title: `Películas (${movies.length})`, list: movies.slice(0, ROW_LIMIT) });
       if (series.length && state.filter !== 'Movie') sections.push({ title: `Series (${series.length})`, list: series.slice(0, ROW_LIMIT) });
-
-      sections.forEach(sec => {
-        const row = document.createElement('section'); row.className = 'row';
-        row.innerHTML = `<h2 class="row-title">${sec.title}</h2>`;
-        const carousel = document.createElement('div'); carousel.className = 'carousel';
-        sec.list.forEach(item => carousel.appendChild(createCard(item)));
-        row.appendChild(carousel); container.appendChild(row);
-      });
+      sections.forEach(sec => { const r = document.createElement('section'); r.className = 'row'; r.innerHTML = `<h2 class="row-title">${sec.title}</h2>`; const car = document.createElement('div'); car.className = 'carousel'; sec.list.forEach(i => car.appendChild(createCard(i))); r.appendChild(car); container.appendChild(r); });
     }
 
-    // Biografía actor y búsqueda servidor
-    async function openActorModal(actorId, actorName) {
-      activeActorModal = { id: actorId, name: actorName };
-      $('actorModalName').textContent = actorName; $('actorModalBirth').textContent = ''; $('actorModalBio').textContent = 'Cargando biografía...';
-      $('actorModalPhoto').innerHTML = actorId ? `<img src="${state.serverUrl}/Items/${actorId}/Images/Primary?maxWidth=180&api_key=${encodeURIComponent(state.accessToken)}" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove()">` : '👤';
-      $('actorModal').classList.add('open'); setTimeout(() => setTvFocus($('btnFilterByActorModal')), 60);
-      if (!actorId) { $('actorModalBio').textContent = 'No hay biografía disponible.'; return; }
-      try {
-        const res = await fetch(`${state.serverUrl}/Users/${state.userId}/Items/${actorId}`, { headers: { 'Authorization': authHeader() } });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        const parts = [];
-        if (data.PremiereDate) parts.push(`Nacimiento: ${data.PremiereDate.slice(0, 10)}`);
-        if (data.ProductionLocations?.[0]) parts.push(data.ProductionLocations[0]);
-        $('actorModalBirth').textContent = parts.join(' • ');
-        $('actorModalBio').textContent = data.Overview?.trim() || 'No hay biografía guardada en Jellyfin para este actor.';
-      } catch (e) { $('actorModalBio').textContent = `No se pudo cargar la biografía (${e.message}).`; }
-    }
-
-    async function searchByActorOnServer(personId, personName) {
-      const container = $('rowsContainer'); container.innerHTML = `<div class="row"><p style="color:var(--text-muted);">Buscando títulos de ${personName}...</p></div>`;
-      try {
-        const res = await fetch(`${state.serverUrl}/Users/${state.userId}/Items?PersonIds=${encodeURIComponent(personId)}&IncludeItemTypes=Movie,Series&Recursive=true&Fields=Overview,CommunityRating,ProductionYear,RunTimeTicks,UserData,Genres`, { headers: { 'Authorization': authHeader() } });
-        const found = (await res.json()).Items || []; state.lastFiltered = found;
-        container.innerHTML = ''; const sec = document.createElement('section'); sec.className = 'row';
-        sec.innerHTML = `<h2 class="row-title">Películas y series de ${personName} (${found.length})</h2>`;
-        if (!found.length) sec.innerHTML += `<p style="color:var(--text-muted);">No hay títulos de ${personName} en tu biblioteca.</p>`;
-        else { const grid = document.createElement('div'); grid.className = 'catalog-grid'; found.forEach(item => grid.appendChild(createCard(item))); sec.appendChild(grid); }
-        container.appendChild(sec);
-      } catch (e) { container.innerHTML = `<div class="row"><p style="color:#fecaca;">Error: ${e.message}</p></div>`; }
-    }
-
-    async function loadItemCast(itemId) {
-      const section = $('castSection'), list = $('castList'); list.innerHTML = '';
-      try {
-        const res = await fetch(`${state.serverUrl}/Users/${state.userId}/Items/${itemId}`, { headers: { 'Authorization': authHeader() } });
-        if (!res.ok) { section.style.display = 'none'; return; }
-        const actors = ((await res.json()).People || []).filter(p => p.Type === 'Actor').slice(0, 12);
-        if (!actors.length) { section.style.display = 'none'; return; }
-        section.style.display = 'block';
-        actors.forEach(actor => {
-          const card = document.createElement('div'); card.className = 'cast-card'; card.tabIndex = 0;
-          const imgUrl = actor.Id ? `${state.serverUrl}/Items/${actor.Id}/Images/Primary?maxWidth=140&api_key=${encodeURIComponent(state.accessToken)}` : '';
-          card.innerHTML = `<div class="cast-photo">${imgUrl ? `<img src="${imgUrl}" loading="lazy" decoding="async" onerror="this.remove()">` : '👤'}</div><div class="cast-name">${actor.Name}</div><div class="cast-role">${actor.Role || ''}</div>`;
-          card.addEventListener('click', () => openActorModal(actor.Id, actor.Name));
-          list.appendChild(card);
-        });
-      } catch { section.style.display = 'none'; }
-    }
-
-    async function loadBoxSetItems(boxSet) {
-      const section = $('episodesSection'), listEl = $('episodesList');
-      $('episodesSectionTitle').textContent = 'Películas de esta saga';
-      $('seasonSelect').style.display = 'none';
-      section.style.display = 'block'; listEl.innerHTML = '<p style="color:var(--text-muted);">Cargando saga...</p>';
-      try {
-        const res = await fetch(`${state.serverUrl}/Users/${state.userId}/Items?ParentId=${encodeURIComponent(boxSet.Id)}&SortBy=PremiereDate,SortName&Fields=Overview,RunTimeTicks,UserData`, { headers: { 'Authorization': authHeader() } });
-        const movies = (await res.json()).Items || [];
-        listEl.innerHTML = '';
-        movies.forEach((m, idx) => {
-          const row = document.createElement('div'); row.className = 'episode-row'; row.tabIndex = 0;
-          row.innerHTML = `<div class="ep-num">${idx + 1}</div><div class="ep-thumb"><img src="${getImageUrl(m, 'Primary', 160, 70)}" loading="lazy" onerror="this.remove()"></div><div class="ep-info"><div class="ep-title"><span>${m.Name}</span><span class="ep-duration">${m.ProductionYear || ''}</span></div><div class="ep-overview">${m.Overview || ''}</div></div>`;
-          row.addEventListener('click', () => playVideoItem(m, m.Name));
-          listEl.appendChild(row);
-        });
-      } catch (e) { listEl.innerHTML = `<p style="color:#fecaca;">Error al cargar saga: ${e.message}</p>`; }
-    }
-
-    async function fetchAndSortEpisodes(seriesId) {
-      const res = await fetch(`${state.serverUrl}/Shows/${seriesId}/Episodes?userId=${encodeURIComponent(state.userId)}&isMissing=false&isVirtualUnaired=false&Fields=Overview,RunTimeTicks,UserData,MediaSources,LocationType`, { headers: { 'Authorization': authHeader() } });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return ((await res.json()).Items || []).filter(ep => ep.Type === 'Episode' && ep.LocationType !== 'Virtual' && !ep.IsVirtualItem && (ep.RunTimeTicks || 0) > 0)
-        .sort((a, b) => (a.ParentIndexNumber ?? 1) - (b.ParentIndexNumber ?? 1) || (a.IndexNumber ?? 0) - (b.IndexNumber ?? 0));
-    }
-
-    async function playRandomEpisodeFromSeries(seriesItem) {
-      if (!seriesItem) return;
-      try {
-        const eps = await fetchAndSortEpisodes(seriesItem.Id);
-        const fullPool = eps.filter(ep => (ep.ParentIndexNumber ?? 1) >= 1).length ? eps.filter(ep => (ep.ParentIndexNumber ?? 1) >= 1) : eps;
-        if (!fullPool.length) return;
-        const hist = getRandomHistory()[seriesItem.Id] || [];
-        const pool = fullPool.filter(ep => !hist.includes(ep.Id)).length ? fullPool.filter(ep => !hist.includes(ep.Id)) : fullPool;
-        state.episodesCache = fullPool;
-        const randomEp = pool[Math.floor(Math.random() * pool.length)];
-        recordRandomHistory(seriesItem.Id, randomEp.Id);
-        playVideoItem(randomEp, `${seriesItem.Name} — T${randomEp.ParentIndexNumber ?? 1}·E${randomEp.IndexNumber ?? '?'} (Aleatorio)`, seriesItem.Id, seriesItem.Name);
-      } catch (e) { setPlayerStatus(`Error: ${e.message}`); }
-    }
-
-    function playRandomMovie() {
-      const poolBase = state.lastFiltered.filter(i => i.Type === 'Movie').length ? state.lastFiltered.filter(i => i.Type === 'Movie') : state.items.filter(i => i.Type === 'Movie');
-      if (!poolBase.length) return;
-      const pool = poolBase.filter(m => !m.UserData?.Played).length ? poolBase.filter(m => !m.UserData?.Played) : poolBase;
-      const pick = pool[Math.floor(Math.random() * pool.length)];
-      $('randomModal').classList.remove('open');
-      playVideoItem(pick, `${pick.Name} (Sorpresa)`);
-    }
-
-    async function loadSeriesEpisodes(seriesItem) {
-      const section = $('episodesSection'), select = $('seasonSelect'), listEl = $('episodesList');
-      $('episodesSectionTitle').textContent = 'Episodios'; select.style.display = 'inline-block';
-      section.style.display = 'block'; select.innerHTML = ''; listEl.innerHTML = '<p style="color:var(--text-muted);">Cargando episodios...</p>';
-      try {
-        const episodes = await fetchAndSortEpisodes(seriesItem.Id);
-        state.episodesCache = episodes;
-        if (!episodes.length) { listEl.innerHTML = '<p style="color:var(--text-muted);">Sin episodios reales disponibles.</p>'; return; }
-        const nextEp = episodes.find(ep => !ep.UserData?.Played) || episodes[0];
-        state.nextEpForSeries = nextEp;
-        const contBtn = $('detailContinueEpBtn');
-        contBtn.textContent = `▶ Continuar T${nextEp.ParentIndexNumber ?? 1}·E${nextEp.IndexNumber ?? 1}`;
-        contBtn.style.display = 'inline-flex';
-        const seasons = [...new Set(episodes.map(ep => ep.ParentIndexNumber ?? 1))].sort((a, b) => a - b);
-        seasons.forEach(s => { const opt = document.createElement('option'); opt.value = s; opt.textContent = s === 0 ? 'Especiales' : `Temporada ${s}`; select.appendChild(opt); });
-        renderSeasonEpisodes(seasons[0]);
-        select.onchange = () => renderSeasonEpisodes(Number(select.value));
-      } catch (e) { listEl.innerHTML = `<p style="color:#fecaca;">Error: ${e.message}</p>`; }
-    }
-
-    function renderSeasonEpisodes(seasonNum) {
-      const listEl = $('episodesList'); listEl.innerHTML = '';
-      state.episodesCache.filter(ep => (ep.ParentIndexNumber ?? 1) === seasonNum).forEach(ep => {
-        const row = document.createElement('div'); row.className = 'episode-row'; row.tabIndex = 0;
-        const isPlayed = !!ep.UserData?.Played, prog = ep.UserData?.PlayedPercentage ?? 0;
-        row.innerHTML = `<div class="ep-num">${ep.IndexNumber || '•'}</div><div class="ep-thumb"><img src="${getImageUrl(ep, 'Primary', 200, 70)}" loading="lazy" decoding="async" onerror="this.remove()">${prog > 0 && !isPlayed ? `<div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, prog)}%"></div></div>` : ''}</div><div class="ep-info"><div class="ep-title"><span>${ep.Name}</span><span class="ep-duration">${formatRuntime(ep.RunTimeTicks)}</span></div><div class="ep-overview">${ep.Overview?.trim() || 'Sin descripción.'}</div></div><div class="ep-actions"><button class="ep-mark-btn ${isPlayed ? 'watched' : ''}">${isPlayed ? '✓ Visto' : '○ Visto'}</button></div>`;
-        row.querySelector('.ep-mark-btn').addEventListener('click', async e => { e.stopPropagation(); const n = !ep.UserData?.Played; await setPlayedStatus(ep, n); e.target.classList.toggle('watched', n); e.target.textContent = n ? '✓ Visto' : '○ Visto'; });
-        row.addEventListener('click', () => playVideoItem(ep, `${state.activeItem.Name} — T${seasonNum}·E${ep.IndexNumber || '?'}`, state.activeItem.Id, state.activeItem.Name));
-        listEl.appendChild(row);
-      });
-    }
+    async function openActorModal(id, name) { activeActorModal = { id, name }; $('actorModalName').textContent = name; $('actorModalBirth').textContent = ''; $('actorModalBio').textContent = 'Cargando...'; $('actorModalPhoto').innerHTML = id ? `<img src="${state.serverUrl}/Items/${id}/Images/Primary?maxWidth=180&api_key=${encodeURIComponent(state.accessToken)}" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove()">` : '👤'; $('actorModal').classList.add('open'); if (!id) { $('actorModalBio').textContent = 'Sin biografía.'; return; } try { const r = await fetch(`${state.serverUrl}/Users/${state.userId}/Items/${id}`, { headers: { 'Authorization': authHeader() } }); if (!r.ok) throw new Error(`HTTP ${r.status}`); const d = await r.json(), p = []; if (d.PremiereDate) p.push(`Nacimiento: ${d.PremiereDate.slice(0, 10)}`); if (d.ProductionLocations?.[0]) p.push(d.ProductionLocations[0]); $('actorModalBirth').textContent = p.join(' • '); $('actorModalBio').textContent = d.Overview?.trim() || 'Sin biografía.'; } catch (e) { $('actorModalBio').textContent = `Error (${e.message}).`; } }
+    async function searchByActorOnServer(pId, pName) { const c = $('rowsContainer'); c.innerHTML = `<div class="row"><p style="color:var(--text-muted);">Buscando ${pName}...</p></div>`; try { const found = (await (await fetch(`${state.serverUrl}/Users/${state.userId}/Items?PersonIds=${encodeURIComponent(pId)}&IncludeItemTypes=Movie,Series&Recursive=true&Fields=Overview,CommunityRating,ProductionYear,RunTimeTicks,UserData,Genres,OfficialRating`, { headers: { 'Authorization': authHeader() } })).json()).Items || []; state.lastFiltered = found; c.innerHTML = ''; const s = document.createElement('section'); s.className = 'row'; s.innerHTML = `<h2 class="row-title">Títulos de ${pName} (${found.length})</h2>`; if (!found.length) s.innerHTML += `<p style="color:var(--text-muted);">Sin títulos.</p>`; else { const g = document.createElement('div'); g.className = 'catalog-grid'; found.forEach(i => g.appendChild(createCard(i))); s.appendChild(g); } c.appendChild(s); } catch (e) { c.innerHTML = `<div class="row"><p style="color:#fecaca;">Error: ${e.message}</p></div>`; } }
+    async function loadItemCast(id) { const s = $('castSection'), l = $('castList'); l.innerHTML = ''; try { const r = await fetch(`${state.serverUrl}/Users/${state.userId}/Items/${id}`, { headers: { 'Authorization': authHeader() } }); if (!r.ok) { s.style.display = 'none'; return; } const a = ((await r.json()).People || []).filter(p => p.Type === 'Actor').slice(0, 12); if (!a.length) { s.style.display = 'none'; return; } s.style.display = 'block'; a.forEach(x => { const c = document.createElement('div'); c.className = 'cast-card'; c.tabIndex = 0; c.innerHTML = `<div class="cast-photo">${x.Id ? `<img src="${state.serverUrl}/Items/${x.Id}/Images/Primary?maxWidth=140&api_key=${encodeURIComponent(state.accessToken)}" loading="lazy" onerror="this.remove()">` : '👤'}</div><div class="cast-name">${x.Name}</div><div class="cast-role">${x.Role || ''}</div>`; c.addEventListener('click', () => openActorModal(x.Id, x.Name)); l.appendChild(c); }); } catch { s.style.display = 'none'; } }
+    async function loadBoxSetItems(box) { const s = $('episodesSection'), l = $('episodesList'); $('episodesSectionTitle').textContent = 'Películas de esta saga'; $('seasonSelect').style.display = 'none'; s.style.display = 'block'; l.innerHTML = '<p style="color:var(--text-muted);">Cargando...</p>'; try { const m = (await (await fetch(`${state.serverUrl}/Users/${state.userId}/Items?ParentId=${encodeURIComponent(box.Id)}&SortBy=PremiereDate,SortName&Fields=Overview,RunTimeTicks,UserData`, { headers: { 'Authorization': authHeader() } })).json()).Items || []; l.innerHTML = ''; m.forEach((x, i) => { const r = document.createElement('div'); r.className = 'episode-row'; r.tabIndex = 0; r.innerHTML = `<div class="ep-num">${i + 1}</div><div class="ep-thumb"><img src="${getImageUrl(x, 'Primary', 160, 70)}" loading="lazy" onerror="this.remove()"></div><div class="ep-info"><div class="ep-title"><span>${x.Name}</span><span class="ep-duration">${x.ProductionYear || ''}</span></div><div class="ep-overview">${x.Overview || ''}</div></div>`; r.addEventListener('click', () => playVideoItem(x, x.Name)); l.appendChild(r); }); } catch (e) { l.innerHTML = `<p style="color:#fecaca;">Error: ${e.message}</p>`; } }
+    async function fetchAndSortEpisodes(sId) { const r = await fetch(`${state.serverUrl}/Shows/${sId}/Episodes?userId=${encodeURIComponent(state.userId)}&isMissing=false&isVirtualUnaired=false&Fields=Overview,RunTimeTicks,UserData,MediaSources,LocationType`, { headers: { 'Authorization': authHeader() } }); if (!r.ok) throw new Error(`HTTP ${r.status}`); return ((await r.json()).Items || []).filter(e => e.Type === 'Episode' && e.LocationType !== 'Virtual' && !e.IsVirtualItem && (e.RunTimeTicks || 0) > 0).sort((a, b) => (a.ParentIndexNumber ?? 1) - (b.ParentIndexNumber ?? 1) || (a.IndexNumber ?? 0) - (b.IndexNumber ?? 0)); }
+    async function playRandomEpisodeFromSeries(si) { if (!si) return; try { const eps = await fetchAndSortEpisodes(si.Id); const full = eps.filter(e => (e.ParentIndexNumber ?? 1) >= 1).length ? eps.filter(e => (e.ParentIndexNumber ?? 1) >= 1) : eps; if (!full.length) return; const hist = getRandomHistory()[si.Id] || [], pool = full.filter(e => !hist.includes(e.Id)).length ? full.filter(e => !hist.includes(e.Id)) : full; state.episodesCache = full; const ep = pool[Math.floor(Math.random() * pool.length)]; recordRandomHistory(si.Id, ep.Id); playVideoItem(ep, `${si.Name} — T${ep.ParentIndexNumber ?? 1}·E${ep.IndexNumber ?? '?'} (Aleatorio)`, si.Id, si.Name); } catch (e) { setPlayerStatus(`Error: ${e.message}`); } }
+    function playRandomMovie() { const b = state.lastFiltered.filter(i => i.Type === 'Movie').length ? state.lastFiltered.filter(i => i.Type === 'Movie') : state.items.filter(i => i.Type === 'Movie'); if (!b.length) return; const p = b.filter(m => !m.UserData?.Played).length ? b.filter(m => !m.UserData?.Played) : b; const m = p[Math.floor(Math.random() * p.length)]; $('randomModal').classList.remove('open'); playVideoItem(m, `${m.Name} (Sorpresa)`); }
+    async function loadSeriesEpisodes(si) { const s = $('episodesSection'), sel = $('seasonSelect'), l = $('episodesList'); $('episodesSectionTitle').textContent = 'Episodios'; sel.style.display = 'inline-block'; s.style.display = 'block'; sel.innerHTML = ''; l.innerHTML = '<p style="color:var(--text-muted);">Cargando...</p>'; try { const eps = await fetchAndSortEpisodes(si.Id); state.episodesCache = eps; if (!eps.length) { l.innerHTML = '<p style="color:var(--text-muted);">Sin episodios.</p>'; return; } const n = eps.find(e => !e.UserData?.Played) || eps[0]; state.nextEpForSeries = n; $('detailContinueEpBtn').textContent = `▶ Continuar T${n.ParentIndexNumber ?? 1}·E${n.IndexNumber ?? 1}`; $('detailContinueEpBtn').style.display = 'inline-flex'; const seasons = [...new Set(eps.map(e => e.ParentIndexNumber ?? 1))].sort((a, b) => a - b); seasons.forEach(sn => { const o = document.createElement('option'); o.value = sn; o.textContent = sn === 0 ? 'Especiales' : `Temporada ${sn}`; sel.appendChild(o); }); renderSeasonEpisodes(seasons[0]); sel.onchange = () => renderSeasonEpisodes(Number(sel.value)); } catch (e) { l.innerHTML = `<p style="color:#fecaca;">Error: ${e.message}</p>`; } }
+    function renderSeasonEpisodes(sn) { const l = $('episodesList'); l.innerHTML = ''; state.episodesCache.filter(e => (e.ParentIndexNumber ?? 1) === sn).forEach(ep => { const r = document.createElement('div'); r.className = 'episode-row'; r.tabIndex = 0; const p = !!ep.UserData?.Played, pr = ep.UserData?.PlayedPercentage ?? 0; r.innerHTML = `<div class="ep-num">${ep.IndexNumber || '•'}</div><div class="ep-thumb"><img src="${getImageUrl(ep, 'Primary', 200, 70)}" loading="lazy" onerror="this.remove()">${pr > 0 && !p ? `<div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100, pr)}%"></div></div>` : ''}</div><div class="ep-info"><div class="ep-title"><span>${ep.Name}</span><span class="ep-duration">${formatRuntime(ep.RunTimeTicks)}</span></div><div class="ep-overview">${ep.Overview?.trim() || 'Sin descripción.'}</div></div><div class="ep-actions"><button class="ep-mark-btn ${p ? 'watched' : ''}">${p ? '✓ Visto' : '○ Visto'}</button></div>`; r.querySelector('.ep-mark-btn').addEventListener('click', async e => { e.stopPropagation(); const n = !ep.UserData?.Played; await setPlayedStatus(ep, n); e.target.classList.toggle('watched', n); e.target.textContent = n ? '✓ Visto' : '○ Visto'; }); r.addEventListener('click', () => playVideoItem(ep, `${state.activeItem.Name} — T${sn}·E${ep.IndexNumber || '?'}`, state.activeItem.Id, state.activeItem.Name)); l.appendChild(r); }); }
 
     function openDetails(item) {
-      state.activeItem = item; state.nextEpForSeries = null;
-      $('detailTitle').textContent = item.Name; applyClearLogo($('detailLogo'), $('detailTitle'), item);
-      $('detailOverview').textContent = item.Overview || 'Sin sinopsis disponible.';
+      state.activeItem = item; state.nextEpForSeries = null; $('detailTitle').textContent = item.Name; applyClearLogo($('detailLogo'), $('detailTitle'), item); $('detailOverview').textContent = item.Overview || 'Sin sinopsis.';
       $('detailHero').style.backgroundImage = `url("${getImageUrl(item, 'Backdrop', 720, 70)}")`;
-      $('detailMeta').innerHTML = [item.CommunityRating ? `<span class="match-badge">★ ${item.CommunityRating.toFixed(1)}</span>` : '', item.ProductionYear || '', formatRuntime(item.RunTimeTicks), item.Type === 'Series' ? 'Serie' : item.Type === 'BoxSet' ? 'Saga' : 'Película'].filter(Boolean).join(' • ');
-      updateDetailButtons(item);
-      $('detailContinueEpBtn').style.display = 'none';
-      if (item.Type === 'BoxSet') {
-        $('detailPlayBtn').style.display = 'none'; $('detailRandomEpBtn').style.display = 'none';
-        $('castSection').style.display = 'none'; loadBoxSetItems(item);
-      } else if (item.Type === 'Series') {
-        $('detailPlayBtn').style.display = 'none'; $('detailRandomEpBtn').style.display = 'inline-flex';
-        loadItemCast(item.Id); loadSeriesEpisodes(item);
-      } else {
-        $('detailPlayBtn').style.display = 'inline-flex'; $('detailRandomEpBtn').style.display = 'none';
-        $('episodesSection').style.display = 'none'; loadItemCast(item.Id);
-      }
-      $('detailModal').classList.add('open');
-      setTimeout(() => setTvFocus(item.Type === 'Series' ? $('detailRandomEpBtn') : $('detailPlayBtn')), 60);
-      playThemeSong(item.Id);
+      $('detailMeta').innerHTML = [item.CommunityRating ? `<span class="match-badge">★ ${item.CommunityRating.toFixed(1)}</span>` : '', item.ProductionYear || '', formatRuntime(item.RunTimeTicks), item.OfficialRating || '', item.Type === 'Series' ? 'Serie' : item.Type === 'BoxSet' ? 'Saga' : 'Película'].filter(Boolean).join(' • ');
+      updateDetailButtons(item); updateReactionButtons(item.Id); $('detailContinueEpBtn').style.display = 'none'; $('detailTrailerBtn').style.display = item.Type === 'BoxSet' ? 'none' : 'inline-flex'; $('detailCastTvBtn').style.display = item.Type === 'BoxSet' ? 'none' : 'inline-flex';
+      if (item.Type === 'BoxSet') { $('detailPlayBtn').style.display = 'none'; $('detailRandomEpBtn').style.display = 'none'; $('castSection').style.display = 'none'; loadBoxSetItems(item); }
+      else if (item.Type === 'Series') { $('detailPlayBtn').style.display = 'none'; $('detailRandomEpBtn').style.display = 'inline-flex'; loadItemCast(item.Id); loadSeriesEpisodes(item); }
+      else { $('detailPlayBtn').style.display = 'inline-flex'; $('detailRandomEpBtn').style.display = 'none'; $('episodesSection').style.display = 'none'; loadItemCast(item.Id); }
+      $('detailModal').classList.add('open'); setTimeout(() => setTvFocus(item.Type === 'Series' ? $('detailRandomEpBtn') : $('detailPlayBtn')), 60); playThemeSong(item.Id);
     }
-
     function closeDetails() { stopThemeSong(); $('detailModal').classList.remove('open'); }
     function destroyHls() { if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; } }
-
-    async function reportPlayingStart() {
-      if (!currentPlayback.itemId) return;
-      fetch(`${state.serverUrl}/Sessions/Playing`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': authHeader() }, body: JSON.stringify({ ItemId: currentPlayback.itemId, MediaSourceId: currentPlayback.mediaSourceId, PlaySessionId: currentPlayback.playSessionId }) }).catch(() => {});
-    }
-    async function reportProgress(stopped = false) {
-      if (!currentPlayback.itemId) return;
-      fetch(`${state.serverUrl}${stopped ? '/Sessions/Playing/Stopped' : '/Sessions/Playing/Progress'}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': authHeader() }, body: JSON.stringify({ ItemId: currentPlayback.itemId, MediaSourceId: currentPlayback.mediaSourceId, PlaySessionId: currentPlayback.playSessionId, PositionTicks: Math.floor(getRealTime() * 10000000), IsPaused: $('videoEl').paused }) }).catch(() => {});
-    }
+    async function reportPlayingStart() { if (!currentPlayback.itemId) return; fetch(`${state.serverUrl}/Sessions/Playing`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': authHeader() }, body: JSON.stringify({ ItemId: currentPlayback.itemId, MediaSourceId: currentPlayback.mediaSourceId, PlaySessionId: currentPlayback.playSessionId }) }).catch(() => {}); }
+    async function reportProgress(stopped = false) { if (!currentPlayback.itemId) return; fetch(`${state.serverUrl}${stopped ? '/Sessions/Playing/Stopped' : '/Sessions/Playing/Progress'}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': authHeader() }, body: JSON.stringify({ ItemId: currentPlayback.itemId, MediaSourceId: currentPlayback.mediaSourceId, PlaySessionId: currentPlayback.playSessionId, PositionTicks: Math.floor(getRealTime() * 10000000), IsPaused: $('videoEl').paused }) }).catch(() => {}); }
     function startProgressTimer() { if (progressTimer) clearInterval(progressTimer); progressTimer = setInterval(() => reportProgress(false), 12000); }
     function stopProgressTimer() { if (progressTimer) { clearInterval(progressTimer); progressTimer = null; } }
-
-    function applySubtitles(selectedIndex) {
-      const video = $('videoEl'); Array.from(video.querySelectorAll('track')).forEach(t => t.remove());
-      if (selectedIndex === '' || !currentPlayback.itemId || !currentPlayback.mediaSourceId) return;
-      const subStream = currentPlayback.subtitleStreams.find(s => String(s.Index) === String(selectedIndex));
-      const track = document.createElement('track'); track.kind = 'subtitles'; track.label = subStream?.DisplayTitle || `Sub ${selectedIndex}`; track.srclang = subStream?.Language || 'es';
-      track.src = `${state.serverUrl}/Videos/${currentPlayback.itemId}/${currentPlayback.mediaSourceId}/Subtitles/${selectedIndex}/Stream.vtt?api_key=${encodeURIComponent(state.accessToken)}`;
-      track.default = true; video.appendChild(track); if (video.textTracks[0]) video.textTracks[0].mode = 'showing';
-    }
-
-    function buildTranscodeParams(extra = {}, startSeconds = 0) {
-      const maxBitrate = Number($('qualitySelect').value || 0), audioIndex = $('audioSelect').value;
-      currentPlayback.playSessionId = `ts-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-      const params = new URLSearchParams({ api_key: state.accessToken, MediaSourceId: currentPlayback.mediaSourceId, PlaySessionId: currentPlayback.playSessionId, VideoCodec: 'h264', AudioCodec: 'aac', TranscodingMaxAudioChannels: '2', AudioBitRate: '192000', VideoBitRate: maxBitrate > 0 ? String(maxBitrate) : '8000000', ...extra });
-      if (audioIndex !== '') params.set('AudioStreamIndex', audioIndex);
-      if (startSeconds > 0) params.set('StartTimeTicks', String(Math.floor(startSeconds * 10000000)));
-      return params;
-    }
-
+    function applySubtitles(idx) { const v = $('videoEl'); Array.from(v.querySelectorAll('track')).forEach(t => t.remove()); if (idx === '' || !currentPlayback.itemId || !currentPlayback.mediaSourceId) return; const s = currentPlayback.subtitleStreams.find(x => String(x.Index) === String(idx)); const t = document.createElement('track'); t.kind = 'subtitles'; t.label = s?.DisplayTitle || `Sub ${idx}`; t.srclang = s?.Language || 'es'; t.src = `${state.serverUrl}/Videos/${currentPlayback.itemId}/${currentPlayback.mediaSourceId}/Subtitles/${idx}/Stream.vtt?api_key=${encodeURIComponent(state.accessToken)}`; t.default = true; v.appendChild(t); if (v.textTracks[0]) v.textTracks[0].mode = 'showing'; }
+    function buildTranscodeParams(extra = {}, startSecs = 0) { const maxB = Number($('qualitySelect').value || 0), aIdx = $('audioSelect').value; currentPlayback.playSessionId = `ts-${Date.now()}-${Math.floor(Math.random() * 1000)}`; const p = new URLSearchParams({ api_key: state.accessToken, MediaSourceId: currentPlayback.mediaSourceId, PlaySessionId: currentPlayback.playSessionId, VideoCodec: 'h264', AudioCodec: 'aac', TranscodingMaxAudioChannels: '2', AudioBitRate: '192000', VideoBitRate: maxB > 0 ? String(maxB) : '8000000', ...extra }); if (aIdx !== '') p.set('AudioStreamIndex', aIdx); if (startSecs > 0) p.set('StartTimeTicks', String(Math.floor(startSecs * 10000000))); return p; }
     function applyPlaybackRate() { $('videoEl').playbackRate = Number($('speedSelect').value || 1); }
+    function fallbackToTranscodedMp4(resSec, reason) { const v = $('videoEl'); currentPlayback.mode = 'mp4'; currentOffsetSeconds = Math.max(0, resSec || 0); v.src = `${state.serverUrl}/Videos/${currentPlayback.itemId}/stream.mp4?${buildTranscodeParams({ static: 'false' }, currentOffsetSeconds).toString()}`; setPlayerStatus(`MP4 AAC (${reason})...`); v.onloadedmetadata = () => { applySubtitles($('subSelect').value); applyPlaybackRate(); }; v.play().then(() => { setPlayerStatus(''); $('playPauseBtn').textContent = '⏸ Pausa'; }).catch(() => { currentPlayback.mode = 'direct'; currentOffsetSeconds = 0; v.src = currentPlayback.directUrl; v.play().then(() => { setPlayerStatus('Directo.'); applyPlaybackRate(); }).catch(() => setPlayerStatus(`Error (${reason}).`)); }); }
+    function startStream(resSec = 0) { const v = $('videoEl'); destroyHls(); if (!currentPlayback.itemId || !currentPlayback.mediaSourceId) return; currentOffsetSeconds = 0; currentPlayback.mode = 'hls'; const url = `${state.serverUrl}/Videos/${currentPlayback.itemId}/main.m3u8?${buildTranscodeParams({}, 0).toString()}`; setPlayerStatus('Iniciando...'); if (window.Hls && Hls.isSupported()) { hlsInstance = new Hls({ enableWorker: true }); hlsInstance.loadSource(url); hlsInstance.attachMedia(v); hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => { setPlayerStatus(''); if (resSec > 2) v.currentTime = resSec; applyPlaybackRate(); v.play().catch(() => {}); $('playPauseBtn').textContent = '⏸ Pausa'; applySubtitles($('subSelect').value); }); hlsInstance.on(Hls.Events.ERROR, (ev, d) => { if (d.fatal) { destroyHls(); fallbackToTranscodedMp4(resSec, d.response ? `HTTP ${d.response.code}` : d.details); } }); } else if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = url; v.onloadedmetadata = () => { if (resSec > 2) v.currentTime = resSec; applyPlaybackRate(); applySubtitles($('subSelect').value); }; v.play().then(() => setPlayerStatus('')).catch(() => fallbackToTranscodedMp4(resSec, 'HLS')); } else fallbackToTranscodedMp4(resSec, 'Sin HLS'); }
+    function seekTo(sec) { const c = Math.max(0, currentDurationSeconds ? Math.min(currentDurationSeconds - 2, sec) : sec); if (currentPlayback.mode === 'hls' && hlsInstance) $('videoEl').currentTime = c; else fallbackToTranscodedMp4(c, `salto ${formatTime(c)}`); sendSyncCommand('seek', Math.floor(c * 10000000)); showControlsTemporarily(); }
 
-    function fallbackToTranscodedMp4(resumeSeconds, reason) {
-      const video = $('videoEl'); currentPlayback.mode = 'mp4'; currentOffsetSeconds = Math.max(0, resumeSeconds || 0);
-      video.src = `${state.serverUrl}/Videos/${currentPlayback.itemId}/stream.mp4?${buildTranscodeParams({ static: 'false' }, currentOffsetSeconds).toString()}`;
-      setPlayerStatus(`MP4 AAC (${reason})...`);
-      video.onloadedmetadata = () => { applySubtitles($('subSelect').value); applyPlaybackRate(); };
-      video.play().then(() => { setPlayerStatus(''); $('playPauseBtn').textContent = '⏸ Pausa'; }).catch(() => {
-        currentPlayback.mode = 'direct'; currentOffsetSeconds = 0; video.src = currentPlayback.directUrl;
-        video.play().then(() => { setPlayerStatus('Directo.'); applyPlaybackRate(); }).catch(() => setPlayerStatus(`Error (${reason}). Pulsa "↗ Directo".`));
-      });
+    async function playVideoItem(item, customTitle = null, sIdOvr = null, sNameOvr = null, skipPreRoll = false) {
+      if (!item) return; clearNextEpOverlay(); closeDetails(); const titleText = customTitle || item.Name;
+      const start = async () => {
+        checkAchievements(true); $('playerTitle').textContent = titleText; $('playerOverlay').classList.add('open'); showControlsTemporarily(); setPlayerStatus('Preparando...'); destroyHls(); currentOffsetSeconds = 0; autoAdvanceTriggered = false; autoMarkedWatched = false;
+        try {
+          let t = item, sId = sIdOvr || item.SeriesId || (item.Type === 'Series' ? item.Id : null), sName = sNameOvr || item.SeriesName || (item.Type === 'Series' ? item.Name : state.activeItem?.Name || item.Name);
+          if (item.Type === 'Series') { const eps = await fetchAndSortEpisodes(item.Id); state.episodesCache = eps; if (!eps.length) throw new Error('Sin episodios.'); t = eps.find(e => !e.UserData?.Played) || eps[0]; $('playerTitle').textContent = `${item.Name} — T${t.ParentIndexNumber ?? 1}·E${t.IndexNumber ?? 1}`; }
+          currentDurationSeconds = (t.RunTimeTicks || item.RunTimeTicks || 0) / 10000000; $('seekSlider').max = Math.max(100, Math.floor(currentDurationSeconds)); $('durationLabel').textContent = formatTime(currentDurationSeconds);
+          const resSec = t.UserData?.PlaybackPositionTicks ? Math.floor(t.UserData.PlaybackPositionTicks / 10000000) : 0;
+          if (state.syncGroupId && !skipPreRoll) syncPlayRequest('/SyncPlay/SetNewQueue', { PlayingQueue: [t.Id], PlayingItemPosition: 0, StartPositionTicks: Math.floor(resSec * 10000000) }).catch(() => {});
+          const info = await (await fetch(`${state.serverUrl}/Items/${t.Id}/PlaybackInfo?UserId=${encodeURIComponent(state.userId)}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': authHeader() }, body: JSON.stringify({ DeviceProfile: { MaxStreamingBitrate: 120000000 } }) })).json();
+          const ms = info.MediaSources?.[0]; if (!ms) throw new Error('Sin fuente.');
+          const streams = ms.MediaStreams || [], aStreams = streams.filter(s => s.Type === 'Audio'), sStreams = streams.filter(s => s.Type === 'Subtitle' && !s.IsForced);
+          currentPlayback = { itemId: t.Id, itemType: t.Type, seriesId: sId, seriesName: sName, mediaSourceId: ms.Id || t.Id, playSessionId: info.PlaySessionId || String(Date.now()), directUrl: `${state.serverUrl}/Videos/${t.Id}/stream?static=true&mediaSourceId=${ms.Id || t.Id}&api_key=${encodeURIComponent(state.accessToken)}`, subtitleStreams: sStreams, mode: 'hls' };
+          $('nextEpManualBtn').style.display = (!skipPreRoll && findNextQueueItem()) ? 'inline-flex' : 'none';
+          const prefs = loadPrefs(), aSel = $('audioSelect'); aSel.innerHTML = '';
+          if (!aStreams.length) aSel.innerHTML = '<option value="">Audio</option>'; else { let m = false; aStreams.forEach(a => { const o = document.createElement('option'); o.value = a.Index; o.dataset.lang = a.Language || ''; o.textContent = `🔊 ${a.DisplayTitle || a.Language || 'Audio'}`; if (!m && prefs.audioLang && (a.Language || '').toLowerCase().includes(prefs.audioLang.toLowerCase())) { o.selected = true; m = true; } else if (!m && a.IsDefault) o.selected = true; aSel.appendChild(o); }); }
+          const subSel = $('subSelect'); subSel.innerHTML = '<option value="">CC: Off</option>'; sStreams.forEach(s => { const o = document.createElement('option'); o.value = s.Index; o.dataset.lang = s.Language || ''; o.textContent = `CC: ${s.DisplayTitle || s.Language || 'Sub'}`; if (prefs.subLang && (s.Language || '').toLowerCase().includes(prefs.subLang.toLowerCase())) o.selected = true; subSel.appendChild(o); });
+          if (!skipPreRoll) loadIntroTimestamps(t.Id); reportPlayingStart(); startStream(resSec); startProgressTimer();
+        } catch (err) { setPlayerStatus(`Error: ${err.message}`); }
+      };
+      if (skipPreRoll) start(); else playPreRoll(titleText, start);
     }
-
-    function startStream(resumeSeconds = 0) {
-      const video = $('videoEl'); destroyHls(); if (!currentPlayback.itemId || !currentPlayback.mediaSourceId) return;
-      currentOffsetSeconds = 0; currentPlayback.mode = 'hls';
-      const hlsUrl = `${state.serverUrl}/Videos/${currentPlayback.itemId}/main.m3u8?${buildTranscodeParams({}, 0).toString()}`;
-      setPlayerStatus('Iniciando vídeo...');
-      if (window.Hls && Hls.isSupported()) {
-        hlsInstance = new Hls({ enableWorker: true }); hlsInstance.loadSource(hlsUrl); hlsInstance.attachMedia(video);
-        hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => { setPlayerStatus(''); if (resumeSeconds > 2) video.currentTime = resumeSeconds; applyPlaybackRate(); video.play().catch(() => {}); $('playPauseBtn').textContent = '⏸ Pausa'; applySubtitles($('subSelect').value); });
-        hlsInstance.on(Hls.Events.ERROR, (ev, data) => { if (data.fatal) { destroyHls(); fallbackToTranscodedMp4(resumeSeconds, data.response ? `HTTP ${data.response.code}` : data.details); } });
-      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-        video.src = hlsUrl; video.onloadedmetadata = () => { if (resumeSeconds > 2) video.currentTime = resumeSeconds; applyPlaybackRate(); applySubtitles($('subSelect').value); };
-        video.play().then(() => setPlayerStatus('')).catch(() => fallbackToTranscodedMp4(resumeSeconds, 'HLS'));
-      } else fallbackToTranscodedMp4(resumeSeconds, 'Sin HLS');
-    }
-
-    function seekTo(targetSeconds) {
-      const clamped = Math.max(0, currentDurationSeconds ? Math.min(currentDurationSeconds - 2, targetSeconds) : targetSeconds);
-      if (currentPlayback.mode === 'hls' && hlsInstance) $('videoEl').currentTime = clamped;
-      else fallbackToTranscodedMp4(clamped, `salto ${formatTime(clamped)}`);
-      sendSyncCommand('seek', Math.floor(clamped * 10000000));
-      showControlsTemporarily();
-    }
-
-    async function playVideoItem(item, customTitle = null, seriesIdOverride = null, seriesNameOverride = null) {
-      if (!item) return; clearNextEpOverlay(); closeDetails();
-      $('playerTitle').textContent = customTitle || item.Name; $('playerOverlay').classList.add('open'); showControlsTemporarily();
-      setPlayerStatus('Preparando reproducción...'); destroyHls(); currentOffsetSeconds = 0; autoAdvanceTriggered = false; autoMarkedWatched = false;
-      try {
-        let target = item;
-        let sId = seriesIdOverride || item.SeriesId || (item.Type === 'Series' ? item.Id : null);
-        let sName = seriesNameOverride || item.SeriesName || (item.Type === 'Series' ? item.Name : state.activeItem?.Name || item.Name);
-        if (item.Type === 'Series') {
-          const eps = await fetchAndSortEpisodes(item.Id); state.episodesCache = eps; if (!eps.length) throw new Error('Sin episodios.');
-          target = eps.find(e => !e.UserData?.Played) || eps[0]; $('playerTitle').textContent = `${item.Name} — T${target.ParentIndexNumber ?? 1}·E${target.IndexNumber ?? 1}`;
-        }
-        currentDurationSeconds = (target.RunTimeTicks || item.RunTimeTicks || 0) / 10000000;
-        $('seekSlider').max = Math.max(100, Math.floor(currentDurationSeconds)); $('durationLabel').textContent = formatTime(currentDurationSeconds);
-        const resumeSeconds = target.UserData?.PlaybackPositionTicks ? Math.floor(target.UserData.PlaybackPositionTicks / 10000000) : 0;
-
-        if (state.syncGroupId) {
-          syncPlayRequest('/SyncPlay/SetNewQueue', { PlayingQueue: [target.Id], PlayingItemPosition: 0, StartPositionTicks: Math.floor(resumeSeconds * 10000000) }).catch(() => {});
-        }
-
-        const info = await (await fetch(`${state.serverUrl}/Items/${target.Id}/PlaybackInfo?UserId=${encodeURIComponent(state.userId)}`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': authHeader() }, body: JSON.stringify({ DeviceProfile: { MaxStreamingBitrate: 120000000 } }) })).json();
-        const mediaSource = info.MediaSources?.[0]; if (!mediaSource) throw new Error('Sin fuente de reproducción.');
-        const streams = mediaSource.MediaStreams || [], audioStreams = streams.filter(s => s.Type === 'Audio'), subStreams = streams.filter(s => s.Type === 'Subtitle' && !s.IsForced);
-
-        currentPlayback = { itemId: target.Id, itemType: target.Type, seriesId: sId, seriesName: sName, mediaSourceId: mediaSource.Id || target.Id, playSessionId: info.PlaySessionId || String(Date.now()), directUrl: `${state.serverUrl}/Videos/${target.Id}/stream?static=true&mediaSourceId=${mediaSource.Id || target.Id}&api_key=${encodeURIComponent(state.accessToken)}`, subtitleStreams: subStreams, mode: 'hls' };
-        $('nextEpManualBtn').style.display = findNextQueueItem() ? 'inline-flex' : 'none';
-
-        const prefs = loadPrefs(), audioSelect = $('audioSelect'); audioSelect.innerHTML = '';
-        if (!audioStreams.length) audioSelect.innerHTML = '<option value="">Audio: Predet.</option>';
-        else { let m = false; audioStreams.forEach(a => { const o = document.createElement('option'); o.value = a.Index; o.dataset.lang = a.Language || ''; o.textContent = `🔊 ${a.DisplayTitle || a.Language || 'Audio'}`; if (!m && prefs.audioLang && (a.Language || '').toLowerCase().includes(prefs.audioLang.toLowerCase())) { o.selected = true; m = true; } else if (!m && a.IsDefault) o.selected = true; audioSelect.appendChild(o); }); }
-        const subSelect = $('subSelect'); subSelect.innerHTML = '<option value="">CC: Off</option>';
-        subStreams.forEach(s => { const o = document.createElement('option'); o.value = s.Index; o.dataset.lang = s.Language || ''; o.textContent = `CC: ${s.DisplayTitle || s.Language || 'Sub'}`; if (prefs.subLang && (s.Language || '').toLowerCase().includes(prefs.subLang.toLowerCase())) o.selected = true; subSelect.appendChild(o); });
-
-        loadIntroTimestamps(target.Id); reportPlayingStart(); startStream(resumeSeconds); startProgressTimer();
-      } catch (err) { setPlayerStatus(`Error: ${err.message}`); }
-    }
-
-    async function closePlayer() {
-      clearNextEpOverlay(); if (controlsTimer) clearTimeout(controlsTimer); $('skipIntroBtn').classList.remove('visible');
-      await reportProgress(true); stopProgressTimer(); destroyHls(); currentOffsetSeconds = 0;
-      const v = $('videoEl'); v.pause(); v.src = ''; setPlayerStatus(''); $('playerOverlay').classList.remove('open', 'controls-hidden');
-    }
+    async function closePlayer() { clearNextEpOverlay(); if (controlsTimer) clearTimeout(controlsTimer); $('skipIntroBtn').classList.remove('visible'); await reportProgress(true); stopProgressTimer(); destroyHls(); currentOffsetSeconds = 0; const v = $('videoEl'); v.pause(); v.src = ''; setPlayerStatus(''); $('playerOverlay').classList.remove('open', 'controls-hidden'); }
 
     async function loadCatalog(base, token, userId, username) {
+      await pullSharedStats();
       const [itemsRes, boxRes] = await Promise.all([
-        fetch(`${base}/Users/${userId}/Items?IncludeItemTypes=Movie,Series&Recursive=true&Fields=Overview,CommunityRating,ProductionYear,RunTimeTicks,UserData,Genres&SortBy=DateCreated&SortOrder=Descending`, { headers: { 'Authorization': `${AUTH_CLIENT_HEADER}, Token="${token}"` } }),
+        fetch(`${base}/Users/${userId}/Items?IncludeItemTypes=Movie,Series&Recursive=true&Fields=Overview,CommunityRating,ProductionYear,RunTimeTicks,UserData,Genres,OfficialRating&SortBy=DateCreated&SortOrder=Descending`, { headers: { 'Authorization': `${AUTH_CLIENT_HEADER}, Token="${token}"` } }),
         fetch(`${base}/Users/${userId}/Items?IncludeItemTypes=BoxSet&Recursive=true&Fields=Overview,ProductionYear,UserData&SortBy=SortName`, { headers: { 'Authorization': `${AUTH_CLIENT_HEADER}, Token="${token}"` } }).catch(() => null)
       ]);
       if (!itemsRes.ok) throw new Error(`HTTP ${itemsRes.status}`);
-      const data = await itemsRes.json();
-      const boxSets = (boxRes && boxRes.ok) ? ((await boxRes.json()).Items || []) : [];
-
       state.serverUrl = base; state.accessToken = token; state.userId = userId; state.username = username;
-      state.items = data.Items || []; state.boxSets = boxSets;
+      state.items = (await itemsRes.json()).Items || []; state.boxSets = (boxRes && boxRes.ok) ? ((await boxRes.json()).Items || []) : [];
       saveConfig({ serverUrl: base, username, token, userId });
       try { localStorage.setItem(CACHE_KEY, JSON.stringify({ items: state.items.slice(0, 200), boxSets: state.boxSets })); } catch {}
       $('statusBadge').textContent = `${username} (${state.items.length})`;
-      showAppShell(); buildFilterControls(); renderRows();
+      showAppShell(); updateDailyPick(); buildFilterControls(); renderRows(); checkAchievements();
     }
 
-    // Foco espacial rápido (solo elementos visibles cerca del viewport)
+    // ---- FOCO ESPACIAL TV ----
     let currentFocusEl = null;
-    function setTvFocus(el) {
-      if (!el) return;
-      if (currentFocusEl) currentFocusEl.classList.remove('tv-focus');
-      currentFocusEl = el; el.classList.add('tv-focus');
-      try { el.focus({ preventScroll: true }); } catch {}
-      el.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'nearest' });
-    }
-    function getActiveFocusScope() {
-      for (const id of ['syncPlayModal', 'actorModal', 'profilesModal', 'sleepModal', 'randomModal', 'detailModal', 'playerOverlay']) {
-        if ($(id).classList.contains('open')) return $(id);
-      }
-      return $('appShell');
-    }
-    function getFocusables(scope) {
-      const vh = window.innerHeight, vw = window.innerWidth;
-      return Array.from(scope.querySelectorAll('button, select, input, .card, .episode-row, .cast-card, .profile-card'))
-        .filter(el => {
-          if (el.disabled) return false;
-          const r = el.getBoundingClientRect();
-          if (r.width === 0 || r.height === 0) return false;
-          if (scope === $('appShell') && (r.bottom < -120 || r.top > vh + 240 || r.right < -200 || r.left > vw + 240)) return false;
-          return true;
-        });
-    }
-    function moveSpatialFocus(direction) {
-      const items = getFocusables(getActiveFocusScope()); if (!items.length) return;
-      if (!currentFocusEl || !items.includes(currentFocusEl)) { setTvFocus(items[0]); return; }
-      const cur = currentFocusEl.getBoundingClientRect(), cx = cur.left + cur.width / 2, cy = cur.top + cur.height / 2;
-      let best = null, bestScore = Infinity;
-      for (const el of items) {
-        if (el === currentFocusEl) continue;
-        const r = el.getBoundingClientRect(), dx = (r.left + r.width / 2) - cx, dy = (r.top + r.height / 2) - cy;
-        if (direction === 'right' && dx <= 5) continue; if (direction === 'left' && dx >= -5) continue;
-        if (direction === 'down' && dy <= 5) continue; if (direction === 'up' && dy >= -5) continue;
-        const primary = (direction === 'left' || direction === 'right') ? Math.abs(dx) : Math.abs(dy);
-        const secondary = (direction === 'left' || direction === 'right') ? Math.abs(dy) : Math.abs(dx);
-        const score = primary + secondary * 2.5;
-        if (score < bestScore) { bestScore = score; best = el; }
-      }
+    function setTvFocus(el) { if (!el) return; if (currentFocusEl) currentFocusEl.classList.remove('tv-focus'); currentFocusEl = el; el.classList.add('tv-focus'); try { el.focus({ preventScroll: true }); } catch {} el.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'nearest' }); }
+    function getActiveFocusScope() { for (const id of ['castModal','statsModal','tinderModal','quizModal','requestModal','syncPlayModal','actorModal','profilesModal','sleepModal','randomModal','detailModal','playerOverlay']) if ($(id).classList.contains('open')) return $(id); return $('appShell'); }
+    function getFocusables(scope) { const vh = window.innerHeight, vw = window.innerWidth; return Array.from(scope.querySelectorAll('button, select, input, textarea, .card, .episode-row, .cast-card, .profile-card')).filter(el => { if (el.disabled) return false; const r = el.getBoundingClientRect(); if (r.width === 0 || r.height === 0) return false; if (scope === $('appShell') && (r.bottom < -120 || r.top > vh + 240 || r.right < -200 || r.left > vw + 240)) return false; return true; }); }
+    function moveSpatialFocus(dir) {
+      const items = getFocusables(getActiveFocusScope()); if (!items.length) return; if (!currentFocusEl || !items.includes(currentFocusEl)) { setTvFocus(items[0]); return; }
+      const c = currentFocusEl.getBoundingClientRect(), cx = c.left + c.width / 2, cy = c.top + c.height / 2; let best = null, bs = Infinity;
+      for (const el of items) { if (el === currentFocusEl) continue; const r = el.getBoundingClientRect(), dx = (r.left + r.width / 2) - cx, dy = (r.top + r.height / 2) - cy; if (dir === 'right' && dx <= 5) continue; if (dir === 'left' && dx >= -5) continue; if (dir === 'down' && dy <= 5) continue; if (dir === 'up' && dy >= -5) continue; const sc = ((dir === 'left' || dir === 'right') ? Math.abs(dx) : Math.abs(dy)) + ((dir === 'left' || dir === 'right') ? Math.abs(dy) : Math.abs(dx)) * 2.5; if (sc < bs) { bs = sc; best = el; } }
       if (best) setTvFocus(best);
     }
 
-    // Eventos SyncPlay
+    // ---- EVENTOS ----
+    $('btnKids').addEventListener('click', () => {
+      if (state.kidsMode) {
+        const pin = prompt('Introduce el PIN parental para desactivar el Modo Infantil:');
+        if (pin !== PARENTAL_PIN) return;
+        state.kidsMode = false; $('btnKids').classList.remove('active');
+      } else {
+        state.kidsMode = true; $('btnKids').classList.add('active');
+      }
+      updateDailyPick(); renderRows();
+    });
+    $('btnVoiceSearch').addEventListener('click', startVoiceSearch);
+    $('detailCastTvBtn').addEventListener('click', () => openCastModal(state.activeItem));
+    $('closeCastModal').addEventListener('click', () => $('castModal').classList.remove('open'));
+
+    $('dailyPlayBtn').addEventListener('click', () => playVideoItem(state.dailyPick));
+    $('dailyInfoBtn').addEventListener('click', () => openDetails(state.dailyPick));
+    $('btnStats').addEventListener('click', openStatsModal);
+    $('closeStatsModal').addEventListener('click', () => $('statsModal').classList.remove('open'));
+    $('btnTinder').addEventListener('click', startTinder);
+    $('closeTinderModal').addEventListener('click', () => $('tinderModal').classList.remove('open'));
+    $('btnTinderNope').addEventListener('click', showNextTinderCard);
+    $('btnTinderLike').addEventListener('click', () => { if (tinderCurrent) tinderLikes.push(tinderCurrent); showNextTinderCard(); });
+    $('btnTinderReset').addEventListener('click', startTinder);
+    document.querySelectorAll('.react-btn').forEach(b => b.addEventListener('click', () => { if (state.activeItem) setReaction(state.activeItem.Id, b.dataset.react); }));
+    document.querySelectorAll('.player-react-btn').forEach(b => b.addEventListener('click', () => { if (currentPlayback.itemId) setReaction(currentPlayback.itemId, b.dataset.react); }));
+
+    $('btnQuiz').addEventListener('click', () => { $('quizModal').classList.add('open'); renderQuizLeaderboard(); loadNextQuizQuestion(); });
+    $('closeQuizModal').addEventListener('click', () => { stopQuizAudio(); $('quizModal').classList.remove('open'); });
+    $('quizModeClassicBtn').addEventListener('click', () => { quizMode = 'classic'; $('quizModeClassicBtn').classList.add('btn-active'); $('quizModeClassicBtn').classList.remove('btn-ghost'); $('quizModeMusicBtn').classList.add('btn-ghost'); $('quizModeMusicBtn').classList.remove('btn-active'); loadNextQuizQuestion(); });
+    $('quizModeMusicBtn').addEventListener('click', () => { quizMode = 'music'; $('quizModeMusicBtn').classList.add('btn-active'); $('quizModeMusicBtn').classList.remove('btn-ghost'); $('quizModeClassicBtn').classList.add('btn-ghost'); $('quizModeClassicBtn').classList.remove('btn-active'); loadNextQuizQuestion(); });
+    $('btnNextQuiz').addEventListener('click', loadNextQuizQuestion);
+
+    $('btnRequest').addEventListener('click', () => { $('reqError').style.display = 'none'; $('reqOk').style.display = 'none'; $('requestModal').classList.add('open'); });
+    $('closeRequestModal').addEventListener('click', () => $('requestModal').classList.remove('open'));
+    $('btnSendReqTelegram').addEventListener('click', async () => { $('reqError').style.display = 'none'; $('reqOk').style.display = 'none'; const t = $('reqTitle').value.trim(); if (!t) { $('reqError').textContent = 'Escribe un título.'; $('reqError').style.display = 'block'; return; } try { await sendTelegramMessage(`🎬 Petición TotalServer\nUsuario: ${state.username}\nTipo: ${$('reqType').value}\nTítulo: ${t}${$('reqYear').value ? ` (${$('reqYear').value})` : ''}\nNota: ${$('reqNote').value.trim() || '-'}`); $('reqOk').textContent = '✅ Petición enviada.'; $('reqOk').style.display = 'block'; $('reqTitle').value = ''; $('reqNote').value = ''; } catch (e) { $('reqError').textContent = e.message; $('reqError').style.display = 'block'; } });
+    $('btnSendReqEmail').addEventListener('click', () => { const t = $('reqTitle').value.trim(); if (!t) return; openEmailClient(`[TotalServer] Petición: ${t}`, `Usuario: ${state.username}\nTipo: ${$('reqType').value}\nTítulo: ${t}\nAño: ${$('reqYear').value || '-'}\nNota: ${$('reqNote').value || '-'}`); });
+    $('btnReportIssue').addEventListener('click', async () => { const info = `⚠️ Fallo TotalServer\nUsuario: ${state.username}\nTítulo: ${$('playerTitle').textContent}\nMinuto: ${formatTime(getRealTime())}`; if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) { try { await sendTelegramMessage(info); setPlayerStatus('✅ Reportado por Telegram.'); setTimeout(() => setPlayerStatus(''), 2500); return; } catch {} } openEmailClient(`[TotalServer] Fallo en ${$('playerTitle').textContent}`, info); });
+
     $('btnSyncPlay').addEventListener('click', () => { $('syncError').style.display = 'none'; $('syncPlayModal').classList.add('open'); loadSyncGroups(); });
     $('syncPill').addEventListener('click', () => { $('syncError').style.display = 'none'; $('syncPlayModal').classList.add('open'); loadSyncGroups(); });
     $('closeSyncPlayModal').addEventListener('click', () => $('syncPlayModal').classList.remove('open'));
     $('btnRefreshSyncGroups').addEventListener('click', loadSyncGroups);
-    $('btnCreateSyncGroup').addEventListener('click', async () => {
-      $('syncError').style.display = 'none';
-      const name = $('syncGroupName').value.trim() || `Sala de ${state.username}`;
-      try {
-        await syncPlayRequest('/SyncPlay/New', { GroupName: name });
-        const groups = await syncPlayRequest('/SyncPlay/List', null, 'GET');
-        const created = (groups || []).find(g => g.GroupName === name) || (groups || [])[0];
-        if (created) { state.syncGroupId = created.GroupId; state.syncGroupName = created.GroupName || name; }
-        updateSyncUI(); loadSyncGroups();
-      } catch (e) { $('syncError').textContent = `No se pudo crear la sala: ${e.message}`; $('syncError').style.display = 'block'; }
-    });
-    $('btnLeaveSyncGroup').addEventListener('click', async () => {
-      try { await syncPlayRequest('/SyncPlay/Leave', {}); } catch {}
-      state.syncGroupId = ''; state.syncGroupName = ''; updateSyncUI(); loadSyncGroups();
-    });
+    $('btnCreateSyncGroup').addEventListener('click', async () => { $('syncError').style.display = 'none'; const n = $('syncGroupName').value.trim() || `Sala de ${state.username}`; try { await syncPlayRequest('/SyncPlay/New', { GroupName: n }); const g = (await syncPlayRequest('/SyncPlay/List', null, 'GET') || []).find(x => x.GroupName === n); if (g) { state.syncGroupId = g.GroupId; state.syncGroupName = g.GroupName || n; } updateSyncUI(); loadSyncGroups(); } catch (e) { $('syncError').textContent = e.message; $('syncError').style.display = 'block'; } });
+    $('btnLeaveSyncGroup').addEventListener('click', async () => { try { await syncPlayRequest('/SyncPlay/Leave', {}); } catch {} state.syncGroupId = ''; state.syncGroupName = ''; updateSyncUI(); loadSyncGroups(); });
 
-    // Otros eventos
-    $('btnProfiles').addEventListener('click', async () => {
-      $('profileError').style.display = 'none'; $('profilePassword').value = ''; $('profilesServerLabel').textContent = `Servidor: ${state.serverUrl}`;
-      const list = $('profileList'); list.innerHTML = '<p style="color:var(--text-muted);">Cargando...</p>'; $('profilesModal').classList.add('open');
-      try {
-        const users = await (await fetch(`${state.serverUrl}/Users/Public`)).json();
-        list.innerHTML = ''; selectedProfileUsername = state.username;
-        users.forEach(u => {
-          const card = document.createElement('div'); card.className = 'profile-card' + (u.Name === state.username ? ' active' : ''); card.tabIndex = 0;
-          card.innerHTML = `<div class="profile-avatar">${(u.Name || '?').charAt(0).toUpperCase()}</div><div style="font-size:0.86rem;font-weight:700;">${u.Name}</div>`;
-          card.addEventListener('click', () => { document.querySelectorAll('.profile-card').forEach(c => c.classList.remove('active')); card.classList.add('active'); selectedProfileUsername = u.Name; });
-          list.appendChild(card);
-        });
-      } catch (e) { list.innerHTML = `<p style="color:#fecaca;">Error: ${e.message}</p>`; }
-    });
+    $('detailTrailerBtn').addEventListener('click', () => watchTrailer(state.activeItem));
+    $('btnProfiles').addEventListener('click', async () => { $('profileError').style.display = 'none'; $('profilePassword').value = ''; $('profilesServerLabel').textContent = `Servidor: ${state.serverUrl}`; const l = $('profileList'); l.innerHTML = '<p style="color:var(--text-muted);">Cargando...</p>'; $('profilesModal').classList.add('open'); try { const us = await (await fetch(`${state.serverUrl}/Users/Public`)).json(); l.innerHTML = ''; selectedProfileUsername = state.username; us.forEach(u => { const c = document.createElement('div'); c.className = 'profile-card' + (u.Name === state.username ? ' active' : ''); c.tabIndex = 0; c.innerHTML = `<div class="profile-avatar">${(u.Name || '?').charAt(0).toUpperCase()}</div><div style="font-size:0.86rem;font-weight:700;">${u.Name}</div>`; c.addEventListener('click', () => { document.querySelectorAll('.profile-card').forEach(x => x.classList.remove('active')); c.classList.add('active'); selectedProfileUsername = u.Name; }); l.appendChild(c); }); } catch (e) { l.innerHTML = `<p style="color:#fecaca;">Error: ${e.message}</p>`; } });
     $('closeProfilesModal').addEventListener('click', () => $('profilesModal').classList.remove('open'));
-    $('btnSwitchProfile').addEventListener('click', async () => {
-      try {
-        const authRes = await fetch(`${state.serverUrl}/Users/AuthenticateByName`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': AUTH_CLIENT_HEADER }, body: JSON.stringify({ Username: selectedProfileUsername, Pw: $('profilePassword').value }) });
-        if (!authRes.ok) throw new Error(`HTTP ${authRes.status}`);
-        const d = await authRes.json(); $('profilesModal').classList.remove('open');
-        await loadCatalog(state.serverUrl, d.AccessToken, d.User.Id, selectedProfileUsername);
-      } catch (e) { $('profileError').textContent = e.message; $('profileError').style.display = 'block'; }
-    });
+    $('btnSwitchProfile').addEventListener('click', async () => { try { const r = await fetch(`${state.serverUrl}/Users/AuthenticateByName`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': AUTH_CLIENT_HEADER }, body: JSON.stringify({ Username: selectedProfileUsername, Pw: $('profilePassword').value }) }); if (!r.ok) throw new Error(`HTTP ${r.status}`); const d = await r.json(); $('profilesModal').classList.remove('open'); await loadCatalog(state.serverUrl, d.AccessToken, d.User.Id, selectedProfileUsername); } catch (e) { $('profileError').textContent = e.message; $('profileError').style.display = 'block'; } });
 
     $('closeActorModal').addEventListener('click', () => $('actorModal').classList.remove('open'));
     $('btnFilterByActorModal').addEventListener('click', () => { $('actorModal').classList.remove('open'); closeDetails(); state.actor = activeActorModal.name; state.actorId = activeActorModal.id; buildFilterControls(); searchByActorOnServer(activeActorModal.id, activeActorModal.name); });
@@ -1396,20 +1228,7 @@
     document.querySelectorAll('.sleep-preset').forEach(b => b.addEventListener('click', () => { startSleepTimer(Number(b.dataset.min)); $('sleepModal').classList.remove('open'); }));
     $('btnStartSleep').addEventListener('click', () => { const v = Number($('sleepCustomMinutes').value); if (v > 0) { startSleepTimer(v); $('sleepModal').classList.remove('open'); } });
     $('btnCancelSleep').addEventListener('click', () => { stopSleepTimer(); $('sleepModal').classList.remove('open'); });
-
-    $('loginForm').addEventListener('submit', async e => {
-      e.preventDefault(); $('authError').style.display = 'none';
-      const base = normalizeUrl($('serverUrl').value), username = $('username').value.trim(), password = $('password').value;
-      try {
-        $('btnConnect').textContent = 'Conectando...';
-        const authRes = await fetch(`${base}/Users/AuthenticateByName`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': AUTH_CLIENT_HEADER }, body: JSON.stringify({ Username: username, Pw: password }) });
-        if (!authRes.ok) throw new Error(`HTTP ${authRes.status}`);
-        const d = await authRes.json();
-        await loadCatalog(base, d.AccessToken, d.User.Id, username);
-      } catch (err) { $('authError').textContent = `No se pudo conectar: ${err.message}`; $('authError').style.display = 'block'; }
-      finally { $('btnConnect').textContent = 'Iniciar sesión'; }
-    });
-
+    $('loginForm').addEventListener('submit', async e => { e.preventDefault(); $('authError').style.display = 'none'; const b = normalizeUrl($('serverUrl').value), u = $('username').value.trim(), p = $('password').value; try { $('btnConnect').textContent = 'Conectando...'; const r = await fetch(`${b}/Users/AuthenticateByName`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': AUTH_CLIENT_HEADER }, body: JSON.stringify({ Username: u, Pw: p }) }); if (!r.ok) throw new Error(`HTTP ${r.status}`); const d = await r.json(); await loadCatalog(b, d.AccessToken, d.User.Id, u); } catch (err) { $('authError').textContent = `No se pudo conectar: ${err.message}`; $('authError').style.display = 'block'; } finally { $('btnConnect').textContent = 'Iniciar sesión'; } });
     $('btnLogout').addEventListener('click', () => { stopSleepTimer(); localStorage.removeItem('totalserver_cfg'); localStorage.removeItem(CACHE_KEY); sessionStorage.removeItem('totalserver_splash_done'); state.accessToken = ''; state.userId = ''; state.items = []; showLoginScreen(); });
     $('moodSelect').addEventListener('change', e => { state.mood = e.target.value; renderRows(); });
     $('genreSelect').addEventListener('change', e => { state.genre = e.target.value; renderRows(); });
@@ -1417,50 +1236,36 @@
     $('btnClearFilters').addEventListener('click', () => { state.genre = ''; state.mood = ''; state.letter = ''; state.actor = ''; state.actorId = ''; state.search = ''; $('searchInput').value = ''; buildFilterControls(); renderRows(); });
     $('viewRowsBtn').addEventListener('click', () => { state.viewMode = 'rows'; $('viewRowsBtn').classList.add('active'); $('viewGridBtn').classList.remove('active'); renderRows(); });
     $('viewGridBtn').addEventListener('click', () => { state.viewMode = 'grid'; $('viewGridBtn').classList.add('active'); $('viewRowsBtn').classList.remove('active'); renderRows(); });
-
-    $('btnRandom').addEventListener('click', () => {
-      const seriesList = state.items.filter(i => i.Type === 'Series').sort((a, b) => a.Name.localeCompare(b.Name, 'es'));
-      const sel = $('randomSeriesSelect'); sel.innerHTML = ''; seriesList.forEach(s => { const o = document.createElement('option'); o.value = s.Id; o.textContent = s.Name; sel.appendChild(o); });
-      $('randomModal').classList.add('open');
-    });
+    $('btnRandom').addEventListener('click', () => { const s = state.items.filter(i => i.Type === 'Series').sort((a, b) => a.Name.localeCompare(b.Name, 'es')); const sel = $('randomSeriesSelect'); sel.innerHTML = ''; s.forEach(x => { const o = document.createElement('option'); o.value = x.Id; o.textContent = x.Name; sel.appendChild(o); }); $('randomModal').classList.add('open'); });
     $('closeRandomModal').addEventListener('click', () => $('randomModal').classList.remove('open'));
     $('btnPlayRandomSeries').addEventListener('click', () => { const s = state.items.find(i => i.Id === $('randomSeriesSelect').value); $('randomModal').classList.remove('open'); if (s) playRandomEpisodeFromSeries(s); });
     $('btnPlayRandomMovie').addEventListener('click', playRandomMovie);
-
     $('detailContinueEpBtn').addEventListener('click', () => { if (state.nextEpForSeries && state.activeItem) playVideoItem(state.nextEpForSeries, `${state.activeItem.Name} — T${state.nextEpForSeries.ParentIndexNumber ?? 1}·E${state.nextEpForSeries.IndexNumber ?? 1}`, state.activeItem.Id, state.activeItem.Name); });
     $('detailRandomEpBtn').addEventListener('click', () => { if (state.activeItem?.Type === 'Series') playRandomEpisodeFromSeries(state.activeItem); });
     $('detailFavBtn').addEventListener('click', () => { if (state.activeItem) toggleFavorite(state.activeItem); });
     $('detailWatchedBtn').addEventListener('click', () => { if (state.activeItem) setPlayedStatus(state.activeItem, !state.activeItem.UserData?.Played); });
     $('themeMuteBtn').addEventListener('click', () => { const a = $('themeAudio'); a.muted = !a.muted; $('themeMuteBtn').textContent = a.muted ? '🔇' : '🔊'; });
-
     $('playerOverlay').addEventListener('mousemove', showControlsTemporarily);
     $('playerOverlay').addEventListener('click', showControlsTemporarily);
     $('videoEl').addEventListener('timeupdate', () => {
-      const real = getRealTime();
-      if (!isSeekingSlider) { $('currentTimeLabel').textContent = formatTime(real); if (currentDurationSeconds > 0) $('seekSlider').value = Math.min(currentDurationSeconds, Math.floor(real)); }
-      if (introBounds && real >= introBounds.start && real <= introBounds.end) $('skipIntroBtn').classList.add('visible'); else $('skipIntroBtn').classList.remove('visible');
-      if (!autoMarkedWatched && currentDurationSeconds > 30 && real >= currentDurationSeconds * 0.90) { autoMarkedWatched = true; fetch(`${state.serverUrl}/Users/${state.userId}/PlayedItems/${currentPlayback.itemId}`, { method: 'POST', headers: { 'Authorization': authHeader() } }).catch(() => {}); }
-      if (!autoAdvanceTriggered && currentDurationSeconds > 30 && real >= currentDurationSeconds - 3) { const n = findNextQueueItem(); if (n) { autoAdvanceTriggered = true; startNextCountdown(n); } }
+      const r = getRealTime(); if (!isSeekingSlider) { $('currentTimeLabel').textContent = formatTime(r); if (currentDurationSeconds > 0) $('seekSlider').value = Math.min(currentDurationSeconds, Math.floor(r)); }
+      if (introBounds && r >= introBounds.start && r <= introBounds.end) $('skipIntroBtn').classList.add('visible'); else $('skipIntroBtn').classList.remove('visible');
+      if (!autoMarkedWatched && currentDurationSeconds > 30 && r >= currentDurationSeconds * 0.90) { autoMarkedWatched = true; fetch(`${state.serverUrl}/Users/${state.userId}/PlayedItems/${currentPlayback.itemId}`, { method: 'POST', headers: { 'Authorization': authHeader() } }).then(() => checkAchievements()).catch(() => {}); }
+      if (!autoAdvanceTriggered && currentDurationSeconds > 30 && r >= currentDurationSeconds - 3) { const n = findNextQueueItem(); if (n) { autoAdvanceTriggered = true; startNextCountdown(n); } }
     });
     $('skipIntroBtn').addEventListener('click', () => { if (introBounds) seekTo(introBounds.end + 1); $('skipIntroBtn').classList.remove('visible'); });
     $('nextEpPlayNow').addEventListener('click', () => { if (!nextQueueItem) return; const i = nextQueueItem; clearNextEpOverlay(); if (i.Type === 'Episode') playVideoItem(i, `${currentPlayback.seriesName || ''} — T${i.ParentIndexNumber || 1}·E${i.IndexNumber || '?'}`, currentPlayback.seriesId, currentPlayback.seriesName); else playVideoItem(i, i.Name); });
     $('nextEpCancel').addEventListener('click', clearNextEpOverlay);
     $('nextEpManualBtn').addEventListener('click', () => { const i = findNextQueueItem(); if (!i) return; if (i.Type === 'Episode') playVideoItem(i, `${currentPlayback.seriesName || ''} — T${i.ParentIndexNumber || 1}·E${i.IndexNumber || '?'}`, currentPlayback.seriesId, currentPlayback.seriesName); else playVideoItem(i, i.Name); });
-
     $('seekSlider').addEventListener('input', () => { isSeekingSlider = true; $('currentTimeLabel').textContent = formatTime(Number($('seekSlider').value)); });
     $('seekSlider').addEventListener('change', () => { isSeekingSlider = false; seekTo(Number($('seekSlider').value)); });
-    $('playPauseBtn').addEventListener('click', () => {
-      const v = $('videoEl');
-      if (v.paused) { v.play(); $('playPauseBtn').textContent = '⏸ Pausa'; sendSyncCommand('unpause'); showControlsTemporarily(); }
-      else { v.pause(); $('playPauseBtn').textContent = '▶ Reproducir'; sendSyncCommand('pause'); $('playerOverlay').classList.remove('controls-hidden'); }
-    });
+    $('playPauseBtn').addEventListener('click', () => { const v = $('videoEl'); if (v.paused) { v.play(); $('playPauseBtn').textContent = '⏸ Pausa'; sendSyncCommand('unpause'); showControlsTemporarily(); } else { v.pause(); $('playPauseBtn').textContent = '▶ Reproducir'; sendSyncCommand('pause'); $('playerOverlay').classList.remove('controls-hidden'); } });
     $('seekBackBtn').addEventListener('click', () => seekTo(getRealTime() - 30));
     $('seekFwdBtn').addEventListener('click', () => seekTo(getRealTime() + 30));
     $('fullscreenBtn').addEventListener('click', () => { if (!document.fullscreenElement) $('playerOverlay').requestFullscreen?.(); else document.exitFullscreen?.(); });
     $('qualitySelect').addEventListener('change', () => startStream(getRealTime()));
     $('audioSelect').addEventListener('change', e => { const p = loadPrefs(); p.audioLang = e.target.selectedOptions[0]?.dataset.lang || ''; savePrefs(p); startStream(getRealTime()); });
     $('subSelect').addEventListener('change', e => { const p = loadPrefs(); p.subLang = e.target.selectedOptions[0]?.dataset.lang || ''; savePrefs(p); applySubtitles(e.target.value); });
-
     window.addEventListener('scroll', () => $('navbar').classList.toggle('scrolled', window.scrollY > 30), { passive: true });
     $('closeDetail').addEventListener('click', closeDetails);
     $('closePlayer').addEventListener('click', closePlayer);
@@ -1468,56 +1273,44 @@
     $('heroPlayBtn').addEventListener('click', () => playVideoItem(state.featured));
     $('heroInfoBtn').addEventListener('click', () => openDetails(state.featured));
     $('detailPlayBtn').addEventListener('click', () => playVideoItem(state.activeItem));
-
     $('btnSearch').addEventListener('click', () => { $('searchBox').classList.toggle('open'); if ($('searchBox').classList.contains('open')) $('searchInput').focus(); });
     $('searchInput').addEventListener('input', e => {
-      const val = e.target.value.trim(); state.search = val; renderRows();
-      clearTimeout(searchDebounce); if (val.length < 3) return;
+      const val = e.target.value.trim(); state.search = val; renderRows(); clearTimeout(searchDebounce); if (val.length < 3) return;
       searchDebounce = setTimeout(async () => {
         try {
           let actors = personSearchCache.get(val.toLowerCase());
-          if (!actors) {
-            const pRes = await fetch(`${state.serverUrl}/Persons?searchTerm=${encodeURIComponent(val)}&Limit=3`, { headers: { 'Authorization': authHeader() } });
-            if (!pRes.ok) return;
-            actors = (await pRes.json()).Items || [];
-            personSearchCache.set(val.toLowerCase(), actors);
-          }
-          if (!actors.length) return;
-          const bar = document.createElement('div'); bar.className = 'row'; bar.style.cssText = 'margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;';
-          actors.forEach(a => { const btn = document.createElement('button'); btn.className = 'btn btn-ghost'; btn.style.border = '1px solid #e50914'; btn.textContent = `👤 ${a.Name} — Biografía y títulos`; btn.addEventListener('click', () => openActorModal(a.Id, a.Name)); bar.appendChild(btn); });
-          $('rowsContainer').prepend(bar);
+          if (!actors) { const pr = await fetch(`${state.serverUrl}/Persons?searchTerm=${encodeURIComponent(val)}&Limit=3`, { headers: { 'Authorization': authHeader() } }); if (!pr.ok) return; actors = (await pr.json()).Items || []; personSearchCache.set(val.toLowerCase(), actors); }
+          if (!actors.length) return; const bar = document.createElement('div'); bar.className = 'row'; bar.style.cssText = 'margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap;';
+          actors.forEach(a => { const btn = document.createElement('button'); btn.className = 'btn btn-ghost'; btn.style.border = '1px solid #e50914'; btn.textContent = `👤 ${a.Name} — Biografía y títulos`; btn.addEventListener('click', () => openActorModal(a.Id, a.Name)); bar.appendChild(btn); }); $('rowsContainer').prepend(bar);
         } catch {}
       }, 300);
     });
-
-    document.querySelectorAll('.nav-links button').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.nav-links button').forEach(b => b.classList.remove('active')); btn.classList.add('active'); state.filter = btn.dataset.filter; renderRows(); }));
+    document.querySelectorAll('.nav-links button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.nav-links button').forEach(x => x.classList.remove('active')); b.classList.add('active'); state.filter = b.dataset.filter; renderRows(); }));
 
     window.handleBackPress = function() {
-      for (const id of ['syncPlayModal','actorModal','profilesModal','sleepModal','randomModal','detailModal']) {
-        if ($(id).classList.contains('open')) { if (id === 'detailModal') closeDetails(); else $(id).classList.remove('open'); return true; }
+      for (const id of ['castModal','statsModal','tinderModal','quizModal','requestModal','syncPlayModal','actorModal','profilesModal','sleepModal','randomModal','detailModal']) {
+        if ($(id).classList.contains('open')) { if (id === 'detailModal') closeDetails(); else if (id === 'quizModal') { stopQuizAudio(); $(id).classList.remove('open'); } else $(id).classList.remove('open'); return true; }
       }
       if ($('playerOverlay').classList.contains('open')) { closePlayer(); return true; }
       if ($('searchBox').classList.contains('open')) { $('searchBox').classList.remove('open'); return true; }
       if (state.genre || state.mood || state.letter || state.actor || state.search || state.filter !== 'all') {
         state.genre = ''; state.mood = ''; state.letter = ''; state.actor = ''; state.actorId = ''; state.search = ''; state.filter = 'all'; $('searchInput').value = '';
-        document.querySelectorAll('.nav-links button').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
-        buildFilterControls(); renderRows(); window.scrollTo({ top: 0, behavior: 'smooth' }); return true;
+        document.querySelectorAll('.nav-links button').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all')); buildFilterControls(); renderRows(); window.scrollTo({ top: 0, behavior: 'smooth' }); return true;
       }
-      backPressCount++;
-      if (backPressCount === 1) {
-        $('exitToast').classList.add('visible');
-        if (backPressTimer) clearTimeout(backPressTimer);
-        backPressTimer = setTimeout(() => { backPressCount = 0; $('exitToast').classList.remove('visible'); }, 2000);
-        return true;
-      }
+      backPressCount++; if (backPressCount === 1) { $('exitToast').classList.add('visible'); if (backPressTimer) clearTimeout(backPressTimer); backPressTimer = setTimeout(() => { backPressCount = 0; $('exitToast').classList.remove('visible'); }, 2000); return true; }
       backPressCount = 0; return false;
     };
 
     document.addEventListener('keydown', e => {
-      if (e.target.tagName === 'INPUT' && e.target.type !== 'range') { if (e.key === 'Escape') { $('searchBox').classList.remove('open'); e.target.blur(); } return; }
+      if ((e.target.tagName === 'INPUT' && e.target.type !== 'range') || e.target.tagName === 'TEXTAREA') { if (e.key === 'Escape') { $('searchBox').classList.remove('open'); e.target.blur(); } return; }
+      if (!$('prerollOverlay').classList.contains('hidden')) { if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') { if (prerollCallback) prerollCallback(); } return; }
       if (!$('splashScreen').classList.contains('hidden')) { if (e.key === 'Enter' || e.key === ' ') hideSplash(); return; }
       if (!$('loginScreen').classList.contains('hidden')) return;
       if (e.key === 'Escape' || e.key === 'Backspace') { window.handleBackPress(); return; }
+      if ($('tinderModal').classList.contains('open') && $('tinderDeck').style.display !== 'none') {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); $('btnTinderNope').click(); return; }
+        if (e.key === 'ArrowRight') { e.preventDefault(); $('btnTinderLike').click(); return; }
+      }
       if ($('playerOverlay').classList.contains('open')) {
         showControlsTemporarily();
         if (e.key === 'ArrowLeft') { e.preventDefault(); seekTo(getRealTime() - 30); return; }
@@ -1534,33 +1327,14 @@
     });
 
     (async function init() {
-      const cfg = loadConfig();
-      const splashDone = sessionStorage.getItem('totalserver_splash_done') === '1';
+      const cfg = loadConfig(), splashDone = sessionStorage.getItem('totalserver_splash_done') === '1';
       if (splashDone || (cfg && cfg.serverUrl && cfg.token && cfg.userId)) hideSplash();
       else { playRetroIntroMusic(); setTimeout(() => { sessionStorage.setItem('totalserver_splash_done', '1'); hideSplash(); }, 2200); }
-
       if (cfg && cfg.serverUrl && cfg.token && cfg.userId) {
         state.serverUrl = cfg.serverUrl; state.accessToken = cfg.token; state.userId = cfg.userId; state.username = cfg.username;
-        // Pintado instantáneo desde caché local mientras actualiza en segundo plano
-        try {
-          const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-          if (cached && cached.items?.length) {
-            state.items = cached.items; state.boxSets = cached.boxSets || [];
-            showAppShell(); buildFilterControls(); renderRows();
-            $('statusBadge').textContent = `${cfg.username} (Actualizando...)`;
-          } else showAppShell();
-        } catch { showAppShell(); }
-
-        try {
-          await loadCatalog(cfg.serverUrl, cfg.token, cfg.userId, cfg.username);
-        } catch (err) {
-          if (String(err.message).includes('401')) {
-            localStorage.removeItem('totalserver_cfg');
-            showLoginScreen('Tu sesión ha caducado. Vuelve a iniciar sesión.');
-          } else {
-            $('statusBadge').textContent = `${cfg.username || 'Sesión'} (Sin red: ${err.message})`;
-          }
-        }
+        try { const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); if (c?.items?.length) { state.items = c.items; state.boxSets = c.boxSets || []; showAppShell(); updateDailyPick(); buildFilterControls(); renderRows(); $('statusBadge').textContent = `${cfg.username} (Actualizando...)`; } else showAppShell(); } catch { showAppShell(); }
+        try { await loadCatalog(cfg.serverUrl, cfg.token, cfg.userId, cfg.username); }
+        catch (err) { if (String(err.message).includes('401')) { localStorage.removeItem('totalserver_cfg'); showLoginScreen('Tu sesión ha caducado. Vuelve a iniciar sesión.'); } else $('statusBadge').textContent = `${cfg.username || 'Sesión'} (Sin red: ${err.message})`; }
         return;
       }
       showLoginScreen();
