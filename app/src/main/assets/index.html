@@ -156,6 +156,50 @@
     .daily-banner { margin: 0 4% 16px; padding: 14px 16px; border-radius: 10px; background: linear-gradient(90deg, rgba(229,9,20,0.22), rgba(20,20,25,0.95)); border: 1px solid rgba(229,9,20,0.45); display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .daily-banner.visible { display: flex; }
 
+    /* Tarjeta de Recuerdo */
+    .memory-banner {
+      margin: 0 4% 16px; padding: 14px 16px; border-radius: 10px;
+      background: linear-gradient(90deg, rgba(245,158,11,0.22), rgba(20,20,25,0.95));
+      border: 1px solid rgba(245,158,11,0.45);
+      display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .memory-banner.visible { display: flex; }
+
+    /* Duelo 2 Jugadores */
+    .duel-scores { display: flex; gap: 10px; margin-bottom: 12px; }
+    .duel-player {
+      flex: 1; background: #1c1c21; border: 2px solid #3f3f46; border-radius: 10px;
+      padding: 10px; text-align: center; transition: border-color 0.2s;
+    }
+    .duel-player.active { border-color: var(--red); background: rgba(229,9,20,0.12); }
+    .duel-player .p-name { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; }
+    .duel-player .p-score { font-size: 1.4rem; font-weight: 900; color: #fff; }
+
+    /* Calendario & Novedades */
+    .new-badge {
+      display: inline-block; background: var(--red); color: #fff;
+      font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 4px;
+      margin-left: 6px; text-transform: uppercase; vertical-align: middle;
+    }
+    .cal-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .cal-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 12px; background: #1c1c21; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px; margin-bottom: 8px; cursor: pointer;
+    }
+    .cal-item:hover { background: #27272e; border-color: var(--red); }
+    .status-pill-green {
+      display: inline-block; background: rgba(34,197,94,0.2); border: 1px solid #22c55e;
+      color: #86efac; font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      margin-left: 6px; vertical-align: middle;
+    }
+    .status-pill-red {
+      display: inline-block; background: rgba(229,9,20,0.2); border: 1px solid var(--red);
+      color: #fca5a5; font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+      margin-left: 6px; vertical-align: middle;
+    }
+    .duel-submode { display: flex; gap: 6px; margin-bottom: 10px; }
+
     /* Filtros */
     .filter-bar { position: relative; z-index: 6; margin: 0 4% 18px; padding: 12px 14px; background: #141418; border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; display: flex; flex-direction: column; gap: 10px; }
     .filter-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
@@ -395,6 +439,7 @@
         <button class="icon-btn" id="btnKids" title="Modo infantil">👶</button>
         <button class="icon-btn" id="btnTinder" title="Tinder de películas">💘</button>
         <button class="icon-btn" id="btnStats" title="Logros y Estadísticas">🏆</button>
+        <button class="icon-btn" id="btnCalendar" title="Estrenos y Novedades">📅</button>
         <button class="icon-btn" id="btnQuiz" title="Quiz">🎮</button>
         <button class="icon-btn" id="btnRequest" title="Pedir título">📩</button>
         <button class="icon-btn" id="btnSyncPlay" title="SyncPlay">🔗</button>
@@ -432,6 +477,18 @@
       <div style="display:flex;gap:8px;">
         <button class="btn btn-play" id="dailyPlayBtn" style="padding:8px 14px;font-size:0.86rem;">▶ Ver</button>
         <button class="btn btn-ghost" id="dailyInfoBtn" style="padding:8px 14px;font-size:0.86rem;">Ficha</button>
+      </div>
+    </section>
+
+    <section class="memory-banner" id="memoryBanner">
+      <div>
+        <div style="font-size:0.78rem;color:#fcd34d;font-weight:800;letter-spacing:1px;text-transform:uppercase;" id="memoryTag">🕰️ En un día como hoy</div>
+        <div style="font-size:1.12rem;font-weight:800;margin-top:2px;" id="memoryTitle">Aniversario de estreno</div>
+        <div style="font-size:0.82rem;color:var(--text-muted);" id="memoryMeta"></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-play" id="memoryPlayBtn" style="padding:8px 14px;font-size:0.86rem;">▶ Revivir</button>
+        <button class="btn btn-ghost" id="memoryInfoBtn" style="padding:8px 14px;font-size:0.86rem;">Ficha</button>
       </div>
     </section>
 
@@ -509,11 +566,27 @@
   <div class="modal-backdrop" id="quizModal">
     <div class="modal modal-sm"><div class="modal-body" style="padding:20px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><h3>🎮 Quiz TotalServer</h3><button class="icon-btn" id="closeQuizModal">✕</button></div>
-      <div style="display:flex;gap:6px;margin-bottom:10px;">
+      <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
         <button class="btn btn-active" id="quizModeClassicBtn" style="flex:1;justify-content:center;padding:7px;font-size:0.82rem;">🎬 Clásico</button>
         <button class="btn btn-ghost" id="quizModeMusicBtn" style="flex:1;justify-content:center;padding:7px;font-size:0.82rem;">🎵 Musical</button>
+        <button class="btn btn-ghost" id="quizModeDuelBtn" style="flex:1;justify-content:center;padding:7px;font-size:0.82rem;">👥 Duelo 2J</button>
       </div>
-      <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">
+      <div id="duelSubmode" class="duel-submode" style="display:none;">
+        <button class="btn btn-active" id="duelTypeClassicBtn" style="flex:1;justify-content:center;padding:5px;font-size:0.78rem;">🎬 Preguntas</button>
+        <button class="btn btn-ghost" id="duelTypeMusicBtn" style="flex:1;justify-content:center;padding:5px;font-size:0.78rem;">🎵 Musical</button>
+      </div>
+      <div id="duelBoard" class="duel-scores" style="display:none;">
+        <div class="duel-player active" id="duelP1Box">
+          <div class="p-name">JUGADOR 1</div>
+          <div class="p-score" id="duelP1Score">0</div>
+        </div>
+        <div class="duel-player" id="duelP2Box">
+          <div class="p-name">JUGADOR 2</div>
+          <div class="p-score" id="duelP2Score">0</div>
+        </div>
+      </div>
+      <div id="duelStatusBadge" style="display:none;text-align:center;font-size:0.8rem;color:#fcd34d;font-weight:700;margin-bottom:8px;">Meta: 50 puntos</div>
+      <div id="soloStatsRow" style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--text-muted);margin-bottom:10px;">
         <span id="quizScoreLabel">Puntos: 0</span>
         <span id="quizStreakLabel">Racha: 0 🔥</span>
       </div>
@@ -660,6 +733,22 @@
     </div></div>
   </div>
 
+  <!-- Modal Calendario de Estrenos y Novedades -->
+  <div class="modal-backdrop" id="calendarModal">
+    <div class="modal modal-sm" style="max-width:640px;"><div class="modal-body" style="padding:20px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3>📅 Estrenos y Novedades</h3>
+        <button class="icon-btn" id="closeCalendarModal">✕</button>
+      </div>
+      <div class="cal-tabs">
+        <button class="btn btn-active" id="calTabNewBtn" style="flex:1;justify-content:center;padding:7px;font-size:0.82rem;">🆕 Novedades (7 días)</button>
+        <button class="btn btn-ghost" id="calTabPremieresBtn" style="flex:1;justify-content:center;padding:7px;font-size:0.82rem;">🎟️ Cartelera 2026</button>
+      </div>
+      <div id="calendarList" style="max-height:55vh;overflow-y:auto;"></div>
+      <p id="calendarHint" style="font-size:0.76rem;color:var(--text-muted);margin-top:10px;text-align:center;"></p>
+    </div></div>
+  </div>
+
   <!-- Modal Tráiler Integrado -->
   <div class="modal-backdrop" id="trailerModal">
     <div class="modal" style="max-width:960px;">
@@ -741,8 +830,8 @@
     if (IS_TV) document.body.classList.add('is-tv');
     else if (IS_MOBILE) document.body.classList.add('is-mobile');
 
-    const AUTH_CLIENT_HEADER = `MediaBrowser Client="TotalServer", Device="${IS_TV ? 'AndroidTV' : IS_MOBILE ? 'AndroidAPK' : 'WebPC'}", DeviceId="totalserver-${IS_TV ? 'tv' : IS_MOBILE ? 'mob' : 'pc'}-01", Version="4.1.0"`;
-    const CACHE_KEY = 'totalserver_items_cache_v41';
+    const AUTH_CLIENT_HEADER = `MediaBrowser Client="TotalServer", Device="${IS_TV ? 'AndroidTV' : IS_MOBILE ? 'AndroidAPK' : 'WebPC'}", DeviceId="totalserver-${IS_TV ? 'tv' : IS_MOBILE ? 'mob' : 'pc'}-01", Version="4.4.0"`;
+    const CACHE_KEY = 'totalserver_items_cache_v44';
     const QUIZ_BOARD_KEY = 'totalserver_quiz_board';
     const REACT_KEY = 'totalserver_reactions';
     const ACH_KEY = 'totalserver_achievements';
@@ -764,6 +853,11 @@
     let searchDebounce = null, renderDebounce = null, sleepTimerInterval = null, sleepRemainingSeconds = 0;
     let backPressCount = 0, backPressTimer = null, prerollCallback = null, prerollTimer = null;
     let quizScore = 0, quizStreak = 0, quizAnswered = false, quizMode = 'classic';
+    let duelTurn = 1, duelScores = { 1: 0, 2: 0 };
+    let duelType = 'classic', duelTiebreak = false, duelFinished = false, duelRoundCorrect = { 1: null, 2: null };
+    const DUEL_TARGET = 50;
+    let memoryPick = null;
+    const TMDB_API_KEY = 'd1a12755e5527bb6db13c98a4a15238a'; // Opcional: pon tu clave de TMDB para estrenos en tiempo real desde internet
     let quizAudioStopTimer = null;
     let tinderPool = [], tinderCurrent = null, tinderLikes = [];
     let lastTapTime = 0;
@@ -803,8 +897,9 @@
       try {
         const res = await fetch(`${state.serverUrl}/Sessions`, { headers: { 'Authorization': authHeader() } });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const sessions = (await res.json()).filter(s => s.SupportsRemoteControl);
-        list.innerHTML = sessions.length ? '' : '<p style="color:var(--text-muted);font-size:0.85rem;">No hay otras sesiones activas.</p>';
+        const allSessions = await res.json();
+        const sessions = allSessions.filter(s => s.Client === 'TotalServer' && s.DeviceId !== (`totalserver-${IS_TV ? 'tv' : IS_MOBILE ? 'mob' : 'pc'}-01`));
+        list.innerHTML = sessions.length ? '' : '<p style="color:var(--text-muted);font-size:0.85rem;">No hay ningún TotalServer abierto en la TV ahora mismo.</p>';
         sessions.forEach(s => {
           const div = document.createElement('div'); div.className = 'sync-group-item';
           div.innerHTML = `<div><strong>${s.DeviceName || s.Client}</strong><div style="font-size:0.78rem;color:var(--text-muted);">${s.UserName || ''}</div></div>`;
@@ -861,6 +956,119 @@
     }
 
     // ---- RETO DIARIO & TINDER ----
+    function updateMemoryPick() {
+      const now = new Date();
+      const mm = now.getMonth() + 1, dd = now.getDate(), yyyy = now.getFullYear();
+      const pool = state.items.filter(i => i.PremiereDate && (!state.kidsMode || isKidsFriendly(i)));
+      let exact = pool.filter(i => {
+        const d = new Date(i.PremiereDate);
+        return (d.getMonth() + 1) === mm && d.getDate() === dd;
+      });
+      if (!exact.length) {
+        exact = pool.filter(i => (new Date(i.PremiereDate).getMonth() + 1) === mm);
+      }
+      if (!exact.length) { $('memoryBanner').classList.remove('visible'); return; }
+      memoryPick = exact[(dd + mm) % exact.length];
+      const pDate = new Date(memoryPick.PremiereDate);
+      const yearsAgo = yyyy - pDate.getFullYear();
+      const isExactDay = (pDate.getMonth() + 1) === mm && pDate.getDate() === dd;
+      $('memoryTag').textContent = isExactDay
+        ? `🕰️ En un día como hoy · Hace ${yearsAgo} ${yearsAgo === 1 ? 'año' : 'años'}`
+        : `🕰️ Recuerdo de este mes · Estrenada en ${pDate.getFullYear()}`;
+      $('memoryTitle').textContent = memoryPick.Name;
+      $('memoryMeta').textContent = [memoryPick.CommunityRating ? `★ ${memoryPick.CommunityRating.toFixed(1)}` : '', formatRuntime(memoryPick.RunTimeTicks), (memoryPick.Genres || []).slice(0, 2).join(', ')].filter(Boolean).join(' • ');
+      $('memoryBanner').classList.add('visible');
+    }
+
+    function openCalendarModal(tab = 'new') {
+      $('calendarModal').classList.add('open');
+      $('calTabNewBtn').className = tab === 'new' ? 'btn btn-active' : 'btn btn-ghost';
+      $('calTabPremieresBtn').className = tab === 'premieres' ? 'btn btn-active' : 'btn btn-ghost';
+      const list = $('calendarList');
+      const hint = $('calendarHint');
+      list.innerHTML = '';
+
+      if (tab === 'new') {
+        const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+        const recent = state.items.filter(i => {
+          if (state.kidsMode && !isKidsFriendly(i)) return false;
+          if (!i.DateCreated) return false;
+          return new Date(i.DateCreated).getTime() >= weekAgo;
+        }).slice(0, 25);
+
+        const toShow = recent.length ? recent : state.items.slice(0, 12);
+        hint.textContent = recent.length
+          ? `${recent.length} títulos añadidos en los últimos 7 días.`
+          : 'Sin incorporaciones esta semana; mostrando lo último añadido.';
+
+        toShow.forEach(item => {
+          const d = item.DateCreated ? new Date(item.DateCreated).toLocaleDateString('es-ES', { day: '2-digit', month: 'short' }) : '';
+          const div = document.createElement('div');
+          div.className = 'cal-item';
+          div.innerHTML = `<div><strong>${item.Name}</strong>${recent.length ? '<span class="new-badge">NUEVO</span>' : ''}<div style="font-size:0.78rem;color:var(--text-muted);">${item.Type === 'Series' ? 'Serie' : 'Película'}${item.ProductionYear ? ' · ' + item.ProductionYear : ''}</div></div><div style="font-size:0.8rem;color:#46d369;font-weight:700;">${d}</div>`;
+          div.onclick = () => { $('calendarModal').classList.remove('open'); openDetails(item); };
+          list.appendChild(div);
+        });
+      } else {
+        list.innerHTML = '<p style="color:var(--text-muted);font-size:0.86rem;">Cargando cartelera y próximos estrenos...</p>';
+        hint.textContent = TMDB_API_KEY
+          ? 'Datos de TMDB en vivo. Verde: ya está en tu servidor · Rojo: aún no está.'
+          : 'Añade TMDB_API_KEY en index.html para consultar estrenos de cine en tiempo real.';
+
+        const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+        const findInServer = title => {
+          const nt = norm(title);
+          if (!nt) return null;
+          return state.items.find(i => norm(i.Name) === nt || (nt.length > 5 && norm(i.Name).includes(nt)));
+        };
+
+        if (TMDB_API_KEY) {
+          Promise.all([
+            fetch(`https://api.themoviedb.org/3/movie/now_playing?language=es-ES&region=ES&api_key=${encodeURIComponent(TMDB_API_KEY)}`).then(r => r.json()).catch(() => ({ results: [] })),
+            fetch(`https://api.themoviedb.org/3/movie/upcoming?language=es-ES&region=ES&api_key=${encodeURIComponent(TMDB_API_KEY)}`).then(r => r.json()).catch(() => ({ results: [] }))
+          ]).then(([nowPlaying, upcoming]) => {
+            list.innerHTML = '';
+            const today = new Date().toISOString().slice(0, 10);
+            const seen = new Set();
+            const combined = [];
+            (nowPlaying.results || []).forEach(m => { if (!seen.has(m.id)) { seen.add(m.id); combined.push({ ...m, kind: 'recent' }); } });
+            (upcoming.results || []).forEach(m => { if (!seen.has(m.id)) { seen.add(m.id); combined.push({ ...m, kind: (m.release_date && m.release_date <= today) ? 'recent' : 'upcoming' }); } });
+
+            if (!combined.length) {
+              list.innerHTML = '<p style="color:var(--text-muted);font-size:0.85rem;">Sin datos de cartelera disponibles.</p>';
+              return;
+            }
+            combined.slice(0, 25).forEach(m => {
+              const inSrv = findInServer(m.title);
+              let badge = '';
+              if (m.kind === 'recent') {
+                badge = inSrv
+                  ? '<span class="status-pill-green">● En servidor</span>'
+                  : '<span class="status-pill-red">● No está</span>';
+              } else {
+                badge = '<span class="new-badge" style="background:#f59e0b;color:#000;">PRÓXIMAMENTE</span>';
+              }
+              const div = document.createElement('div');
+              div.className = 'cal-item';
+              div.innerHTML = `<div><strong>${m.title}</strong>${badge}<div style="font-size:0.78rem;color:var(--text-muted);">${m.overview ? m.overview.slice(0, 75) + '...' : 'Sin sinopsis'}</div></div><div style="font-size:0.8rem;color:#fcd34d;font-weight:700;white-space:nowrap;">${m.release_date || ''}</div>`;
+              if (inSrv) div.onclick = () => { $('calendarModal').classList.remove('open'); openDetails(inSrv); };
+              list.appendChild(div);
+            });
+          }).catch(() => { list.innerHTML = '<p style="color:#fecaca;font-size:0.85rem;">No se pudo conectar con TMDB.</p>'; });
+        } else {
+          const latest = [...state.items].filter(i => i.ProductionYear >= 2024).sort((a, b) => (b.ProductionYear || 0) - (a.ProductionYear || 0)).slice(0, 15);
+          list.innerHTML = latest.length ? '' : '<p style="color:var(--text-muted);font-size:0.85rem;">No hay estrenos recientes (2024-2026) en tu catálogo.</p>';
+          latest.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'cal-item';
+            div.innerHTML = `<div><strong>${item.Name}</strong><span class="status-pill-green">● En servidor</span><div style="font-size:0.78rem;color:var(--text-muted);">${item.Type === 'Series' ? 'Serie' : 'Película'}</div></div><div style="font-size:0.8rem;color:#fcd34d;font-weight:700;">${item.ProductionYear || ''}</div>`;
+            div.onclick = () => { $('calendarModal').classList.remove('open'); openDetails(item); };
+            list.appendChild(div);
+          });
+        }
+      }
+    }
+
     function updateDailyPick() {
       const unw = state.items.filter(i => i.Type === 'Movie' && !i.UserData?.Played && (!state.kidsMode || isKidsFriendly(i)));
       const pool = unw.length ? unw : state.items.filter(i => i.Type === 'Movie');
@@ -907,7 +1115,11 @@
       const pool = state.items.filter(i => (i.Type === 'Movie' || i.Type === 'Series') && (!state.kidsMode || isKidsFriendly(i)));
       if (pool.length < 4) { $('quizQuestion').textContent = 'Necesitas al menos 4 títulos.'; return; }
       quizAnswered = false; $('quizFeedback').textContent = ''; const imgEl = $('quizImg'), musicBox = $('quizMusicBox'); $('quizOptions').innerHTML = '';
-      if (quizMode === 'music') {
+      if (quizMode === 'duel' && duelFinished) {
+        $('quizQuestion').textContent = 'Partida finalizada. Pulsa "Duelo 2J" para empezar otra.';
+        return;
+      }
+      if (quizMode === 'music' || (quizMode === 'duel' && duelType === 'music')) {
         imgEl.style.display = 'none'; musicBox.classList.add('visible'); $('quizQuestion').textContent = '¿De qué título es este tema?';
         const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 10); let found = null;
         for (const c of shuffled) if (await playQuizMusicSample(c.Id)) { found = c; break; }
@@ -932,9 +1144,63 @@
         btn.onclick = () => {
           if (quizAnswered) return; quizAnswered = true; stopQuizAudio();
           const allBtns = Array.from(optsEl.querySelectorAll('.quiz-opt'));
-          if (choice === correctVal) { btn.classList.add('correct'); quizScore += 10; quizStreak++; $('quizFeedback').textContent = '✅ +10 puntos'; recordQuizAnswer(true); }
-          else { btn.classList.add('wrong'); quizStreak = 0; const r = allBtns.find(b => b.textContent === correctVal); if (r) r.classList.add('correct'); $('quizFeedback').textContent = `❌ Era: ${correctVal}`; recordQuizAnswer(false); }
-          $('quizScoreLabel').textContent = `Puntos: ${quizScore}`; $('quizStreakLabel').textContent = `Racha: ${quizStreak} 🔥`;
+          if (quizMode === 'duel') {
+            const isCorrect = (choice === correctVal);
+            duelRoundCorrect[duelTurn] = isCorrect;
+            if (isCorrect) {
+              btn.classList.add('correct');
+              duelScores[duelTurn] += 10;
+              $('quizFeedback').textContent = `✅ ¡Punto para JUGADOR ${duelTurn}!`;
+            } else {
+              btn.classList.add('wrong');
+              const r = allBtns.find(b => b.textContent === correctVal); if (r) r.classList.add('correct');
+              $('quizFeedback').textContent = `❌ Falló J${duelTurn}. Era: ${correctVal}`;
+            }
+            $('duelP1Score').textContent = duelScores[1];
+            $('duelP2Score').textContent = duelScores[2];
+
+            if (duelTurn === 2) {
+              const p1 = duelScores[1], p2 = duelScores[2];
+              const c1 = duelRoundCorrect[1], c2 = duelRoundCorrect[2];
+              if (duelTiebreak) {
+                if (c1 && !c2) {
+                  duelFinished = true;
+                  $('quizFeedback').textContent = '🏆 ¡GANA EL JUGADOR 1 en el desempate!';
+                  $('duelStatusBadge').textContent = '🎉 Victoria J1 (Desempate)';
+                } else if (!c1 && c2) {
+                  duelFinished = true;
+                  $('quizFeedback').textContent = '🏆 ¡GANA EL JUGADOR 2 en el desempate!';
+                  $('duelStatusBadge').textContent = '🎉 Victoria J2 (Desempate)';
+                } else {
+                  $('quizFeedback').textContent += ' · ¡Sigue el desempate!';
+                  $('duelStatusBadge').textContent = '⚡ DESEMPATE: hasta que uno acierte y otro falle';
+                }
+              } else if (p1 >= DUEL_TARGET && p2 >= DUEL_TARGET) {
+                duelTiebreak = true;
+                $('quizFeedback').textContent = '⚡ ¡EMPATE EN 50+ PUNTOS! Comienza el desempate.';
+                $('duelStatusBadge').textContent = '⚡ DESEMPATE: hasta que uno acierte y otro falle';
+              } else if (p1 >= DUEL_TARGET) {
+                duelFinished = true;
+                $('quizFeedback').textContent = `🏆 ¡GANA EL JUGADOR 1 (${p1} pts)!`;
+                $('duelStatusBadge').textContent = '🎉 Victoria Jugador 1';
+              } else if (p2 >= DUEL_TARGET) {
+                duelFinished = true;
+                $('quizFeedback').textContent = `🏆 ¡GANA EL JUGADOR 2 (${p2} pts)!`;
+                $('duelStatusBadge').textContent = '🎉 Victoria Jugador 2';
+              }
+              duelRoundCorrect = { 1: null, 2: null };
+            }
+
+            if (!duelFinished) {
+              duelTurn = duelTurn === 1 ? 2 : 1;
+              $('duelP1Box').classList.toggle('active', duelTurn === 1);
+              $('duelP2Box').classList.toggle('active', duelTurn === 2);
+            }
+          } else {
+            if (choice === correctVal) { btn.classList.add('correct'); quizScore += 10; quizStreak++; $('quizFeedback').textContent = '✅ +10 puntos'; recordQuizAnswer(true); }
+            else { btn.classList.add('wrong'); quizStreak = 0; const r = allBtns.find(b => b.textContent === correctVal); if (r) r.classList.add('correct'); $('quizFeedback').textContent = `❌ Era: ${correctVal}`; recordQuizAnswer(false); }
+            $('quizScoreLabel').textContent = `Puntos: ${quizScore}`; $('quizStreakLabel').textContent = `Racha: ${quizStreak} 🔥`;
+          }
         };
         optsEl.appendChild(btn);
       });
@@ -954,9 +1220,12 @@
       $('trailerModalTitle').textContent = `🎬 ${title} — Tráiler`;
       const wrap = $('trailerWrap');
       if (youtubeId) {
-        wrap.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+        const origin = (location.protocol === 'http:' || location.protocol === 'https:')
+          ? `&origin=${encodeURIComponent(location.origin)}`
+          : '';
+        wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0&playsinline=1${origin}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
       } else if (fallbackUrl) {
-        wrap.innerHTML = `<iframe src="${fallbackUrl}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+        wrap.innerHTML = `<iframe src="${fallbackUrl}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
       } else {
         wrap.innerHTML = `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#b3b3b8;padding:20px;text-align:center;">No hay enlace de tráiler embebible disponible para este título en Jellyfin.</div>`;
       }
@@ -1003,7 +1272,7 @@
     function formatSleepTime(s) { return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
     function updateSleepButton() { const b = $('sleepTimerBtn'); if (!b) return; if (sleepRemainingSeconds > 0) { b.textContent = `🌙 ${formatSleepTime(sleepRemainingSeconds)}`; b.classList.add('btn-active'); } else { b.textContent = '🌙 Off'; b.classList.remove('btn-active'); } }
     function stopSleepTimer() { if (sleepTimerInterval) { clearInterval(sleepTimerInterval); sleepTimerInterval = null; } sleepRemainingSeconds = 0; updateSleepButton(); }
-    function startSleepTimer(min) { stopSleepTimer(); sleepRemainingSeconds = Math.max(1, parseInt(min, 10) || 0) * 60; updateSleepButton(); sleepTimerInterval = setInterval(() => { sleepRemainingSeconds--; if (sleepRemainingSeconds <= 0) { stopSleepTimer(); clearNextEpOverlay(); stopThemeSong(); ['trailerModal','sleepModal','detailModal','actorModal','randomModal','profilesModal','syncPlayModal','quizModal','requestModal','statsModal','tinderModal','castModal'].forEach(id => $(id).classList.remove('open')); closePlayer(); window.scrollTo({ top: 0, behavior: 'smooth' }); } else updateSleepButton(); }, 1000); }
+    function startSleepTimer(min) { stopSleepTimer(); sleepRemainingSeconds = Math.max(1, parseInt(min, 10) || 0) * 60; updateSleepButton(); sleepTimerInterval = setInterval(() => { sleepRemainingSeconds--; if (sleepRemainingSeconds <= 0) { stopSleepTimer(); clearNextEpOverlay(); stopThemeSong(); ['trailerModal','calendarModal','sleepModal','detailModal','actorModal','randomModal','profilesModal','syncPlayModal','quizModal','requestModal','statsModal','tinderModal','castModal'].forEach(id => $(id).classList.remove('open')); closePlayer(); window.scrollTo({ top: 0, behavior: 'smooth' }); } else updateSleepButton(); }, 1000); }
     function playRetroIntroMusic() { try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; if (!retroAudioCtx) retroAudioCtx = new AC(); if (retroAudioCtx.state === 'suspended') retroAudioCtx.resume(); const now = retroAudioCtx.currentTime; [220,261.63,329.63,440,174.61,220,261.63,349.23].forEach((f, i) => { const o = retroAudioCtx.createOscillator(), g = retroAudioCtx.createGain(); o.type = i % 2 === 0 ? 'sawtooth' : 'square'; o.frequency.setValueAtTime(f, now + i * 0.14); g.gain.setValueAtTime(0.0001, now + i * 0.14); g.gain.exponentialRampToValueAtTime(0.05, now + i * 0.14 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 0.18); o.connect(g); g.connect(retroAudioCtx.destination); o.start(now + i * 0.14); o.stop(now + i * 0.14 + 0.2); }); } catch {} }
     function hideSplash() { $('splashScreen').classList.add('hidden'); if (retroAudioCtx && retroAudioCtx.state === 'running') { retroAudioCtx.close().catch(() => {}); retroAudioCtx = null; } }
     function saveConfig(c) { localStorage.setItem('totalserver_cfg', JSON.stringify(c)); }
@@ -1128,6 +1397,10 @@
         r.appendChild(car); frag.appendChild(r);
       });
       container.innerHTML = ''; container.appendChild(frag);
+      if (IS_TV && (!currentFocusEl || !document.body.contains(currentFocusEl))) {
+        const firstCard = container.querySelector('.card');
+        if (firstCard) setTvFocus(firstCard);
+      }
     }
 
     async function openActorModal(id, name) { activeActorModal = { id, name }; $('actorModalName').textContent = name; $('actorModalBirth').textContent = ''; $('actorModalBio').textContent = 'Cargando...'; $('actorModalPhoto').innerHTML = id ? `<img src="${state.serverUrl}/Items/${id}/Images/Primary?maxWidth=160&api_key=${encodeURIComponent(state.accessToken)}" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove()">` : '👤'; $('actorModal').classList.add('open'); if (!id) { $('actorModalBio').textContent = 'Sin biografía.'; return; } try { const r = await fetch(`${state.serverUrl}/Users/${state.userId}/Items/${id}`, { headers: { 'Authorization': authHeader() } }); if (!r.ok) throw new Error(`HTTP ${r.status}`); const d = await r.json(), p = []; if (d.PremiereDate) p.push(`Nacimiento: ${d.PremiereDate.slice(0, 10)}`); if (d.ProductionLocations?.[0]) p.push(d.ProductionLocations[0]); $('actorModalBirth').textContent = p.join(' • '); $('actorModalBio').textContent = d.Overview?.trim() || 'Sin biografía.'; } catch (e) { $('actorModalBio').textContent = `Error (${e.message}).`; } }
@@ -1213,7 +1486,7 @@
     async function loadCatalog(base, token, userId, username) {
       await pullSharedStats();
       const [itemsRes, boxRes] = await Promise.all([
-        fetch(`${base}/Users/${userId}/Items?IncludeItemTypes=Movie,Series&Recursive=true&Fields=Overview,CommunityRating,ProductionYear,RunTimeTicks,UserData,Genres,OfficialRating&SortBy=DateCreated&SortOrder=Descending`, { headers: { 'Authorization': `${AUTH_CLIENT_HEADER}, Token="${token}"` } }),
+        fetch(`${base}/Users/${userId}/Items?IncludeItemTypes=Movie,Series&Recursive=true&Fields=Overview,CommunityRating,ProductionYear,RunTimeTicks,UserData,Genres,OfficialRating,PremiereDate,DateCreated&SortBy=DateCreated&SortOrder=Descending`, { headers: { 'Authorization': `${AUTH_CLIENT_HEADER}, Token="${token}"` } }),
         fetch(`${base}/Users/${userId}/Items?IncludeItemTypes=BoxSet&Recursive=true&Fields=Overview,ProductionYear,UserData&SortBy=SortName`, { headers: { 'Authorization': `${AUTH_CLIENT_HEADER}, Token="${token}"` } }).catch(() => null)
       ]);
       if (!itemsRes.ok) throw new Error(`HTTP ${itemsRes.status}`);
@@ -1222,13 +1495,13 @@
       saveConfig({ serverUrl: base, username, token, userId });
       try { localStorage.setItem(CACHE_KEY, JSON.stringify({ items: state.items.slice(0, 180), boxSets: state.boxSets })); } catch {}
       $('statusBadge').textContent = `${username} (${state.items.length})`;
-      showAppShell(); updateDailyPick(); buildFilterControls(); renderRows(); checkAchievements();
+      showAppShell(); updateDailyPick(); updateMemoryPick(); buildFilterControls(); renderRows(); checkAchievements();
     }
 
     // ---- FOCO ESPACIAL TV ----
     let currentFocusEl = null;
-    function setTvFocus(el) { if (!el) return; if (currentFocusEl) currentFocusEl.classList.remove('tv-focus'); currentFocusEl = el; el.classList.add('tv-focus'); try { el.focus({ preventScroll: true }); } catch {} el.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'nearest' }); }
-    function getActiveFocusScope() { for (const id of ['trailerModal','castModal','statsModal','tinderModal','quizModal','requestModal','syncPlayModal','actorModal','profilesModal','sleepModal','randomModal','detailModal','playerOverlay']) if ($(id).classList.contains('open')) return $(id); return $('appShell'); }
+    function setTvFocus(el) { if (!el) return; if (currentFocusEl) currentFocusEl.classList.remove('tv-focus'); currentFocusEl = el; el.classList.add('tv-focus'); try { el.focus({ preventScroll: true }); } catch {} el.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' }); }
+    function getActiveFocusScope() { for (const id of ['trailerModal','calendarModal','castModal','statsModal','tinderModal','quizModal','requestModal','syncPlayModal','actorModal','profilesModal','sleepModal','randomModal','detailModal','playerOverlay']) if ($(id).classList.contains('open')) return $(id); return $('appShell'); }
     function getFocusables(scope) { const vh = window.innerHeight, vw = window.innerWidth; return Array.from(scope.querySelectorAll('button, select, input, textarea, .card, .episode-row, .cast-card, .profile-card')).filter(el => { if (el.disabled) return false; const r = el.getBoundingClientRect(); if (r.width === 0 || r.height === 0) return false; if (scope === $('appShell') && (r.bottom < -120 || r.top > vh + 240 || r.right < -200 || r.left > vw + 240)) return false; return true; }); }
     function moveSpatialFocus(dir) {
       const items = getFocusables(getActiveFocusScope()); if (!items.length) return; if (!currentFocusEl || !items.includes(currentFocusEl)) { setTvFocus(items[0]); return; }
@@ -1264,7 +1537,7 @@
 
     // ---- EVENTOS ----
     $('closeTrailerModal').onclick = closeTrailerModal;
-    $('btnKids').onclick = () => { if (state.kidsMode) { if (prompt('PIN parental:') !== PARENTAL_PIN) return; state.kidsMode = false; $('btnKids').classList.remove('active'); } else { state.kidsMode = true; $('btnKids').classList.add('active'); } updateDailyPick(); scheduleRender(); };
+    $('btnKids').onclick = () => { if (state.kidsMode) { if (prompt('PIN parental:') !== PARENTAL_PIN) return; state.kidsMode = false; $('btnKids').classList.remove('active'); } else { state.kidsMode = true; $('btnKids').classList.add('active'); } updateDailyPick(); updateMemoryPick(); scheduleRender(); };
     $('btnVoiceSearch').onclick = startVoiceSearch;
     $('detailCastTvBtn').onclick = () => openCastModal(state.activeItem);
     $('closeCastModal').onclick = () => $('castModal').classList.remove('open');
@@ -1281,14 +1554,98 @@
 
     $('btnQuiz').onclick = () => { $('quizModal').classList.add('open'); renderQuizLeaderboard(); loadNextQuizQuestion(); };
     $('closeQuizModal').onclick = () => { stopQuizAudio(); $('quizModal').classList.remove('open'); };
-    $('quizModeClassicBtn').onclick = () => { quizMode = 'classic'; $('quizModeClassicBtn').className = 'btn btn-active'; $('quizModeMusicBtn').className = 'btn btn-ghost'; loadNextQuizQuestion(); };
-    $('quizModeMusicBtn').onclick = () => { quizMode = 'music'; $('quizModeMusicBtn').className = 'btn btn-active'; $('quizModeClassicBtn').className = 'btn btn-ghost'; loadNextQuizQuestion(); };
+    $('btnCalendar').onclick = () => openCalendarModal('new');
+    $('closeCalendarModal').onclick = () => $('calendarModal').classList.remove('open');
+    $('calTabNewBtn').onclick = () => openCalendarModal('new');
+    $('calTabPremieresBtn').onclick = () => openCalendarModal('premieres');
+    $('memoryPlayBtn').onclick = () => playVideoItem(memoryPick);
+    $('memoryInfoBtn').onclick = () => openDetails(memoryPick);
+
+    function setQuizModeUI(m) {
+      quizMode = m;
+      $('quizModeClassicBtn').className = m === 'classic' ? 'btn btn-active' : 'btn btn-ghost';
+      $('quizModeMusicBtn').className = m === 'music' ? 'btn btn-active' : 'btn btn-ghost';
+      $('quizModeDuelBtn').className = m === 'duel' ? 'btn btn-active' : 'btn btn-ghost';
+      $('duelBoard').style.display = m === 'duel' ? 'flex' : 'none';
+      $('duelSubmode').style.display = m === 'duel' ? 'flex' : 'none';
+      $('duelStatusBadge').style.display = m === 'duel' ? 'block' : 'none';
+      $('soloStatsRow').style.display = m === 'duel' ? 'none' : 'flex';
+      if (m === 'duel') {
+        duelTurn = 1; duelScores = { 1: 0, 2: 0 };
+        duelTiebreak = false; duelFinished = false; duelRoundCorrect = { 1: null, 2: null };
+        $('duelP1Score').textContent = '0'; $('duelP2Score').textContent = '0';
+        $('duelP1Box').classList.add('active'); $('duelP2Box').classList.remove('active');
+        $('duelStatusBadge').textContent = `Meta: ${DUEL_TARGET} puntos`;
+      }
+      loadNextQuizQuestion();
+    }
+    $('duelTypeClassicBtn').onclick = () => {
+      duelType = 'classic';
+      $('duelTypeClassicBtn').className = 'btn btn-active';
+      $('duelTypeMusicBtn').className = 'btn btn-ghost';
+      loadNextQuizQuestion();
+    };
+    $('duelTypeMusicBtn').onclick = () => {
+      duelType = 'music';
+      $('duelTypeMusicBtn').className = 'btn btn-active';
+      $('duelTypeClassicBtn').className = 'btn btn-ghost';
+      loadNextQuizQuestion();
+    };
+    $('quizModeClassicBtn').onclick = () => setQuizModeUI('classic');
+    $('quizModeMusicBtn').onclick = () => setQuizModeUI('music');
+    $('quizModeDuelBtn').onclick = () => setQuizModeUI('duel');
     $('btnNextQuiz').onclick = loadNextQuizQuestion;
 
     $('btnRequest').onclick = () => { $('reqError').style.display = 'none'; $('reqOk').style.display = 'none'; $('requestModal').classList.add('open'); };
     $('closeRequestModal').onclick = () => $('requestModal').classList.remove('open');
-    $('btnSendReqTelegram').onclick = async () => { $('reqError').style.display = 'none'; $('reqOk').style.display = 'none'; const t = $('reqTitle').value.trim(); if (!t) return; try { await sendTelegramMessage(`🎬 Petición TotalServer\nUsuario: ${state.username}\nTipo: ${$('reqType').value}\nTítulo: ${t}\nNota: ${$('reqNote').value.trim() || '-'}`); $('reqOk').textContent = '✅ Enviada.'; $('reqOk').style.display = 'block'; $('reqTitle').value = ''; } catch (e) { $('reqError').textContent = e.message; $('reqError').style.display = 'block'; } };
-    $('btnSendReqEmail').onclick = () => { const t = $('reqTitle').value.trim(); if (t) openEmailClient(`[TotalServer] Petición: ${t}`, `Usuario: ${state.username}\nTipo: ${$('reqType').value}\nTítulo: ${t}`); };
+    $('btnSendReqTelegram').onclick = async () => {
+      $('reqError').style.display = 'none';
+      $('reqOk').style.display = 'none';
+      const t = $('reqTitle').value.trim();
+      const type = $('reqType').value;
+      const year = $('reqYear').value.trim();
+      const note = $('reqNote').value.trim();
+      if (!t) {
+        $('reqError').textContent = '⚠️ Escribe el título de la película o serie.';
+        $('reqError').style.display = 'block';
+        return;
+      }
+      if (!TELEGRAM_BOT_TOKEN || !TELEGRAM_CHAT_ID) {
+        $('reqError').textContent = '⚠️ Faltan TELEGRAM_BOT_TOKEN o TELEGRAM_CHAT_ID en el código.';
+        $('reqError').style.display = 'block';
+        return;
+      }
+      const btn = $('btnSendReqTelegram');
+      btn.disabled = true; btn.textContent = 'Enviando...';
+      try {
+        await sendTelegramMessage(`🎬 Petición TotalServer\n👤 Usuario: ${state.username || 'Invitado'}\n📂 Tipo: ${type}\n🏷️ Título: ${t}${year ? ` (${year})` : ''}\n📝 Nota: ${note || 'Sin notas'}`);
+        $('reqOk').textContent = '✅ Petición enviada correctamente.';
+        $('reqOk').style.display = 'block';
+        $('reqTitle').value = ''; $('reqYear').value = ''; $('reqNote').value = '';
+      } catch (e) {
+        $('reqError').textContent = `❌ Error al enviar: ${e.message}`;
+        $('reqError').style.display = 'block';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Telegram';
+      }
+    };
+    $('btnSendReqEmail').onclick = () => {
+      $('reqError').style.display = 'none';
+      const t = $('reqTitle').value.trim();
+      if (!t) {
+        $('reqError').textContent = '⚠️ Escribe el título antes de enviar el correo.';
+        $('reqError').style.display = 'block';
+        return;
+      }
+      if (!REQUEST_EMAIL) {
+        $('reqError').textContent = '⚠️ Configura la variable REQUEST_EMAIL en el código.';
+        $('reqError').style.display = 'block';
+        return;
+      }
+      const subject = `[TotalServer] Petición: ${t}`;
+      const body = `Usuario: ${state.username || 'Invitado'}\nTipo: ${$('reqType').value}\nTítulo: ${t}\nAño: ${$('reqYear').value.trim() || '-'}\nNota: ${$('reqNote').value.trim() || '-'}`;
+      window.location.href = `mailto:${encodeURIComponent(REQUEST_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    };
     $('btnReportIssue').onclick = async () => { const info = `⚠️ Fallo TotalServer\nUsuario: ${state.username}\nTítulo: ${$('playerTitle').textContent}\nMinuto: ${formatTime(getRealTime())}`; if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) { try { await sendTelegramMessage(info); setPlayerStatus('✅ Reportado.'); setTimeout(() => setPlayerStatus(''), 2000); return; } catch {} } openEmailClient(`[TotalServer] Fallo`, info); };
 
     $('btnSyncPlay').onclick = () => { $('syncError').style.display = 'none'; $('syncPlayModal').classList.add('open'); loadSyncGroups(); };
@@ -1374,7 +1731,7 @@
 
     window.handleBackPress = function() {
       if ($('trailerModal').classList.contains('open')) { closeTrailerModal(); return true; }
-      for (const id of ['castModal','statsModal','tinderModal','quizModal','requestModal','syncPlayModal','actorModal','profilesModal','sleepModal','randomModal','detailModal']) {
+      for (const id of ['calendarModal','castModal','statsModal','tinderModal','quizModal','requestModal','syncPlayModal','actorModal','profilesModal','sleepModal','randomModal','detailModal']) {
         if ($(id).classList.contains('open')) { if (id === 'detailModal') closeDetails(); else if (id === 'quizModal') { stopQuizAudio(); $(id).classList.remove('open'); } else $(id).classList.remove('open'); return true; }
       }
       if ($('playerOverlay').classList.contains('open')) { closePlayer(); return true; }
@@ -1417,7 +1774,7 @@
       else { playRetroIntroMusic(); setTimeout(() => { sessionStorage.setItem('totalserver_splash_done', '1'); hideSplash(); }, 1800); }
       if (cfg && cfg.serverUrl && cfg.token && cfg.userId) {
         state.serverUrl = cfg.serverUrl; state.accessToken = cfg.token; state.userId = cfg.userId; state.username = cfg.username;
-        try { const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); if (c?.items?.length) { state.items = c.items; state.boxSets = c.boxSets || []; showAppShell(); updateDailyPick(); buildFilterControls(); renderRows(); $('statusBadge').textContent = `${cfg.username} (Caché)`; } else showAppShell(); } catch { showAppShell(); }
+        try { const c = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); if (c?.items?.length) { state.items = c.items; state.boxSets = c.boxSets || []; showAppShell(); updateDailyPick(); updateMemoryPick(); buildFilterControls(); renderRows(); $('statusBadge').textContent = `${cfg.username} (Caché)`; } else showAppShell(); } catch { showAppShell(); }
         try { await loadCatalog(cfg.serverUrl, cfg.token, cfg.userId, cfg.username); }
         catch (err) { if (String(err.message).includes('401')) { localStorage.removeItem('totalserver_cfg'); showLoginScreen('Tu sesión ha caducado.'); } else $('statusBadge').textContent = `${cfg.username || 'Sesión'} (Offline)`; }
         return;
