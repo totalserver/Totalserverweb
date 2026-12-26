@@ -308,12 +308,24 @@
 
     .player-status { position: absolute; bottom: 96px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 10px 18px; border-radius: 8px; font-size: 0.9rem; z-index: 12; display: none; text-align: center; border: 1px solid rgba(255,255,255,0.15); }
 
-    .search-box { position: fixed; top: 76px; right: 4%; background: #141417; border: 1px solid #3f3f46; border-radius: 8px; padding: 10px; display: none; z-index: 150; width: 280px; box-shadow: 0 12px 30px rgba(0,0,0,0.7); }
+    .search-box { position: fixed; top: 76px; right: 4%; background: #141417; border: 1px solid #3f3f46; border-radius: 8px; padding: 10px; display: none; z-index: 150; width: 290px; box-shadow: 0 12px 30px rgba(0,0,0,0.7); }
     .search-box.open { display: block; }
     .search-box input { width: 100%; padding: 8px 12px; background: #232329; border: 1px solid #52525b; border-radius: 6px; color: #fff; }
+
+    /* Toast aviso doble Atrás */
+    .exit-toast {
+      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+      background: rgba(20,20,23,0.95); color: #fff; padding: 12px 24px;
+      border-radius: 999px; border: 1px solid var(--red); font-size: 0.95rem;
+      z-index: 9999; box-shadow: 0 8px 24px rgba(0,0,0,0.8);
+      opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+    }
+    .exit-toast.visible { opacity: 1; }
   </style>
 </head>
 <body>
+
+  <div class="exit-toast" id="exitToast">Pulsa Atrás otra vez para salir de TotalServer</div>
 
   <!-- Intro de carga retro -->
   <div class="splash-screen" id="splashScreen">
@@ -366,14 +378,14 @@
       <div class="nav-right">
         <span class="status-badge" id="statusBadge">Conectado</span>
         <button class="icon-btn" id="btnProfiles" title="Cambiar de usuario / Perfil">👥</button>
-        <button class="icon-btn" id="btnRandom" title="Aleatorio (elige una serie)">🎲</button>
-        <button class="icon-btn" id="btnSearch" title="Buscar">🔍</button>
+        <button class="icon-btn" id="btnRandom" title="Aleatorio (Serie o Película)">🎲</button>
+        <button class="icon-btn" id="btnSearch" title="Buscar por título o actor">🔍</button>
         <button class="icon-btn" id="btnLogout" title="Cerrar sesión">🚪</button>
       </div>
     </header>
 
     <div class="search-box" id="searchBox">
-      <input type="text" id="searchInput" placeholder="Buscar película o serie..." />
+      <input type="text" id="searchInput" placeholder="Buscar título o actor..." />
     </div>
 
     <section class="hero" id="hero">
@@ -392,10 +404,20 @@
     <section class="filter-bar" id="filterBar">
       <div class="filter-top">
         <div class="filter-group">
+          <label for="moodSelect" style="font-size:0.86rem;color:var(--text-muted);">¿Qué veo hoy?:</label>
+          <select class="season-select" id="moodSelect">
+            <option value="">Cualquier estado de ánimo</option>
+            <option value="laugh">😂 Para reír / desconectar</option>
+            <option value="tension">🔥 Tensión / Adrenalina</option>
+            <option value="drama">🛋️ Noche de manta / Drama</option>
+            <option value="short">⏱️ Algo corto (&lt; 95 min)</option>
+          </select>
+
           <label for="genreSelect" style="font-size:0.86rem;color:var(--text-muted);">Género:</label>
           <select class="season-select" id="genreSelect">
             <option value="">Todos los géneros</option>
           </select>
+
           <span class="actor-pill" id="actorPill">Actor: <span id="actorPillName"></span> <button id="clearActorBtn" style="background:none;border:none;color:#fff;cursor:pointer;font-weight:900;">✕</button></span>
           <button class="btn btn-ghost" id="btnClearFilters" style="padding:6px 12px;font-size:0.8rem;">Limpiar filtros</button>
         </div>
@@ -430,19 +452,20 @@
     </div>
   </div>
 
-  <!-- Modal Aleatorio -->
+  <!-- Modal Aleatorio (Serie o Película al azar) -->
   <div class="modal-backdrop" id="randomModal">
     <div class="modal modal-sm">
       <div class="modal-body" style="padding:24px;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-          <h3 style="font-size:1.25rem;">🎲 Capítulo aleatorio</h3>
+          <h3 style="font-size:1.25rem;">🎲 Modo Aleatorio</h3>
           <button class="icon-btn" id="closeRandomModal" style="width:32px;height:32px;">✕</button>
         </div>
-        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:14px;">Elige la serie (evita repetir los últimos 10 episodios reproducidos):</p>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;">Elige una serie (evita repetir los últimos 10 episodios):</p>
         <div class="form-group">
           <select class="season-select" id="randomSeriesSelect" style="width:100%;padding:10px;"></select>
         </div>
-        <button class="btn btn-red" id="btnPlayRandomSeries">▶ Poner capítulo aleatorio</button>
+        <button class="btn btn-red" id="btnPlayRandomSeries" style="margin-bottom:12px;">▶ Poner capítulo aleatorio</button>
+        <button class="btn btn-ghost" id="btnPlayRandomMovie" style="width:100%;justify-content:center;padding:12px;">🎬 Sorpréndeme (Película al azar)</button>
       </div>
     </div>
   </div>
@@ -579,12 +602,12 @@
   </div>
 
   <script>
-    const AUTH_CLIENT_HEADER = 'MediaBrowser Client="TotalServer", Device="AndroidTV-Web", DeviceId="totalserver-tv-01", Version="2.9.0"';
+    const AUTH_CLIENT_HEADER = 'MediaBrowser Client="TotalServer", Device="AndroidTV-Web", DeviceId="totalserver-tv-01", Version="3.0.0"';
 
     let state = {
       serverUrl: '', accessToken: '', userId: '', username: '',
       items: [], lastFiltered: [],
-      filter: 'all', genre: '', letter: '', actor: '',
+      filter: 'all', genre: '', mood: '', letter: '', actor: '',
       viewMode: 'rows', search: '',
       featured: null, activeItem: null, episodesCache: []
     };
@@ -605,6 +628,9 @@
 
     let sleepTimerInterval = null;
     let sleepRemainingSeconds = 0;
+
+    let backPressCount = 0;
+    let backPressTimer = null;
 
     let currentPlayback = {
       itemId: null, itemType: null, seriesId: null, seriesName: null,
@@ -741,6 +767,20 @@
       el.textContent = msg; el.style.display = 'block';
     }
 
+    function matchesMood(item, mood) {
+      if (!mood) return true;
+      const genres = (item.Genres || []).map(g => g.toLowerCase());
+      const hasAny = words => words.some(w => genres.some(g => g.includes(w)));
+      if (mood === 'laugh') return hasAny(['comedia', 'comedy', 'animación', 'animation', 'familia', 'family']);
+      if (mood === 'tension') return hasAny(['acción', 'action', 'suspense', 'thriller', 'ciencia ficción', 'science fiction', 'sci-fi']);
+      if (mood === 'drama') return hasAny(['drama', 'romance', 'misterio', 'mystery']);
+      if (mood === 'short') {
+        const mins = (item.RunTimeTicks || 0) / 600000000;
+        return mins > 0 && mins <= 95;
+      }
+      return true;
+    }
+
     function buildFilterControls() {
       const azBar = $('azBar');
       azBar.innerHTML = '';
@@ -763,6 +803,8 @@
         if (g === current) opt.selected = true;
         genreSelect.appendChild(opt);
       });
+
+      $('moodSelect').value = state.mood;
 
       if (state.actor) {
         $('actorPillName').textContent = state.actor;
@@ -935,6 +977,7 @@
     function renderRows() {
       const container = $('rowsContainer');
       container.innerHTML = '';
+      const q = (state.search || '').trim().toLowerCase();
 
       let filtered = state.items.filter(i => {
         if (state.filter === 'Movie' && i.Type !== 'Movie') return false;
@@ -942,13 +985,18 @@
         if (state.filter === 'continue' && !((i.UserData?.PlayedPercentage ?? 0) > 0 && !i.UserData?.Played)) return false;
         if (state.filter === 'favorites' && !i.UserData?.IsFavorite) return false;
         if (state.genre && !(i.Genres || []).includes(state.genre)) return false;
+        if (state.mood && !matchesMood(i, state.mood)) return false;
         if (state.actor && !(i.People || []).some(p => p.Name === state.actor)) return false;
         if (state.letter) {
           const first = (i.Name || '').trim().charAt(0).toUpperCase();
           if (state.letter === '#') { if (/[A-Z]/.test(first)) return false; }
           else if (first !== state.letter) return false;
         }
-        if (state.search && !i.Name.toLowerCase().includes(state.search.toLowerCase())) return false;
+        if (q) {
+          const matchTitle = (i.Name || '').toLowerCase().includes(q);
+          const matchActor = (i.People || []).some(p => (p.Name || '').toLowerCase().includes(q));
+          if (!matchTitle && !matchActor) return false;
+        }
         return true;
       });
       state.lastFiltered = filtered;
@@ -960,11 +1008,13 @@
 
       renderHero(filtered[0]);
 
-      const forceGrid = state.viewMode === 'grid' || state.genre || state.letter || state.actor || state.search || state.filter === 'favorites' || state.filter === 'continue';
+      const forceGrid = state.viewMode === 'grid' || state.genre || state.mood || state.letter || state.actor || q || state.filter === 'favorites' || state.filter === 'continue';
       if (forceGrid) {
         const sec = document.createElement('section');
         sec.className = 'row';
         const title = state.actor ? `Reparto: ${state.actor} (${filtered.length})`
+          : q ? `Búsqueda "${state.search}" (${filtered.length})`
+          : state.mood ? `Estado de ánimo (${filtered.length})`
           : state.filter === 'favorites' ? `Favoritos (${filtered.length})`
           : state.filter === 'continue' ? `Seguir viendo (${filtered.length})`
           : `Resultados (${filtered.length})`;
@@ -1071,6 +1121,18 @@
       } catch (e) {
         setPlayerStatus(`No se pudo cargar un capítulo aleatorio: ${e.message}`);
       }
+    }
+
+    function playRandomMovie() {
+      const source = state.lastFiltered.filter(i => i.Type === 'Movie');
+      const allMovies = state.items.filter(i => i.Type === 'Movie');
+      const poolBase = source.length ? source : allMovies;
+      if (!poolBase.length) return;
+      const unwatched = poolBase.filter(m => !m.UserData?.Played);
+      const pool = unwatched.length ? unwatched : poolBase;
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      $('randomModal').classList.remove('open');
+      playVideoItem(pick, `${pick.Name} (Sorpresa)`);
     }
 
     async function loadSeriesEpisodes(seriesItem) {
@@ -1527,19 +1589,19 @@
       state.accessToken = ''; state.userId = ''; state.items = [];
       showLoginScreen();
     });
+    $('moodSelect').addEventListener('change', e => { state.mood = e.target.value; renderRows(); });
     $('genreSelect').addEventListener('change', e => { state.genre = e.target.value; renderRows(); });
     $('clearActorBtn').addEventListener('click', () => { state.actor = ''; buildFilterControls(); renderRows(); });
-    $('btnClearFilters').addEventListener('click', () => { state.genre = ''; state.letter = ''; state.actor = ''; state.search = ''; $('searchInput').value = ''; buildFilterControls(); renderRows(); });
+    $('btnClearFilters').addEventListener('click', () => { state.genre = ''; state.mood = ''; state.letter = ''; state.actor = ''; state.search = ''; $('searchInput').value = ''; buildFilterControls(); renderRows(); });
     $('viewRowsBtn').addEventListener('click', () => { state.viewMode = 'rows'; $('viewRowsBtn').classList.add('active'); $('viewGridBtn').classList.remove('active'); renderRows(); });
     $('viewGridBtn').addEventListener('click', () => { state.viewMode = 'grid'; $('viewGridBtn').classList.add('active'); $('viewRowsBtn').classList.remove('active'); renderRows(); });
 
     $('btnRandom').addEventListener('click', () => {
       const seriesList = state.items.filter(i => i.Type === 'Series').sort((a, b) => a.Name.localeCompare(b.Name, 'es'));
-      if (!seriesList.length) return;
       const sel = $('randomSeriesSelect'); sel.innerHTML = '';
       seriesList.forEach(s => { const opt = document.createElement('option'); opt.value = s.Id; opt.textContent = s.Name; sel.appendChild(opt); });
       $('randomModal').classList.add('open');
-      setTimeout(() => setTvFocus($('btnPlayRandomSeries')), 60);
+      setTimeout(() => setTvFocus(seriesList.length ? $('btnPlayRandomSeries') : $('btnPlayRandomMovie')), 60);
     });
     $('closeRandomModal').addEventListener('click', () => $('randomModal').classList.remove('open'));
     $('btnPlayRandomSeries').addEventListener('click', () => {
@@ -1547,6 +1609,7 @@
       $('randomModal').classList.remove('open');
       if (series) playRandomEpisodeFromSeries(series);
     });
+    $('btnPlayRandomMovie').addEventListener('click', playRandomMovie);
 
     $('detailRandomEpBtn').addEventListener('click', () => { if (state.activeItem && state.activeItem.Type === 'Series') playRandomEpisodeFromSeries(state.activeItem); });
     $('detailFavBtn').addEventListener('click', () => { if (state.activeItem) toggleFavorite(state.activeItem); });
@@ -1627,6 +1690,13 @@
       });
     });
 
+    // Botón Atrás con historial de filtros y doble pulsación para salir
+    function showExitToast(msg) {
+      const toast = $('exitToast');
+      toast.textContent = msg;
+      toast.classList.add('visible');
+    }
+
     window.handleBackPress = function() {
       if ($('profilesModal').classList.contains('open')) { $('profilesModal').classList.remove('open'); return true; }
       if ($('sleepModal').classList.contains('open')) { $('sleepModal').classList.remove('open'); return true; }
@@ -1634,6 +1704,29 @@
       if ($('randomModal').classList.contains('open')) { $('randomModal').classList.remove('open'); return true; }
       if ($('detailModal').classList.contains('open')) { closeDetails(); return true; }
       if ($('searchBox').classList.contains('open')) { $('searchBox').classList.remove('open'); return true; }
+
+      if (state.genre || state.mood || state.letter || state.actor || state.search || state.filter !== 'all') {
+        state.genre = ''; state.mood = ''; state.letter = ''; state.actor = ''; state.search = ''; state.filter = 'all';
+        $('searchInput').value = '';
+        document.querySelectorAll('.nav-links button').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+        buildFilterControls();
+        renderRows();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return true;
+      }
+
+      backPressCount++;
+      if (backPressCount === 1) {
+        showExitToast('Pulsa Atrás otra vez para salir de TotalServer');
+        if (backPressTimer) clearTimeout(backPressTimer);
+        backPressTimer = setTimeout(() => {
+          backPressCount = 0;
+          $('exitToast').classList.remove('visible');
+        }, 2000);
+        return true;
+      }
+
+      backPressCount = 0;
       return false;
     };
 
@@ -1672,7 +1765,7 @@
       if (e.key === 'ArrowUp') { e.preventDefault(); moveSpatialFocus('up'); return; }
       if (e.key === 'Enter' || e.key === ' ') {
         if (currentFocusEl) {
-          if (currentFocusEl.tagName === 'SELECT') return; // dejar que el sistema abra el desplegable
+          if (currentFocusEl.tagName === 'SELECT') return;
           e.preventDefault();
           currentFocusEl.click();
         }
@@ -1691,7 +1784,6 @@
       }
 
       if (cfg && cfg.serverUrl && cfg.token && cfg.userId) {
-        // Mostramos directamente la app (no el login) aunque gire la pantalla
         showAppShell();
         state.serverUrl = cfg.serverUrl;
         state.accessToken = cfg.token;
@@ -1700,7 +1792,6 @@
         try {
           await loadCatalog(cfg.serverUrl, cfg.token, cfg.userId, cfg.username);
         } catch (err) {
-          // No borramos la sesión guardada por un error temporal al girar la pantalla
           $('statusBadge').textContent = `${cfg.username || 'Sesión'} (Sin red)`;
         }
         return;
